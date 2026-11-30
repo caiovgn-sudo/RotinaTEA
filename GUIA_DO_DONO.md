@@ -1,6 +1,6 @@
 # Guia do dono — RotinaTEA
 
-Para quem responde pelo projeto (Caio e Pedro). Atualizado em 24/11/2026, para a banca final. Escrito para ser lido em 10 minutos.
+Para quem responde pelo projeto (Caio e Pedro). Atualizado em 30/11/2026, para a banca final. Escrito para ser lido em 10 minutos.
 
 ## 1. O que é, em uma frase
 
@@ -37,7 +37,7 @@ Toda mudança deve dizer a qual pilar serve: 1 engenharia, 2 qualidade/testes, 3
 | Sincronização | Testada só contra um **dublê** do Supabase. **Falta teste ponta a ponta com conta real** |
 | Migrações 1 a 7 | Aplicadas e conferidas no Supabase até 29/10/2026 |
 | Publicação na Vercel | **Feita em 24/11/2026**: https://rotinatea.vercel.app, com `VITE_MODO_DEMO=false` (só contas reais). Site URL e Redirect URLs do Supabase Auth já configurados (24/11/2026). **Falta** o teste com conta real. A demonstração da banca continua local (`npm run dev` em `app`) |
-| Avaliação SUS com educadores | **Não feita.** Não há nota para citar. O protocolo está pronto: `PROTOCOLO_AVALIACAO_SUS.md` |
+| Avaliação SUS com educadores | **Não feita.** Não há nota para citar. Protocolo, [site de teste](https://rotinatea-teste.vercel.app) e Google Forms prontos desde 30/11 (formulário ainda não publicado): `PROTOCOLO_AVALIACAO_SUS.md`, seção 4.1 |
 | Relatório do PEI impresso em papel | Não conferido |
 | Leitor de tela, tablet, axe/Lighthouse | Não testados |
 | Vídeo de demonstração no YouTube | Adiado; o link entra no README e no `LINKS_DO_PROJETO.md` |
@@ -47,7 +47,7 @@ Nunca digam à banca que a nuvem foi validada, que há resultado de usabilidade 
 
 ## 5. O que fazer a seguir (ordem sugerida)
 
-1. **SUS com educadores:** conseguir pelo menos 5 educadores e seguir `PROTOCOLO_AVALIACAO_SUS.md`; confirmar com a orientadora se o TCLE precisa de aprovação. Só então citar resultados.
+1. **SUS com educadores:** confirmar com a orientadora o TCLE e o novo prazo, publicar o Google Forms e enviar o link a pelo menos 5 educadores (`PROTOCOLO_AVALIACAO_SUS.md`, seção 4.1). Só então citar resultados.
 2. Trocar a chave pública do Supabase (`DEPLOY_VERCEL.md`, seção 2).
 3. (Vercel criada e conectada ao GitHub, e Site URL e Redirect URLs do Supabase Auth já configurados: cada alteração na `main` publica sozinha.)
 4. Teste ponta a ponta com conta real: cadastrar, promover a Professor via SQL, vincular aos exemplos, registrar uma crise e ver o selo mudar para "Enviada". Roteiro na seção 4 do `DEPLOY_VERCEL.md`.

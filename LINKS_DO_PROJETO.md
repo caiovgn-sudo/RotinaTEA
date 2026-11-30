@@ -36,6 +36,11 @@ Arquivos atuais: `Artigo_RotinaTEA_v11` (.docx e .pdf), `Banner_RotinaTEA_v11` (
 - **Pendências:** trocar a chave pública do Supabase (`DEPLOY_VERCEL.md`, seção 2) e rodar o teste de ponta a ponta com conta real.
 - **Atenção:** com o Root Directory `app`, deploys pela CLI devem ser feitos a partir de `docs` (raiz do Git), não de `docs/app`.
 
+### Site de teste para a avaliação com educadores (30/11/2026)
+
+- **URL:** https://rotinatea-teste.vercel.app (projeto `rotinatea-teste`): modo demonstração ligado, dados fictícios e sem servidor. Não substitui o site oficial.
+- **Como usar com o Google Forms:** `PROTOCOLO_AVALIACAO_SUS.md`, seção 4.1. O formulário ainda não foi publicado.
+
 ### Como refazer o deploy (necessário acesso à conta Vercel):
 
 ```bash

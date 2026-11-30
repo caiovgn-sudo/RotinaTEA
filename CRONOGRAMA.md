@@ -26,7 +26,7 @@
 | Documentos de desenvolvimento (requisitos, padrões, heurística e interface) | — | Concluída | Entre 16 e 17/11/2026; repositório no GitHub |
 | Artigo, banner e slides na pasta Entrega Final | 23/11 | Concluída | Entregues em 23/11/2026 |
 | Teste de validação do produto (questionário de 7 perguntas, mínimo de 20 respostas) | Nov. | Concluída | 22 respostas no formulário de validação; resultados em `VALIDACAO_PRODUTO.md` e no artigo (seção 4.1) |
-| Avaliação de usabilidade com educadores (SUS) | 24/11 a 30/11 | Pendente | Instrumento implementado no sistema; **não aplicado**; só 5 dos 22 participantes do questionário eram educadores |
+| Avaliação de usabilidade com educadores (SUS) | 24/11 a 30/11 | Pendente | Instrumento implementado no sistema; link de teste e Google Forms preparados em 30/11 (formulário não publicado); **não aplicado**, com prazo a recombinar com a orientadora; só 5 dos 22 participantes do questionário eram educadores |
 | Resultados e discussões com os dados da validação, considerações finais e resumo | 01/12 a 07/12 | Em andamento | Resultados do questionário já no artigo (v11); falta incluir o SUS, se aplicado |
 | Publicação (Vercel) | 24/11 | Concluída | https://rotinatea.vercel.app, publicada pela CLI em 24/11/2026, com o modo de demonstração desligado |
 | Teste de envio à nuvem com conta real | 08/12 a 14/12 | Pendente | Roteiro em `DEPLOY_VERCEL.md`; Site URL do Supabase já configurado em 24/11 |
