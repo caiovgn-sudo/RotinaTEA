@@ -1,5 +1,5 @@
 import React from 'react';
-import { ACERVO_PICTOGRAMAS } from '../assets/pictograms';
+import { obterPictograma } from '../utils/arasaac';
 
 export type StatusCartao = 'concluido' | 'agora' | 'aguardando';
 
@@ -42,7 +42,7 @@ export function CartaoRotina({
   onDragStart,
   onDragEnd
 }: CartaoRotinaProps) {
-  const pictograma = ACERVO_PICTOGRAMAS[pictogramaKey] || ACERVO_PICTOGRAMAS.acolhimento;
+  const pictograma = obterPictograma(pictogramaKey);
 
   return (
     <article

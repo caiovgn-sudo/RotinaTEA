@@ -1,21 +1,13 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useRef } from 'react';
 import { ItemRotina } from '../types';
 import { ACERVO_PICTOGRAMAS, PictogramaInfo } from '../assets/pictograms';
+import { buscarArasaac, obterPictograma, pictogramaArasaac, urlImagemArasaac, ResultadoArasaac } from '../utils/arasaac';
 
 interface ConfiguracaoRotinaProps {
   itens: ItemRotina[];
   onAdicionarItem: (novo: Omit<ItemRotina, 'id'>) => void;
   rotinaId: string;
   isOnline?: boolean;
-}
-
-interface ArasaacPictogram {
-  _id: string;
-  keywords: string[];
-  categories: string[];
-  downloadURL: string;
-  imageURL: string;
-  loc: string;
 }
 
 export const ConfiguracaoRotina: React.FC<ConfiguracaoRotinaProps> = ({
@@ -32,7 +24,7 @@ export const ConfiguracaoRotina: React.FC<ConfiguracaoRotinaProps> = ({
   
   // Estados para busca ARASAAC
   const [buscaTermo, setBuscaTermo] = useState('');
-  const [resultadosBusca, setResultadosBusca] = useState<ArasaacPictogram[]>([]);
+  const [resultadosBusca, setResultadosBusca] = useState<ResultadoArasaac[]>([]);
   const [buscando, setBuscando] = useState(false);
   const [erroBusca, setErroBusca] = useState<string | null>(null);
   const [mostrarBuscaOnline, setMostrarBuscaOnline] = useState(false);
@@ -56,9 +48,15 @@ export const ConfiguracaoRotina: React.FC<ConfiguracaoRotinaProps> = ({
     setTimeout(() => setMensagemSucesso(''), 3000);
   };
 
+  // Só a resposta do termo mais recente é mostrada (evita que uma busca antiga sobrescreva a nova).
+  const ultimaBusca = useRef('');
+  const espera = useRef<ReturnType<typeof setTimeout>>(undefined);
+
   const buscarPictogramasARASAAC = useCallback(async (termo: string) => {
-    if (!termo.trim() || termo.length < 2) {
+    if (termo.trim().length < 2) {
       setResultadosBusca([]);
+      setErroBusca(null);
+      setBuscando(false);
       return;
     }
 
@@ -66,50 +64,41 @@ export const ConfiguracaoRotina: React.FC<ConfiguracaoRotinaProps> = ({
     setErroBusca(null);
 
     try {
-      const response = await fetch(
-        `https://api.arasaac.org/api/pictograms/${encodeURIComponent(termo)}/pt?limit=10`
-      );
-
-      if (!response.ok) {
-        throw new Error(`Erro na API ARASAAC: ${response.status}`);
-      }
-
-      const data: ArasaacPictogram[] = await response.json();
-      setResultadosBusca(data);
+      const resultados = await buscarArasaac(termo);
+      if (ultimaBusca.current === termo) setResultadosBusca(resultados);
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Erro ao buscar pictogramas';
-      setErroBusca(msg);
+      if (ultimaBusca.current === termo) {
+        setResultadosBusca([]);
+        setErroBusca('Não foi possível buscar no ARASAAC agora. Use o acervo offline ou tente de novo.');
+      }
       console.error('[ARASAAC] Erro na busca:', err);
     } finally {
-      setBuscando(false);
+      if (ultimaBusca.current === termo) setBuscando(false);
     }
   }, []);
 
   const handleBuscaChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const valor = e.target.value;
     setBuscaTermo(valor);
-    // Debounce simples
-    setTimeout(() => buscarPictogramasARASAAC(valor), 300);
+    ultimaBusca.current = valor;
+    // Espera a digitação parar antes de consultar a API
+    clearTimeout(espera.current);
+    espera.current = setTimeout(() => buscarPictogramasARASAAC(valor), 350);
   };
 
-  const selecionarPictogramaOnline = (pictograma: ArasaacPictogram) => {
+  const selecionarPictogramaOnline = (pictograma: ResultadoArasaac) => {
     // Cria uma chave única baseada no ID do ARASAAC
-    const novaKey = `arasaac_${pictograma._id}`;
-    
-    // Adiciona ao acervo local dinamicamente (apenas para esta sessão)
-    (ACERVO_PICTOGRAMAS as Record<string, PictogramaInfo>)[novaKey] = {
-      key: novaKey,
-      nome: pictograma.keywords[0] || 'Pictograma ARASAAC',
-      categoria: pictograma.categories[0] || 'Importado',
-      descricaoAcessivel: `Pictograma ARASAAC: ${pictograma.keywords.join(', ')}`,
-      svg: '' // Será carregado via imageURL
-    };
+    const novaKey = `arasaac_${pictograma.id}`;
+
+    // Adiciona ao acervo local dinamicamente (nome disponível nesta sessão; a imagem vale também depois)
+    const info = pictogramaArasaac(novaKey, pictograma.palavra);
+    if (info) (ACERVO_PICTOGRAMAS as Record<string, PictogramaInfo>)[novaKey] = info;
 
     setPictogramaKey(novaKey);
     setMostrarBuscaOnline(false);
     setBuscaTermo('');
     setResultadosBusca([]);
-    setMensagemSucesso(`Pictograma "${pictograma.keywords[0]}" importado do ARASAAC!`);
+    setMensagemSucesso(`Pictograma "${pictograma.palavra}" importado do ARASAAC!`);
     setTimeout(() => setMensagemSucesso(''), 3000);
   };
 
@@ -262,7 +251,7 @@ export const ConfiguracaoRotina: React.FC<ConfiguracaoRotinaProps> = ({
                   <div style={{ maxHeight: '200px', overflowY: 'auto', border: '1px solid var(--border-light)', borderRadius: 8 }}>
                     {resultadosBusca.map((pic) => (
                       <button
-                        key={pic._id}
+                        key={pic.id}
                         type="button"
                         onClick={() => selecionarPictogramaOnline(pic)}
                         style={{
@@ -282,15 +271,15 @@ export const ConfiguracaoRotina: React.FC<ConfiguracaoRotinaProps> = ({
                         onMouseOut={(e) => e.currentTarget.style.background = 'transparent'}
                       >
                         <img
-                          src={pic.imageURL}
-                          alt={pic.keywords[0]}
+                          src={urlImagemArasaac(pic.id)}
+                          alt=""
                           style={{ width: 40, height: 40, borderRadius: 4 }}
                           loading="lazy"
                         />
                         <div style={{ flex: 1, minWidth: 0 }}>
-                          <strong style={{ fontSize: '0.85rem' }}>{pic.keywords[0]}</strong>
+                          <strong style={{ fontSize: '0.85rem' }}>{pic.palavra}</strong>
                           <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                            {pic.categories.join(', ')}
+                            {pic.categorias.slice(0, 3).join(', ')}
                           </div>
                         </div>
                         <span style={{ fontSize: '0.75rem', color: 'var(--primary-text)', fontWeight: 600 }}>
@@ -328,18 +317,10 @@ export const ConfiguracaoRotina: React.FC<ConfiguracaoRotinaProps> = ({
 
         {/* Prévia do Pictograma Selecionado */}
         <div style={{ marginTop: 16, display: 'flex', alignItems: 'center', gap: 16, backgroundColor: 'var(--bg-app)', padding: 12, borderRadius: 10 }}>
-          {pictogramaKey.startsWith('arasaac_') ? (
-            <img
-              src={`https://api.arasaac.org/api/pictograms/${pictogramaKey.replace('arasaac_', '')}/download?format=svg`}
-              alt={ACERVO_PICTOGRAMAS[pictogramaKey]?.descricaoAcessivel || 'Pictograma ARASAAC'}
-              style={{ width: 60, height: 60 }}
-            />
-          ) : (
-            <div
-              style={{ width: 60, height: 60 }}
-              dangerouslySetInnerHTML={{ __html: ACERVO_PICTOGRAMAS[pictogramaKey]?.svg || '' }}
-            />
-          )}
+          <div
+            style={{ width: 60, height: 60 }}
+            dangerouslySetInnerHTML={{ __html: obterPictograma(pictogramaKey).svg }}
+          />
           <div>
             <strong style={{ fontSize: '0.9rem' }}>Prévia do Símbolo Visual:</strong>
             <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
