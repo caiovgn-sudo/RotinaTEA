@@ -64,7 +64,7 @@ sequenceDiagram
 
 ### 2.1 Diagrama de atividades: decisões do registro e do envio
 
-Complementa o diagrama de sequência acima mostrando as decisões do fluxo (consentimento, conexão, confirmação do servidor e limite de tentativas). É a Figura 4 do artigo (v11). Imagem: `imagens/diagramas/atividades-registro-crise.png`.
+Complementa o diagrama de sequência acima mostrando as decisões do fluxo (consentimento, conexão, confirmação do servidor e limite de tentativas). É a Figura 4 do artigo (v12). Imagem: `imagens/diagramas/atividades-registro-crise.png`.
 
 ```mermaid
 flowchart TD

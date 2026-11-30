@@ -37,17 +37,17 @@ Toda mudança deve dizer a qual pilar serve: 1 engenharia, 2 qualidade/testes, 3
 | Sincronização | Testada só contra um **dublê** do Supabase. **Falta teste ponta a ponta com conta real** |
 | Migrações 1 a 7 | Aplicadas e conferidas no Supabase até 29/10/2026 |
 | Publicação na Vercel | **Feita em 24/11/2026**: https://rotinatea.vercel.app, com `VITE_MODO_DEMO=false` (só contas reais). Site URL e Redirect URLs do Supabase Auth já configurados (24/11/2026). **Falta** o teste com conta real. A demonstração da banca continua local (`npm run dev` em `app`) |
-| Avaliação SUS com educadores | **Não feita.** Não há nota para citar. Protocolo, [site de teste](https://rotinatea-teste.vercel.app) e Google Forms prontos desde 30/11 (formulário ainda não publicado): `PROTOCOLO_AVALIACAO_SUS.md`, seção 4.1 |
+| Avaliação SUS com educadores | **Aplicada em 30/11** a 5 participantes, por formulário remoto: média 97,0 (92,5 a 100). Citar sempre com os limites: `RESULTADOS_SUS.md` |
 | Relatório do PEI impresso em papel | Não conferido |
 | Leitor de tela, tablet, axe/Lighthouse | Não testados |
 | Vídeo de demonstração no YouTube | Adiado; o link entra no README e no `LINKS_DO_PROJETO.md` |
 | Chave anônima do Supabase | Apareceu no histórico do Git. É pública por definição (o RLS protege), mas deve ser **trocada** (`DEPLOY_VERCEL.md`, seção 2) |
 
-Nunca digam à banca que a nuvem foi validada, que há resultado de usabilidade com educadores ou que o sistema reduz crises. As respostas honestas estão em `ROTEIRO_BANCA_FINAL.md`, seção 4.
+Nunca digam à banca que a nuvem foi validada, que o SUS comprova a usabilidade em geral ou que o sistema reduz crises. As respostas honestas estão em `ROTEIRO_BANCA_FINAL.md`, seção 4.
 
 ## 5. O que fazer a seguir (ordem sugerida)
 
-1. **SUS com educadores:** confirmar com a orientadora o TCLE e o novo prazo, publicar o Google Forms e enviar o link a pelo menos 5 educadores (`PROTOCOLO_AVALIACAO_SUS.md`, seção 4.1). Só então citar resultados.
+1. **SUS:** estudar os limites em `RESULTADOS_SUS.md` (amostra pequena, remota, sem observação) antes da banca e confirmar com a orientadora o termo usado.
 2. Trocar a chave pública do Supabase (`DEPLOY_VERCEL.md`, seção 2).
 3. (Vercel criada e conectada ao GitHub, e Site URL e Redirect URLs do Supabase Auth já configurados: cada alteração na `main` publica sozinha.)
 4. Teste ponta a ponta com conta real: cadastrar, promover a Professor via SQL, vincular aos exemplos, registrar uma crise e ver o selo mudar para "Enviada". Roteiro na seção 4 do `DEPLOY_VERCEL.md`.
@@ -72,7 +72,7 @@ Repositório: https://github.com/caiovgn-sudo/RotinaTEA (raiz Git em `docs`; o a
 | `ROTEIRO_BANCA_FINAL.md` | Apresentação de 7 minutos, demo e perguntas |
 | `app/supabase/migrations/` | As 7 migrações, em ordem |
 
-Arquivos do TCC (Drive, pasta Entrega Final): `Artigo_RotinaTEA_v11`, `Banner_RotinaTEA_v11` e `Pitch_Final_RotinaTEA_v11` (.pptx e .pdf), além de `pitch - RotinaTEA Web.mp4` (2:32, plano B da apresentação) e `RotinaTEA Web.mp4` (5:07, completo). No repositório há duas peças históricas de setembro, o pré-projeto (`RotinaTEA PréProjeto TCC.docx`) e o primeiro deck (`RotinaTEA-ApresentaçãoSlide TCC.pptx`), que ainda citam a API Node.js e o JWT do desenho inicial; valem como registro, não como versão atual.
+Arquivos do TCC (Drive, pasta Entrega Final): `Artigo_RotinaTEA_v12`, `Banner_RotinaTEA_v12` e `Pitch_Final_RotinaTEA_v12` (.pptx e .pdf), além de `pitch - RotinaTEA Web.mp4` (2:32, plano B da apresentação) e `RotinaTEA Web.mp4` (5:07, completo). No repositório há duas peças históricas de setembro, o pré-projeto (`RotinaTEA PréProjeto TCC.docx`) e o primeiro deck (`RotinaTEA-ApresentaçãoSlide TCC.pptx`), que ainda citam a API Node.js e o JWT do desenho inicial; valem como registro, não como versão atual.
 
 ## 7. Pontos que só vocês podem resolver
 
@@ -89,7 +89,7 @@ Arquivos do TCC (Drive, pasta Entrega Final): `Artigo_RotinaTEA_v11`, `Banner_Ro
 
 ## 9. Se perguntarem na banca
 
-- "Foi testado com educadores?" Ainda não; o questionário teve 22 pessoas, só 5 educadores, e indica aceitação preliminar. O SUS está pronto e é o próximo passo.
+- "Foi testado com educadores?" Sim, de forma inicial: 5 participantes responderam ao SUS remotamente (média 97,0); um marcou a função "Outra". Amostra pequena e de conveniência, sem observação das tarefas.
 - "A nuvem funciona?" Fila implementada e coberta por 17 testes de integração com dublê; falta a validação com conta real.
 - "Diagnostica ou prevê crise?" Não. São contagens simples, com aviso quando há menos de 5 crises.
 - "E sem internet?" Funciona; envia depois, em ordem.

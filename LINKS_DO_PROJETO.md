@@ -14,7 +14,7 @@
 
 ## 📁 Pasta do Drive (Entrega Final)
 
-Arquivos atuais: `Artigo_RotinaTEA_v11` (.docx e .pdf), `Banner_RotinaTEA_v11` (.pptx e .pdf), `Pitch_Final_RotinaTEA_v11` (.pptx e .pdf), `pitch - RotinaTEA Web.mp4` (2:32, plano B do pitch) e `RotinaTEA Web.mp4` (5:07, completo). Documentação: requisitos, padrões de projeto, heurística, interface, cronograma, relatório ABNT, pré-projeto e o formulário de validação. Versões antigas, com números sem comprovação, foram removidas em 24/11/2026.
+Arquivos atuais: `Artigo_RotinaTEA_v12` (.docx e .pdf), `Banner_RotinaTEA_v12` (.pptx e .pdf), `Pitch_Final_RotinaTEA_v12` (.pptx e .pdf), `pitch - RotinaTEA Web.mp4` (2:32, plano B do pitch) e `RotinaTEA Web.mp4` (5:07, completo). Documentação: requisitos, padrões de projeto, heurística, interface, cronograma, relatório ABNT, pré-projeto, o formulário de validação, o protocolo e os resultados do SUS. Versões antigas, com números sem comprovação, foram removidas em 24/11/2026.
 
 ---
 
@@ -39,7 +39,7 @@ Arquivos atuais: `Artigo_RotinaTEA_v11` (.docx e .pdf), `Banner_RotinaTEA_v11` (
 ### Site de teste para a avaliação com educadores (30/11/2026)
 
 - **URL:** https://rotinatea-teste.vercel.app (projeto `rotinatea-teste`): modo demonstração ligado, dados fictícios e sem servidor. Não substitui o site oficial.
-- **Como usar com o Google Forms:** `PROTOCOLO_AVALIACAO_SUS.md`, seção 4.1. O formulário ainda não foi publicado.
+- **Como usar com o Google Forms:** `PROTOCOLO_AVALIACAO_SUS.md`, seção 4.1. Formulário publicado e respondido em 30/11: `RESULTADOS_SUS.md`.
 
 ### Como refazer o deploy (necessário acesso à conta Vercel):
 
