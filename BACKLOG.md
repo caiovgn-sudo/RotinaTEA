@@ -141,3 +141,4 @@ Detalhes, antes/depois e roteiro de teste em [MELHORIAS_UX_2026-10.md](MELHORIAS
 - **Dados da validação:** 22 respostas reais (`VALIDACAO_PRODUTO.md`); números antigos sem comprovação foram retirados.
 - **Lighthouse (24/11/2026):** a 1.ª execução em produção acusou contraste abaixo de 4,5:1 no cartão concluído (`opacity`), nomes acessíveis e `robots.txt`; corrigido no PR 7 e repetido: acessibilidade 100, boas práticas 100, SEO 100, desempenho 90. Falta medir as demais visões e os modos de alto contraste.
 - **Aberto:** Prettier; 10 avisos de lint (React Compiler); 4 avisos de ferramentas de build; SUS com educadores; teste de sincronização com conta real; teste em tablet e com leitor de tela; vídeo de demonstração.
+- **30/11/2026:** vídeo do pitch publicado no YouTube como não listado (https://youtu.be/7h_UnCPRPrE).

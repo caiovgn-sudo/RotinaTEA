@@ -40,7 +40,7 @@ Toda mudança deve dizer a qual pilar serve: 1 engenharia, 2 qualidade/testes, 3
 | Avaliação SUS com educadores | **Em coleta, sem resultados.** [Site de teste](https://rotinatea-teste.vercel.app) e Google Forms publicados; a primeira rodada de 30/11 foi descartada e está sendo refeita, um participante por vez (`PROTOCOLO_AVALIACAO_SUS.md`, seção 4.1) |
 | Relatório do PEI impresso em papel | Não conferido |
 | Leitor de tela, tablet, axe/Lighthouse | Não testados |
-| Vídeo de demonstração no YouTube | Adiado; o link entra no README e no `LINKS_DO_PROJETO.md` |
+| Vídeo de demonstração no YouTube | **Publicado em 30/11/2026** como não listado (pitch, 2:32): https://youtu.be/7h_UnCPRPrE |
 | Chave anônima do Supabase | Apareceu no histórico do Git. É pública por definição (o RLS protege), mas deve ser **trocada** (`DEPLOY_VERCEL.md`, seção 2) |
 
 Nunca digam à banca que a nuvem foi validada, que há resultado de usabilidade com educadores ou que o sistema reduz crises. As respostas honestas estão em `ROTEIRO_BANCA_FINAL.md`, seção 4.
@@ -52,7 +52,7 @@ Nunca digam à banca que a nuvem foi validada, que há resultado de usabilidade 
 3. (Vercel criada e conectada ao GitHub, e Site URL e Redirect URLs do Supabase Auth já configurados: cada alteração na `main` publica sozinha.)
 4. Teste ponta a ponta com conta real: cadastrar, promover a Professor via SQL, vincular aos exemplos, registrar uma crise e ver o selo mudar para "Enviada". Roteiro na seção 4 do `DEPLOY_VERCEL.md`.
 5. Repetir a medição do botão de crise (RNF05) em um tablet e conferir o relatório do PEI impresso.
-6. Gravar e publicar o vídeo de demonstração.
+6. (Vídeo do pitch publicado no YouTube em 30/11: https://youtu.be/7h_UnCPRPrE.)
 7. Corrigir o artigo conforme os comentários da orientadora (pasta "ARTIGOS PARA CORRIGIR - BANCA FINAL", que ela cria no Drive) e ensaiar o pitch.
 
 ## 6. Onde está cada coisa
