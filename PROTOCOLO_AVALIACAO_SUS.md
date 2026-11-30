@@ -41,6 +41,29 @@ Data: ____/____/______  Assinatura ou aceite registrado: ______________________
 | Material | TCLE, ficha de observação (seção 6), cronômetro, formulário SUS (seção 7) |
 | Orientação ao participante | "Estamos avaliando o sistema, não você. Pense em voz alta. Pode dizer que algo ficou confuso." A equipe **não ajuda** durante a tarefa, salvo se o participante pedir; cada ajuda é anotada |
 
+### 4.1 Aplicação remota (link de teste + Google Forms)
+
+Preparada em 30/11/2026 para o educador testar e responder sozinho. **O formulário ainda não foi publicado** e nenhuma resposta foi coletada.
+
+| Item | Detalhe |
+|---|---|
+| Site de teste | https://rotinatea-teste.vercel.app (projeto Vercel `rotinatea-teste`, modo demonstração ligado, sem servidor: os registros ficam no aparelho; os pictogramas e as fontes vêm da internet). Separado do site oficial |
+| Formulário | "RotinaTEA - Avaliacao SUS com educadores", no Google Drive da equipe. Contém o termo (versão adaptada à aplicação remota), as tarefas T1 a T6, perfil (função, experiência, aparelho, conclusão das tarefas), os 10 itens SUS em grade e um comentário opcional. Não coleta e-mail |
+| Antes de enviar | Confirmar o termo com a orientadora, publicar o formulário (botão **Publicar**), abrir o link em uma janela anônima e conferir que não pede login |
+| Envio | Mandar só o link do formulário; o link do site de teste já está nele |
+
+**Diferenças em relação à sessão acompanhada**, a declarar no artigo: não há observação das tarefas, tempo cronometrado nem assinatura (o aceite é a primeira pergunta); a conclusão das tarefas é informada pelo próprio participante; como a resposta é anônima, não pode ser retirada depois do envio.
+
+**Pontuação na planilha de respostas.** Com as colunas na ordem do formulário (A = carimbo de data e hora, B a F = aceite, função, experiência, aparelho e tarefas, G a P = itens 1 a 10), usar na linha 2 de uma coluna livre e copiar para baixo:
+
+```
+=((G2-1)+(5-H2)+(I2-1)+(5-J2)+(K2-1)+(5-L2)+(M2-1)+(5-N2)+(O2-1)+(5-P2))*2,5
+```
+
+A amostra é de educadores: respostas com "Nunca trabalhei" em experiência, ou de função fora do público, são informadas à parte e não entram na média.
+
+**Para republicar o site de teste** (ele não é ligado ao GitHub): copiar o app com `git archive HEAD app` para uma pasta temporária, rodar `vercel link --project rotinatea-teste --scope rotina-tea` e `vercel deploy --prod` nela, e apagar a pasta. As variáveis do projeto já estão na Vercel.
+
 ## 5. Tarefas
 
 Cada participante executa as tarefas do seu perfil. A ordem é a mesma para todos.
