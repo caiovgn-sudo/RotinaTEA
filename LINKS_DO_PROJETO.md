@@ -14,7 +14,7 @@
 
 ## 📁 Pasta do Drive (Entrega Final)
 
-Arquivos atuais: `Artigo_RotinaTEA_v11` (.docx e .pdf), `Banner_RotinaTEA_v11` (.pptx e .pdf), `Pitch_Final_RotinaTEA_v11` (.pptx e .pdf) e `RotinaTEA Web.mp4`. Documentação: requisitos, padrões de projeto, heurística, interface, cronograma, relatório ABNT, pré-projeto e o formulário de validação. Versões antigas, com números sem comprovação, foram removidas em 24/11/2026.
+Arquivos atuais: `Artigo_RotinaTEA_v11` (.docx e .pdf), `Banner_RotinaTEA_v11` (.pptx e .pdf), `Pitch_Final_RotinaTEA_v11` (.pptx e .pdf), `pitch - RotinaTEA Web.mp4` (2:32, plano B do pitch) e `RotinaTEA Web.mp4` (5:07, completo). Documentação: requisitos, padrões de projeto, heurística, interface, cronograma, relatório ABNT, pré-projeto e o formulário de validação. Versões antigas, com números sem comprovação, foram removidas em 24/11/2026.
 
 ---
 

@@ -1,6 +1,6 @@
 # Organização do Drive e histórico do projeto — RotinaTEA
 
-Atualizado em 24/11/2026. Este documento tem uma cópia no Drive, na pasta raiz do RotinaTEA (`00_Indice_e_Historico_RotinaTEA.docx`). Serve para qualquer pessoa da equipe ou da orientação achar cada documento e entender o que já foi feito.
+Atualizado em 30/11/2026. Este documento tem uma cópia no Drive, na pasta raiz do RotinaTEA (`00_Indice_e_Historico_RotinaTEA.docx`). Serve para qualquer pessoa da equipe ou da orientação achar cada documento e entender o que já foi feito.
 
 ## 1. Mapa das pastas
 
@@ -15,7 +15,7 @@ A pasta do projeto segue o padrão das outras equipes (KIRA, PEI Vivo e demais):
 
 Regra para novos arquivos: um arquivo por versão atual; ao subir uma nova versão, a anterior vai para a lixeira, para ninguém abrir o arquivo errado.
 
-## 2. Inventário por pasta (24/11/2026)
+## 2. Inventário por pasta (30/11/2026)
 
 ### Documentação
 | Arquivo | Conteúdo |
@@ -47,7 +47,8 @@ Regra para novos arquivos: um arquivo por versão atual; ao subir uma nova vers�
 | Artigo_RotinaTEA_v11 (.docx e .pdf) | Artigo com os resultados reais da validação (22 respostas), figuras, gráficos, quadros e Anexo A |
 | Banner_RotinaTEA_v11 (.pptx e .pdf) | Banner de 90 × 120 cm no modelo da orientadora |
 | Pitch_Final_RotinaTEA_v11 (.pptx e .pdf) | Pitch de 7 slides e 7 minutos, com o tempo de cada slide nas notas |
-| RotinaTEA Web.mp4 | Vídeo de demonstração (plano B da apresentação) |
+| pitch - RotinaTEA Web.mp4 | Vídeo curto (2:32) com o fluxo principal: plano B da apresentação |
+| RotinaTEA Web.mp4 | Vídeo completo (5:07) com todas as funções: reserva para perguntas |
 
 ### Fora do Drive
 Código, testes, migrações e toda a documentação em Markdown estão no GitHub: https://github.com/caiovgn-sudo/RotinaTEA. O sistema publicado está em https://rotinatea.vercel.app.
@@ -66,6 +67,7 @@ Código, testes, migrações e toda a documentação em Markdown estão no GitHu
 | Qualidade (2) | 121 testes em 10 arquivos, integração contínua no GitHub, ESLint, auditoria de acessibilidade (axe-core e Lighthouse: acessibilidade 100 em produção após corrigir o contraste do cartão concluído) | 24/11 |
 | Publicação (1) | Site na Vercel com deploy automático pela `main` e Supabase Auth configurado | 24/11 |
 | Governança (3) | Protocolo do SUS com termo em rascunho, roteiro da banca final, plano de testes com evidências e lacunas declaradas | 24/11 |
+| Vídeos de demonstração (1) | Regravação em 30/11 do vídeo completo e do vídeo curto do pitch; correção da busca de pictogramas no ARASAAC (RF11), que retornava erro 400 | 30/11 |
 | Comparação com os modelos da orientadora | Diagrama de atividades, prioridades, rastreabilidade, gráficos, wireframes, referência da adaptação do SUS e Anexo A no artigo | 24/11 |
 
 ## 4. Substituições e remoções
