@@ -5,7 +5,7 @@
 **Responsáveis:** Caio Victor Galvão do Nascimento e Pedro Neves Alberto, que também desenvolveram o sistema (avaliação interna) · **Data:** novembro de 2026
 **Aderência aos eixos do TCC:** interação humano-computador, acessibilidade (WCAG 2.1 AA) e testes de usabilidade
 
-> **Limite importante.** Esta é uma inspeção feita pelos próprios autores, e não uma avaliação por especialistas independentes nem um teste com usuários. Ela serve para registrar o que o projeto já atende, apontar melhorias e preparar o teste com educadores (SUS), que **ainda não foi aplicado**. Os achados descrevem o que foi observado nas telas e no código, e não medem a satisfação de nenhum usuário.
+> **Limite importante.** Esta é uma inspeção feita pelos próprios autores, e não uma avaliação por especialistas independentes nem um teste com usuários. Ela serve para registrar o que o projeto já atende, apontar melhorias e preparar o teste com educadores (SUS), aplicado depois, em 30/11/2026 (`RESULTADOS_SUS.md`). Os achados descrevem o que foi observado nas telas e no código, e não medem a satisfação de nenhum usuário.
 
 ---
 
@@ -94,7 +94,7 @@ Telas inspecionadas: (1) entrada e perfis, (2) prancha do aluno, (3) temporizado
 
 ## 5. Próximos passos
 
-1. Aplicar o SUS e o teste de tarefas com educadores (ainda não feito) e comparar com esta inspeção.
+1. Fazer o teste de tarefas acompanhado (ainda não feito; o SUS remoto está em `RESULTADOS_SUS.md`) e comparar com esta inspeção.
 2. Acrescentar a recuperação de senha e decidir o envio do SUS pelo Professor.
 3. Repetir a medição do botão de crise (RNF05) em tablet real com o build publicado e testar com um leitor de tela.
 

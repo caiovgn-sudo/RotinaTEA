@@ -16,7 +16,7 @@ Estratégia de garantia da qualidade alinhada à norma **ISO/IEC 25010**, ao mod
 
 - **Plan (Planejar)**: Definição dos critérios de aceitação para cada estória de usuário e elaboração da matriz de rastreabilidade e casos de teste.
 - **Do (Executar)**: Implementação do software e execução dos testes automatizados e empíricos.
-- **Check (Verificar)**: Análise dos resultados dos testes, medição de cobertura de fluxos e validação de acessibilidade (contraste medido por varredura no navegador e por teste automatizado; axe-core foi executado sobre componentes em teste automatizado (seção 5); o Lighthouse foi executado no site publicado (seção 5); axe na página inteira **não foi executado**) e questionário SUS com educadores (**não aplicado**).
+- **Check (Verificar)**: Análise dos resultados dos testes, medição de cobertura de fluxos e validação de acessibilidade (contraste medido por varredura no navegador e por teste automatizado; axe-core foi executado sobre componentes em teste automatizado (seção 5); o Lighthouse foi executado no site publicado (seção 5); axe na página inteira **não foi executado**) e questionário SUS com educadores (aplicado em 30/11 a 5 participantes, média 96,0; `RESULTADOS_SUS.md`).
 - **Act (Agir)**: Correção de defeitos identificados, refinamento de fluxos visuais e atualização contínua da documentação técnica.
 
 ---
