@@ -41,7 +41,7 @@ O RotinaTEA é um Progressive Web App com prancha de rotina visual para o aluno 
 | RNF04 | Segurança | Supabase Auth, perfil fixado no servidor e RLS, com gravação de crises restrita a professor e coordenação | Migrações aplicadas em 28/10/2026 (4 políticas confirmadas) | Essencial |
 | RNF05 | Desempenho | Botão de crise com resposta em menos de 1 segundo, mesmo sem rede | Medição preliminar em 17/11/2026: cerca de 10 ms online e no máximo 14 ms offline simulado (ver seção 5.1) | Importante |
 | RNF06 | Manutenibilidade | Separação entre interface, regras e dados; testes automatizados | 121 testes em 10 arquivos, sem falhas | Importante |
-| RNF07 | Usabilidade | Pontuação SUS medida com educadores (meta: 68 pontos) | **SUS não aplicado** | Importante |
+| RNF07 | Usabilidade | Pontuação SUS medida com educadores (meta: 68 pontos) | Medido: 97,0 (5 participantes, 30/11) | Importante |
 
 ## 4. Regras de negócio
 
@@ -61,7 +61,7 @@ O RotinaTEA é um Progressive Web App com prancha de rotina visual para o aluno 
 | Agilidade | Registro de crise em menos de 1 segundo | Medição preliminar: cerca de 10 ms (ver seção 5.1); falta medir em tablet real |
 | Resiliência offline | 100% dos eventos gravados localmente sem conexão | Verificado em teste com IndexedDB simulado |
 | Privacidade | Nenhum nome ou foto de aluno em painéis ou relatórios | Verificado por regra e teste (código ALN-0000) |
-| Usabilidade | Média SUS de pelo menos 68 pontos | Não aplicado |
+| Usabilidade | Média SUS de pelo menos 68 pontos | Atingida na amostra inicial: 97,0 com 5 participantes (`RESULTADOS_SUS.md`) |
 
 > A meta do SUS é **68**, a média de referência da escala (BROOKE, 1996; SAURO; LEWIS), e é o valor usado no artigo e no sistema. Documentos antigos do projeto citavam 75; foram alinhados a 68.
 
@@ -84,7 +84,7 @@ O RotinaTEA é um Progressive Web App com prancha de rotina visual para o aluno 
 
 ## 7. Matriz de rastreabilidade dos objetivos específicos
 
-Mesma matriz do Quadro 5 do artigo (v11). Liga cada objetivo específico aos requisitos e regras que o concretizam e à verificação disponível.
+Mesma matriz do Quadro 5 do artigo (v12). Liga cada objetivo específico aos requisitos e regras que o concretizam e à verificação disponível.
 
 | Objetivo específico | Requisitos e regras | Prioridade | Verificação |
 |---|---|---|---|
@@ -92,6 +92,6 @@ Mesma matriz do Quadro 5 do artigo (v11). Liga cada objetivo específico aos req
 | b) Prancha, temporizador e crise em um clique | RF01, RF02, RF03; RNF01, RNF05; RN01 | Essencial | Testes de regras e de integração; medição preliminar do RNF05 (seção 5.1) |
 | c) Persistência local e fila de sincronização | RF09; RNF02, RNF04; RN03 | Essencial | `integracao.test.ts`, `sync.test.ts`; envio com conta real pendente |
 | d) Anonimização e consentimento (LGPD) | RF05, RF06; RNF03; RN02, RN04, RN05 | Essencial | Testes de anonimização e de bloqueio da coleta; revogação válida só no aparelho |
-| e) Avaliação de usabilidade (SUS) | RF12; RNF07 | Importante | Formulário implementado; aplicação com educadores pendente (`PROTOCOLO_AVALIACAO_SUS.md`) |
+| e) Avaliação de usabilidade (SUS) | RF12; RNF07 | Importante | Formulário implementado; aplicação remota a 5 participantes em 30/11 (`RESULTADOS_SUS.md`) |
 
 Fluxo do registro de crise (decisões e tentativas de envio): diagrama de atividades em `PROCESSOS_FLUXOS.md`, seção 2.1, e `imagens/diagramas/atividades-registro-crise.png`.

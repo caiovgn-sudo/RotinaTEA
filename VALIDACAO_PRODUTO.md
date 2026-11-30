@@ -48,7 +48,7 @@ Classificação feita pelos autores; uma resposta pode ter mais de uma sugestão
 2. Só 5 participantes eram educadores e 3 eram adultos no espectro; o formulário não tinha categoria para estudantes.
 3. 20 de 22 usaram o site; só 2 usaram apenas o aplicativo, então a instalação como PWA foi pouco avaliada.
 4. Respostas autodeclaradas, sem observação das tarefas e sem medição de tempo ou de cliques.
-5. **O SUS não foi aplicado.** Este questionário não substitui a avaliação de usabilidade com educadores.
+5. Este questionário não aplicou o SUS e não substitui essa avaliação, feita separadamente em 30/11/2026 com 5 participantes (`RESULTADOS_SUS.md`).
 6. Os resultados indicam **aceitação preliminar**. Não permitem generalizar nem afirmar que o sistema reduz as crises dos alunos.
 
 ## 4. Histórico e correção de dados

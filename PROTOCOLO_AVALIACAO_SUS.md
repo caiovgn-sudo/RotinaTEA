@@ -1,6 +1,6 @@
 # Protocolo de Avaliação de Usabilidade com Educadores (SUS) — RotinaTEA
 
-> **Pilares:** 2 (qualidade e evidência de teste) e 3 (governança de dados e ética). Documento de **preparação**: a avaliação **ainda não foi aplicada**. Nenhum resultado deste protocolo pode ser citado antes da coleta. Elaborado em 24/11/2026 a partir da seção 3.4 do artigo (v11), dos requisitos RF12 e RNF07 e de `VALIDACAO_PRODUTO.md`.
+> **Pilares:** 2 (qualidade e evidência de teste) e 3 (governança de dados e ética). Protocolo elaborado em 24/11/2026 a partir da seção 3.4 do artigo, dos requisitos RF12 e RNF07 e de `VALIDACAO_PRODUTO.md`. A aplicação **remota** (seção 4.1) foi feita em 30/11/2026; os resultados e limites estão em `RESULTADOS_SUS.md`. A sessão acompanhada (seções 4 a 6) não foi realizada.
 
 ## 1. Objetivo
 
@@ -43,7 +43,7 @@ Data: ____/____/______  Assinatura ou aceite registrado: ______________________
 
 ### 4.1 Aplicação remota (link de teste + Google Forms)
 
-Preparada em 30/11/2026 para o educador testar e responder sozinho. **O formulário ainda não foi publicado** e nenhuma resposta foi coletada.
+Usada em 30/11/2026 para o participante testar e responder sozinho: formulário publicado e 5 respostas coletadas.
 
 | Item | Detalhe |
 |---|---|
