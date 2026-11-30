@@ -1,6 +1,6 @@
 # Roteiro da banca final — RotinaTEA (7 minutos)
 
-Apresentadores: Caio (C) e Pedro (P). Meta: 6 min 30 s de fala e 30 s de folga. Slides: `Pitch_Final_RotinaTEA_v12.pptx` (7 slides, com o tempo de cada um nas notas; PDF de reserva). Atualizado em 24/11/2026; substitui o roteiro da pré-banca. **A data da banca não está definida neste repositório** (a orientação pede deixá-la em branco no cronograma).
+Apresentadores: Caio (C) e Pedro (P). Meta: 6 min 30 s de fala e 30 s de folga. Slides: `Pitch_Final_RotinaTEA_v13.pptx` (7 slides, com o tempo de cada um nas notas; PDF de reserva). Atualizado em 30/11/2026; substitui o roteiro da pré-banca. **A data da banca não está definida neste repositório** (a orientação pede deixá-la em branco no cronograma).
 
 ## 1. Divisão do tempo
 
@@ -11,7 +11,7 @@ Apresentadores: Caio (C) e Pedro (P). Meta: 6 min 30 s de fala e 30 s de folga. 
 | 1:15–2:00 | 3 A solução | P | Prancha e temporizador visual; crise em 1 clique; painel do PEI anonimizado. Falar pelo benefício. |
 | 2:00–4:30 | 4 Demonstração | C e P | Ao vivo, no modo Demonstração (seção 2). Plano B: `pitch - RotinaTEA Web.mp4` (2:32) aberto em outra aba. |
 | 4:30–5:15 | 5 Tecnologias | P | Uma escolha: dado gravado primeiro no aparelho (IndexedDB) e enviado depois ao Supabase, porque a internet das escolas é instável. |
-| 5:15–6:00 | 6 Resultados | P | 121 testes; 11 de 12 requisitos; cerca de 10 ms no botão de crise (medição preliminar); questionário com 22 participantes. SUS: média 97,0 com **5 participantes**, em aplicação remota. **Dizer que é uma amostra pequena.** |
+| 5:15–6:00 | 6 Resultados | P | 121 testes; 11 de 12 requisitos; cerca de 10 ms no botão de crise (medição preliminar); questionário com 24 participantes. **Dizer que o SUS com educadores ainda não tem resultado.** |
 | 6:00–6:30 | 7 Encerramento | C | Retomar o problema em uma frase, agradecer e deixar o slide aberto para as perguntas. |
 
 Se estourar o tempo, corte primeiro a lista de tecnologias e depois a segunda metade dos resultados.
@@ -23,8 +23,7 @@ Se estourar o tempo, corte primeiro a lista de tecnologias e depois a segunda me
 | 121 testes sem falhas | `npm test` (10 arquivos) |
 | 11 de 12 requisitos | `desenvolvimento/REQUISITOS_E_REGRAS_DE_NEGOCIO.md` (RF09 parcial) |
 | cerca de 10 ms | seção 5.1 do mesmo documento (computador, modo Demonstração) |
-| 22 participantes; 77,3% com nota 4 ou 5 na facilidade; 77,3% sem ajuda; 86,4% recomendariam, os demais "talvez" | `VALIDACAO_PRODUTO.md` |
-| SUS 97,0 (92,5 a 100), 5 participantes | `RESULTADOS_SUS.md` |
+| 24 participantes; 79,2% com nota 4 ou 5 na facilidade; 79,2% sem ajuda; 87,5% recomendariam, os demais "talvez" | `VALIDACAO_PRODUTO.md` |
 
 ## 2. Demonstração ao vivo (2 min 30 s)
 
@@ -47,7 +46,7 @@ Se algo travar, dizer "vou mostrar pelo vídeo" e abrir o vídeo curto do pitch,
 
 ## 4. Perguntas prováveis e respostas honestas
 
-1. **Foi testado com educadores?** Sim, de forma inicial. Cinco participantes usaram a versão de teste e responderam ao SUS remotamente: média 97,0 (92,5 a 100); um marcou a função "Outra" e, sem ele, a média é 96,25. Não observamos as tarefas, e as notas altas podem ter viés de cortesia. O questionário de validação teve 22 participantes, só 5 educadores.
+1. **Foi testado com educadores?** Ainda não. O SUS está implementado e há um protocolo de aplicação (`PROTOCOLO_AVALIACAO_SUS.md`); não temos nota para apresentar. O questionário de validação teve 24 participantes, só 6 educadores.
 2. **O questionário prova que o sistema funciona?** Não. É amostra de conveniência, autodeclarada, e indica aceitação preliminar; não permite generalizar nem afirmar redução de crises.
 3. **A nuvem funciona?** A fila de sincronização é idempotente e foi testada com um dublê do Supabase (17 testes de integração). Falta o teste ponta a ponta com conta real.
 4. **Como protege dados de crianças (LGPD)?** Aluno só por código anonimizado (RN02), IP mascarado, termo de consentimento revogável com bloqueio de novos registros no aparelho, RLS por perfil. Limitação: sem regra equivalente de revogação no servidor.
@@ -55,7 +54,7 @@ Se algo travar, dizer "vou mostrar pelo vídeo" e abrir o vídeo curto do pitch,
 6. **Diferença para Tiimo, Rotina Divertida e SymboTalk?** Eles organizam a rotina ou a comunicação; o RotinaTEA liga a rotina ao registro de crise e ao relatório do PEI.
 7. **Diagnostica ou prevê crises?** Não. São contagens simples, com aviso quando há menos de 5 crises.
 8. **Por que PWA?** Instala sem loja, funciona offline e usa uma base de código para tablet e celular.
-9. **O que falta?** SUS com mais educadores e observação das tarefas, teste de sincronização com conta real no site publicado (já em https://rotinatea.vercel.app), teste em tablet e com leitor de tela, e o vídeo de demonstração no YouTube.
+9. **O que falta?** SUS com educadores, teste de sincronização com conta real no site publicado (já em https://rotinatea.vercel.app), teste em tablet e com leitor de tela, e o vídeo de demonstração no YouTube.
 10. **Por que mudaram de API própria para Supabase?** Para reduzir código e superfície de ataque em um projeto de dois autores; o RLS aplica a separação por perfil (ADR em `ARQUITETURA_ENGENHARIA.md`).
 
 ## 5. Checklist de ensaio
@@ -63,5 +62,5 @@ Se algo travar, dizer "vou mostrar pelo vídeo" e abrir o vídeo curto do pitch,
 - [ ] Cronometrar duas execuções completas; alvo de 6:30.
 - [ ] Combinar quem troca de slide e quem opera o site.
 - [ ] Servidor no ar, rede testada, PDF do pitch e os dois vídeos no pendrive.
-- [ ] Banner (90 × 120 cm) impresso a partir de `Banner_RotinaTEA_v12.pdf`.
+- [ ] Banner (90 × 120 cm) impresso a partir de `Banner_RotinaTEA_v13.pdf`.
 - [ ] Ensaiar a resposta sobre os limites da validação (perguntas 1 e 2).

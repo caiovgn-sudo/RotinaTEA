@@ -30,8 +30,8 @@ React 18 · TypeScript · Vite · vite-plugin-pwa (Service Worker) · IndexedDB 
 | Testes automatizados | 121 testes em 10 arquivos, sem falhas (`npm test`); integração contínua no GitHub Actions |
 | Sincronização com o Supabase | Testada com um dublê; teste ponta a ponta com conta real **pendente** |
 | Publicação (Vercel) | **Publicado em 24/11/2026**: https://rotinatea.vercel.app (modo de demonstração desligado, só contas reais). Deploy automático pela `main`; Site URL do Supabase Auth configurado. Teste de ponta a ponta com conta real **pendente** |
-| Validação com usuários (questionário de 7 perguntas) | 22 respostas, amostra de conveniência; aceitação preliminar favorável ([VALIDACAO_PRODUTO.md](VALIDACAO_PRODUTO.md)) |
-| Avaliação de usabilidade (SUS) com educadores | Aplicada em 30/11 a 5 participantes (remota): média **97,0**, meta 68. Amostra pequena, sem generalização ([RESULTADOS_SUS.md](RESULTADOS_SUS.md)) |
+| Validação com usuários (questionário de 7 perguntas) | 24 respostas, amostra de conveniência; aceitação preliminar favorável ([VALIDACAO_PRODUTO.md](VALIDACAO_PRODUTO.md)) |
+| Avaliação de usabilidade (SUS) com educadores | **Em coleta**, ainda sem resultados |
 | Dados | Fictícios; nenhuma criança real; alunos identificados só por código |
 
 ### Telas (modo de demonstração, dados fictícios)
@@ -59,7 +59,7 @@ Enquanto ferramentas existentes focam exclusivamente em comunicação alternativ
 ## 🏛️ Alinhamento aos 5 Eixos Acadêmicos (CEUNI FAMETRO / ENADE)
 
 1. **Eixo 1 — Tecnologia e Desenvolvimento de Software**: Engenharia de requisitos com foco em acessibilidade cognitiva, modelagem UML (casos de uso, classes, sequência), arquitetura cliente-servidor e frontend reativo PWA.
-2. **Eixo 2 — Interação Humano-Computador (IHC) e UX/UI**: Design centrado no usuário neurodivergente, conformidade WCAG 2.1 AA, paleta de cores atenuadas, navegação por teclado e avaliação de usabilidade (questionário de validação com 22 respostas; SUS com 5 participantes).
+2. **Eixo 2 — Interação Humano-Computador (IHC) e UX/UI**: Design centrado no usuário neurodivergente, conformidade WCAG 2.1 AA, paleta de cores atenuadas, navegação por teclado e avaliação de usabilidade (questionário de validação com 24 respostas; SUS em coleta, sem resultados).
 3. **Eixo 3 — Dados, Inteligência e Infraestrutura**: Persistência relacional e local (IndexedDB offline-first), painéis analíticos com correlação temporal e autenticação e controle de acesso por perfil (Supabase Auth e RLS).
 4. **Eixo 4 — Gestão, Negócios e Governança de TI**: Otimização processual em sala de aula (registro sem sobrecarga), governança baseada em ITIL enxuto e exportação estruturada para o PEI.
 5. **Eixo 5 — Transversal: Ética, Sustentabilidade e Sociedade (ODS)**: Alinhamento ao ODS 4 (Educação de Qualidade), principal, e ao ODS 3 (Saúde e Bem-Estar), complementar; conformidade rigorosa com a LGPD (anonimização na origem de dados de menores).
@@ -70,10 +70,10 @@ Enquanto ferramentas existentes focam exclusivamente em comunicação alternativ
 
 - [README.md](README.md): Visão geral, guia de instalação e execução.
 - [desenvolvimento/](desenvolvimento/): [Requisitos e regras de negócio](desenvolvimento/REQUISITOS_E_REGRAS_DE_NEGOCIO.md), [Padrões de projeto](desenvolvimento/PADROES_DE_PROJETO.md), [Avaliação heurística](desenvolvimento/AVALIACAO_HEURISTICA.md) e [Documento de interface (wireframes)](desenvolvimento/DOCUMENTO_DE_INTERFACE.md).
-- [VALIDACAO_PRODUTO.md](VALIDACAO_PRODUTO.md): Resultados do questionário de validação com 22 participantes, sugestões e limites. Apresentação dos resultados: [Resultados_Validacao_RotinaTEA.pdf](Resultados_Validacao_RotinaTEA.pdf); gráficos em `imagens/graficos/`.
+- [VALIDACAO_PRODUTO.md](VALIDACAO_PRODUTO.md): Resultados do questionário de validação com 24 participantes, sugestões e limites. Apresentação dos resultados: [Resultados_Validacao_RotinaTEA.pdf](Resultados_Validacao_RotinaTEA.pdf); gráficos em `imagens/graficos/`.
 - [ORGANIZACAO_DO_DRIVE.md](ORGANIZACAO_DO_DRIVE.md): Mapa das pastas do Drive, inventário por pasta, histórico do que foi feito e pendências.
 - [RotinaTEA_DiagramaAtividades.pdf](RotinaTEA_DiagramaAtividades.pdf): Diagrama de atividades do registro de crise e do envio ao servidor (com o texto em [PROCESSOS_FLUXOS.md](PROCESSOS_FLUXOS.md), seção 2.1).
-- [PROTOCOLO_AVALIACAO_SUS.md](PROTOCOLO_AVALIACAO_SUS.md) e [RESULTADOS_SUS.md](RESULTADOS_SUS.md): Protocolo, termo e tarefas da avaliação SUS, e os resultados da aplicação remota com 5 participantes.
+- [PROTOCOLO_AVALIACAO_SUS.md](PROTOCOLO_AVALIACAO_SUS.md): Protocolo de aplicação do SUS com educadores (coleta em andamento, sem resultados), com rascunho de termo, tarefas e ficha de observação.
 - [CRONOGRAMA.md](CRONOGRAMA.md): Cronograma de entregas e situação atual (a data da banca fica em branco).
 - [ROTEIRO_BANCA_FINAL.md](ROTEIRO_BANCA_FINAL.md) e [GUIA_DO_DONO.md](GUIA_DO_DONO.md): Roteiro de 7 minutos com perguntas e respostas honestas, e guia de estado real do projeto.
 - [CHECKLIST.md](CHECKLIST.md): Auditoria técnica de 26/10/2026 (histórica; a situação atual está no início do arquivo).
