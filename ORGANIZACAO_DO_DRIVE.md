@@ -51,7 +51,7 @@ Regra para novos arquivos: um arquivo por versão atual; ao subir uma nova vers�
 | RotinaTEA Web.mp4 | Vídeo completo (5:07) com todas as funções: reserva para perguntas |
 
 ### Fora do Drive
-Código, testes, migrações e toda a documentação em Markdown estão no GitHub: https://github.com/caiovgn-sudo/RotinaTEA. O sistema publicado está em https://rotinatea.vercel.app.
+Código, testes, migrações e toda a documentação em Markdown estão no GitHub: https://github.com/caiovgn-sudo/RotinaTEA. O sistema publicado está em https://rotinatea.vercel.app, e o vídeo do pitch, no YouTube (não listado): https://youtu.be/7h_UnCPRPrE.
 
 ## 3. O que foi feito (histórico por frente)
 
@@ -81,6 +81,6 @@ Código, testes, migrações e toda a documentação em Markdown estão no GitHu
 1. Aplicar o SUS com educadores, seguindo o protocolo, e só então citar resultados.
 2. Testar a sincronização com conta real no site publicado.
 3. Trocar a chave pública do Supabase.
-4. Gravar e publicar o vídeo de demonstração.
+4. Ensaiar o pitch com o vídeo de apoio.
 5. Confirmar com a orientadora a prioridade dos requisitos e a necessidade de aprovação do termo de consentimento.
 6. Corrigir o artigo conforme os comentários da pasta "ARTIGOS PARA CORRIGIR - BANCA FINAL", quando a orientadora enviar.

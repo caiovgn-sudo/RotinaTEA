@@ -109,7 +109,7 @@ npm test
 
 A aplicação estará disponível em `http://localhost:5173`. Para ver o sistema sem criar conta, abra **Entrar → Demonstração** e escolha um perfil (dados fictícios, nada é enviado a servidor).
 
-> **Vídeo de demonstração:** ainda não publicado. O link será acrescentado aqui e em `LINKS_DO_PROJETO.md`.
+> **Vídeo de demonstração (pitch, 2:32):** https://youtu.be/7h_UnCPRPrE (não listado no YouTube, publicado em 30/11/2026; dados fictícios).
 
 
 ---

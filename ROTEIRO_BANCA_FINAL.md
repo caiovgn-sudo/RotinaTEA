@@ -9,7 +9,7 @@ Apresentadores: Caio (C) e Pedro (P). Meta: 6 min 30 s de fala e 30 s de folga. 
 | 0:00–0:15 | 1 Capa | C | Nome, curso, orientadora e a frase de uma linha. Entrar logo no problema. |
 | 0:15–1:15 | 2 O problema | C | O professor interrompe a mediação para anotar a crise e o PEI chega à reunião com relatos soltos. Citar a fonte (Silva e Camargo, 2021). **Não citar número de pesquisa própria sobre a dor.** |
 | 1:15–2:00 | 3 A solução | P | Prancha e temporizador visual; crise em 1 clique; painel do PEI anonimizado. Falar pelo benefício. |
-| 2:00–4:30 | 4 Demonstração | C e P | Ao vivo, no modo Demonstração (seção 2). Plano B: `pitch - RotinaTEA Web.mp4` (2:32) aberto em outra aba. |
+| 2:00–4:30 | 4 Demonstração | C e P | Ao vivo, no modo Demonstração (seção 2). Plano B: `pitch - RotinaTEA Web.mp4` (2:32) aberto em outra aba (cópia on-line: https://youtu.be/7h_UnCPRPrE). |
 | 4:30–5:15 | 5 Tecnologias | P | Uma escolha: dado gravado primeiro no aparelho (IndexedDB) e enviado depois ao Supabase, porque a internet das escolas é instável. |
 | 5:15–6:00 | 6 Resultados | P | 121 testes; 11 de 12 requisitos; cerca de 10 ms no botão de crise (medição preliminar); questionário com 24 participantes. **Dizer que o SUS com educadores ainda não tem resultado.** |
 | 6:00–6:30 | 7 Encerramento | C | Retomar o problema em uma frase, agradecer e deixar o slide aberto para as perguntas. |
@@ -54,7 +54,7 @@ Se algo travar, dizer "vou mostrar pelo vídeo" e abrir o vídeo curto do pitch,
 6. **Diferença para Tiimo, Rotina Divertida e SymboTalk?** Eles organizam a rotina ou a comunicação; o RotinaTEA liga a rotina ao registro de crise e ao relatório do PEI.
 7. **Diagnostica ou prevê crises?** Não. São contagens simples, com aviso quando há menos de 5 crises.
 8. **Por que PWA?** Instala sem loja, funciona offline e usa uma base de código para tablet e celular.
-9. **O que falta?** SUS com educadores, teste de sincronização com conta real no site publicado (já em https://rotinatea.vercel.app), teste em tablet e com leitor de tela, e o vídeo de demonstração no YouTube.
+9. **O que falta?** SUS com educadores, teste de sincronização com conta real no site publicado (já em https://rotinatea.vercel.app), e teste em tablet e com leitor de tela.
 10. **Por que mudaram de API própria para Supabase?** Para reduzir código e superfície de ataque em um projeto de dois autores; o RLS aplica a separação por perfil (ADR em `ARQUITETURA_ENGENHARIA.md`).
 
 ## 5. Checklist de ensaio
