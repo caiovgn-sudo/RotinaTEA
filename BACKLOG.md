@@ -8,7 +8,7 @@ Acompanhamento ágil das entregas do projeto alinhadas ao cronograma de 14 seman
 
 ### 📌 Backlog (A Fazer)
 - [~] **US09**: Relatório PEI para impressão/PDF via `@media print` (parcial: sem gráficos dedicados nem geração de arquivo no servidor).
-- [x] **US10**: Formulário SUS implementado (10 itens, cálculo e classificação); a resposta agora é **gravada** (local primeiro; envio ao Supabase pela fila, após aplicar a migração `20261028000003_respostas_sus.sql`); aplicado a 5 participantes em 30/11/2026 por formulário remoto (`RESULTADOS_SUS.md`).
+- [~] **US10**: Formulário SUS implementado (10 itens, cálculo e classificação); a resposta agora é **gravada** (local primeiro; envio ao Supabase pela fila, após aplicar a migração `20261028000003_respostas_sus.sql`); a aplicação com educadores não foi realizada.
 - [x] **US11**: Modo de alto contraste preto/amarelo suave alternativo para baixa visão associada (seletor no Header).
 - [x] **US12**: Integração remota com a API de busca online do ARASAAC quando houver conectividade (busca em tempo real no ConfiguracaoRotina).
 
@@ -84,7 +84,7 @@ Acompanhamento ágil das entregas do projeto alinhadas ao cronograma de 14 seman
 1. **Deploy Vercel** — Conectar repositório, configurar variáveis de ambiente (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`)
 2. **Supabase Production** — Aplicar migração `20261013000001_schema_inicial.sql` no projeto produção, habilitar RLS
 3. **Testes E2E** — Cypress/Playwright para fluxos críticos (crise 1-clique, sync offline→online, login)
-4. **Coleta SUS Real** — feita em 30/11/2026 (`RESULTADOS_SUS.md`); uma rodada acompanhada e com mais participantes segue como melhoria
+4. **Coleta SUS Real** — Aplicar formulário com educadores parceiros, consolidar resultados no TCC
 5. **Documentação Final** — Atualizar `README.md` com URLs de produção, gerar `LINKS_DO_PROJETO.md`
 
 ---
@@ -141,15 +141,3 @@ Detalhes, antes/depois e roteiro de teste em [MELHORIAS_UX_2026-10.md](MELHORIAS
 - **Dados da validação:** 22 respostas reais (`VALIDACAO_PRODUTO.md`); números antigos sem comprovação foram retirados.
 - **Lighthouse (24/11/2026):** a 1.ª execução em produção acusou contraste abaixo de 4,5:1 no cartão concluído (`opacity`), nomes acessíveis e `robots.txt`; corrigido no PR 7 e repetido: acessibilidade 100, boas práticas 100, SEO 100, desempenho 90. Falta medir as demais visões e os modos de alto contraste.
 - **Aberto:** Prettier; 10 avisos de lint (React Compiler); 4 avisos de ferramentas de build; SUS com educadores; teste de sincronização com conta real; teste em tablet e com leitor de tela; vídeo de demonstração.
-
----
-
-## 📊 Avaliação SUS de 30/11/2026 (Pilar 2)
-
-SUS aplicado remotamente em 30/11 a 5 participantes: média 97,0 (92,5 a 100); detalhes e limites em `RESULTADOS_SUS.md`. Sugestões dos participantes, **ainda não implementadas**:
-
-- [ ] **US-SUS1**: tornar a navegação mais clara no primeiro uso.
-- [ ] **US-SUS2**: deixar mais claros os avisos de salvamento e sincronização.
-- [ ] **US-SUS3**: atalhos de gatilho no registro de crise.
-- [ ] **US-SUS4**: modo foco do aluno (atividade atual e próxima).
-- [ ] **US-SUS5**: avaliar fotos reais (LGPD e RN02) e leitura em voz alta opcional (sem excesso de estímulo).

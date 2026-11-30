@@ -23,10 +23,9 @@ Regra para novos arquivos: um arquivo por versão atual; ao subir uma nova vers�
 | Pré Projeto RotinaTEA.docx | Pré-projeto de agosto (registro histórico: ainda cita a API Node.js e o JWT do desenho inicial) |
 | Cronograma_RotinaTEA (.docx e .pdf) | Cronograma de entregas e situação; a data da banca fica em branco |
 | RotinaTEA - Requisitos e Regras de Negocio.docx | 12 RF, 7 RNF e 5 RN, com situação, prioridade (proposta) e matriz de rastreabilidade |
-| RotinaTEA - Protocolo de Avaliacao SUS.docx | Protocolo de aplicação do SUS com educadores (aplicado remotamente em 30/11) |
-| Validação do RotinaTEA (formulário) | Formulário de validação com usuários (22 respostas) |
-| Resultados do SUS (RotinaTEA - Resultados SUS.docx) | Notas, médias, sugestões e limites da avaliação de 30/11 |
-| Resultados_Validacao_RotinaTEA (.pptx e .pdf) | Apresentação dos resultados das 22 respostas e dos limites |
+| RotinaTEA - Protocolo de Avaliacao SUS.docx | Protocolo de aplicação do SUS com educadores (coleta em andamento, sem resultados) |
+| Validação do RotinaTEA (formulário) | Formulário de validação com usuários (24 respostas) |
+| Resultados_Validacao_RotinaTEA (.pptx e .pdf) | Apresentação dos resultados das 24 respostas e dos limites |
 
 ### Desenvolvimento
 | Arquivo | Conteúdo |
@@ -45,9 +44,9 @@ Regra para novos arquivos: um arquivo por versão atual; ao subir uma nova vers�
 ### Entrega Final
 | Arquivo | Conteúdo |
 |---|---|
-| Artigo_RotinaTEA_v12 (.docx e .pdf) | Artigo com os resultados reais da validação (22 respostas) e do SUS (5 participantes), figuras, gráficos, quadros e Anexo A |
-| Banner_RotinaTEA_v12 (.pptx e .pdf) | Banner de 90 × 120 cm no modelo da orientadora |
-| Pitch_Final_RotinaTEA_v12 (.pptx e .pdf) | Pitch de 7 slides e 7 minutos, com o tempo de cada slide nas notas |
+| Artigo_RotinaTEA_v13 (.docx e .pdf) | Artigo com os resultados reais da validação (24 respostas), figuras, gráficos, quadros e Anexo A |
+| Banner_RotinaTEA_v13 (.pptx e .pdf) | Banner de 90 × 120 cm no modelo da orientadora |
+| Pitch_Final_RotinaTEA_v13 (.pptx e .pdf) | Pitch de 7 slides e 7 minutos, com o tempo de cada slide nas notas |
 | pitch - RotinaTEA Web.mp4 | Vídeo curto (2:32) com o fluxo principal: plano B da apresentação |
 | RotinaTEA Web.mp4 | Vídeo completo (5:07) com todas as funções: reserva para perguntas |
 
@@ -64,23 +63,22 @@ Código, testes, migrações e toda a documentação em Markdown estão no GitHu
 | Pré-banca (1) | Slides, roteiro de 7 minutos e vídeo de demonstração | 29/10 |
 | Documentos de desenvolvimento (1 e 2) | Requisitos e regras, padrões de projeto, heurística, documento de interface, ODS 4 e 3, cronograma | 16 a 17/11 |
 | Artigo, banner e pitch (1) | Artigo v1 a v11, banner e pitch nos modelos da orientadora, relatório ABNT | 29/10 a 24/11 |
-| Validação com usuários (2 e 3) | Formulário anônimo de 7 perguntas; 22 respostas; resultados em `VALIDACAO_PRODUTO.md`; números sem comprovação (46 respostas, 85%, 92%) retirados de todos os documentos | 23 e 24/11 |
+| Validação com usuários (2 e 3) | Formulário anônimo de 7 perguntas; 24 respostas; resultados em `VALIDACAO_PRODUTO.md`; números sem comprovação (46 respostas, 85%, 92%) retirados de todos os documentos | 23 e 24/11 |
 | Qualidade (2) | 121 testes em 10 arquivos, integração contínua no GitHub, ESLint, auditoria de acessibilidade (axe-core e Lighthouse: acessibilidade 100 em produção após corrigir o contraste do cartão concluído) | 24/11 |
 | Publicação (1) | Site na Vercel com deploy automático pela `main` e Supabase Auth configurado | 24/11 |
 | Governança (3) | Protocolo do SUS com termo em rascunho, roteiro da banca final, plano de testes com evidências e lacunas declaradas | 24/11 |
 | Vídeos de demonstração (1) | Regravação em 30/11 do vídeo completo e do vídeo curto do pitch; correção da busca de pictogramas no ARASAAC (RF11), que retornava erro 400 | 30/11 |
-| Avaliação SUS (2 e 3) | Site de teste, formulário com termo e aplicação a 5 participantes (média 97,0); artigo, banner e pitch v12 | 30/11 |
 | Comparação com os modelos da orientadora | Diagrama de atividades, prioridades, rastreabilidade, gráficos, wireframes, referência da adaptação do SUS e Anexo A no artigo | 24/11 |
 
 ## 4. Substituições e remoções
 
 - Removida a pesquisa antiga "Pesquisa: RotinaTEA" (4 respostas) da Entrega Parcial; não é usada no projeto.
 - Versões anteriores do artigo (v10), do banner e do pitch, que citavam números sem comprovação, foram removidas da Entrega Final; as versões v11 as substituíram.
-- Em 30/11, a v12 (com o SUS) substituiu a v11 do artigo, do banner e do pitch.
+- Em 30/11, a v13 (questionário com 24 respostas) passou a ser a versão atual do artigo, do banner e do pitch. A v12, que trazia uma rodada do SUS depois descartada, foi retirada.
 
 ## 5. Pendências (dependem da equipe)
 
-1. Repetir o SUS com mais educadores e observação das tarefas, se houver prazo.
+1. Aplicar o SUS com educadores, seguindo o protocolo, e só então citar resultados.
 2. Testar a sincronização com conta real no site publicado.
 3. Trocar a chave pública do Supabase.
 4. Gravar e publicar o vídeo de demonstração.

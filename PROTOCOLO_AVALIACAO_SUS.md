@@ -1,6 +1,6 @@
 # Protocolo de Avaliação de Usabilidade com Educadores (SUS) — RotinaTEA
 
-> **Pilares:** 2 (qualidade e evidência de teste) e 3 (governança de dados e ética). Protocolo elaborado em 24/11/2026 a partir da seção 3.4 do artigo, dos requisitos RF12 e RNF07 e de `VALIDACAO_PRODUTO.md`. A aplicação **remota** (seção 4.1) foi feita em 30/11/2026; os resultados e limites estão em `RESULTADOS_SUS.md`. A sessão acompanhada (seções 4 a 6) não foi realizada.
+> **Pilares:** 2 (qualidade e evidência de teste) e 3 (governança de dados e ética). Documento de **preparação**: a avaliação **ainda não tem resultados**. Nenhum resultado deste protocolo pode ser citado antes da coleta. Elaborado em 24/11/2026 a partir da seção 3.4 do artigo (v11), dos requisitos RF12 e RNF07 e de `VALIDACAO_PRODUTO.md`.
 
 ## 1. Objetivo
 
@@ -43,14 +43,14 @@ Data: ____/____/______  Assinatura ou aceite registrado: ______________________
 
 ### 4.1 Aplicação remota (link de teste + Google Forms)
 
-Usada em 30/11/2026 para o participante testar e responder sozinho: formulário publicado e 5 respostas coletadas.
+Publicada em 30/11/2026 para o educador testar e responder sozinho. Uma primeira rodada foi **descartada pela equipe**: o link foi enviado a todos ao mesmo tempo e as respostas chegaram rápido demais para o roteiro de 15 a 20 minutos. As respostas foram apagadas e não são usadas. **Na nova coleta, enviar a um participante por vez** e esperar a resposta antes do próximo. Não há aprovação registrada de comitê de ética; segundo a equipe, a orientadora autorizou seguir assim.
 
 | Item | Detalhe |
 |---|---|
 | Site de teste | https://rotinatea-teste.vercel.app (projeto Vercel `rotinatea-teste`, modo demonstração ligado, sem servidor: os registros ficam no aparelho; os pictogramas e as fontes vêm da internet). Separado do site oficial |
 | Formulário | "RotinaTEA - Avaliacao SUS com educadores", no Google Drive da equipe. Contém o termo (versão adaptada à aplicação remota), as tarefas T1 a T6, perfil (função, experiência, aparelho, conclusão das tarefas), os 10 itens SUS em grade e um comentário opcional. Não coleta e-mail |
 | Antes de enviar | Confirmar o termo com a orientadora, publicar o formulário (botão **Publicar**), abrir o link em uma janela anônima e conferir que não pede login |
-| Envio | Mandar só o link do formulário; o link do site de teste já está nele |
+| Envio | Mandar só o link do formulário, **a um participante por vez**; o link do site de teste já está nele |
 
 **Diferenças em relação à sessão acompanhada**, a declarar no artigo: não há observação das tarefas, tempo cronometrado nem assinatura (o aceite é a primeira pergunta); a conclusão das tarefas é informada pelo próprio participante; como a resposta é anônima, não pode ser retirada depois do envio.
 
