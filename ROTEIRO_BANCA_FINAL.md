@@ -9,7 +9,7 @@ Apresentadores: Caio (C) e Pedro (P). Meta: 6 min 30 s de fala e 30 s de folga. 
 | 0:00–0:15 | 1 Capa | C | Nome, curso, orientadora e a frase de uma linha. Entrar logo no problema. |
 | 0:15–1:15 | 2 O problema | C | O professor interrompe a mediação para anotar a crise e o PEI chega à reunião com relatos soltos. Citar a fonte (Silva e Camargo, 2021). **Não citar número de pesquisa própria sobre a dor.** |
 | 1:15–2:00 | 3 A solução | P | Prancha e temporizador visual; crise em 1 clique; painel do PEI anonimizado. Falar pelo benefício. |
-| 2:00–4:30 | 4 Demonstração | C e P | Ao vivo, no modo Demonstração (seção 2). Plano B: `RotinaTEA Web.mp4` aberto em outra aba. |
+| 2:00–4:30 | 4 Demonstração | C e P | Ao vivo, no modo Demonstração (seção 2). Plano B: `pitch - RotinaTEA Web.mp4` (2:32) aberto em outra aba. |
 | 4:30–5:15 | 5 Tecnologias | P | Uma escolha: dado gravado primeiro no aparelho (IndexedDB) e enviado depois ao Supabase, porque a internet das escolas é instável. |
 | 5:15–6:00 | 6 Resultados | P | 121 testes; 11 de 12 requisitos; cerca de 10 ms no botão de crise (medição preliminar); questionário com 22 participantes. **Dizer que o SUS com educadores não foi aplicado.** |
 | 6:00–6:30 | 7 Encerramento | C | Retomar o problema em uma frase, agradecer e deixar o slide aberto para as perguntas. |
@@ -27,7 +27,7 @@ Se estourar o tempo, corte primeiro a lista de tecnologias e depois a segunda me
 
 ## 2. Demonstração ao vivo (2 min 30 s)
 
-Antes: servidor rodando (`npm run dev` em `app`, http://localhost:5173), página aberta, zoom de 110% a 125%, outras abas fechadas, `RotinaTEA Web.mp4` pronto.
+Antes: servidor rodando (`npm run dev` em `app`, http://localhost:5173), página aberta, zoom de 110% a 125%, outras abas fechadas, `pitch - RotinaTEA Web.mp4` pronto. O vídeo completo `RotinaTEA Web.mp4` (5:07) fica como reserva para perguntas sobre outras funções.
 
 1. **Entrada (15 s, C):** Entrar, Demonstração, perfil Professor. "Dados fictícios; alunos só por código."
 2. **Prancha e temporizador (35 s, C):** rotina do aluno e anel de tempo. "Sem alarme sonoro, de propósito."
@@ -35,7 +35,7 @@ Antes: servidor rodando (`npm run dev` em `app`, http://localhost:5173), página
 4. **Coordenação / PEI (45 s, P):** padrões por dia, faixa de horário e dia da semana; relatório. "Com menos de 5 crises o sistema avisa que são poucos dados."
 5. **Contraste (15 s, C):** trocar o modo. "Três modos, medidos por teste automatizado."
 
-Se algo travar, dizer "vou mostrar pelo vídeo" e abrir o vídeo, sem tentar consertar ao vivo.
+Se algo travar, dizer "vou mostrar pelo vídeo" e abrir o vídeo curto do pitch, sem tentar consertar ao vivo. Ele pode ser encerrado na tela "Obrigado".
 
 ## 3. Riscos da demonstração
 
@@ -61,6 +61,6 @@ Se algo travar, dizer "vou mostrar pelo vídeo" e abrir o vídeo, sem tentar con
 
 - [ ] Cronometrar duas execuções completas; alvo de 6:30.
 - [ ] Combinar quem troca de slide e quem opera o site.
-- [ ] Servidor no ar, rede testada, PDF do pitch e vídeo no pendrive.
+- [ ] Servidor no ar, rede testada, PDF do pitch e os dois vídeos no pendrive.
 - [ ] Banner (90 × 120 cm) impresso a partir de `Banner_RotinaTEA_v11.pdf`.
 - [ ] Ensaiar a resposta sobre os limites da validação (perguntas 1 e 2).
