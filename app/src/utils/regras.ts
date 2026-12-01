@@ -26,6 +26,15 @@ export function podeExcluirCrise(crise: Pick<RegistroCrise, 'dataHoraFim'>): boo
   return crise.dataHoraFim !== null;
 }
 
+/** Crises fictícias criadas no aparelho para a demonstração; nunca são enviadas ao servidor. */
+export const IDS_CRISES_EXEMPLO = ['f0000001-0000-4000-a000-000000000001', 'f0000001-0000-4000-a000-000000000002'] as const;
+
+/** Fora do modo demonstração, os exemplos não entram no histórico, no envio nem nas métricas do PEI. */
+export function crisesVisiveis<T extends { id: string }>(crises: T[], modoDemo: boolean): T[] {
+  if (modoDemo) return crises;
+  return crises.filter((c) => !(IDS_CRISES_EXEMPLO as readonly string[]).includes(c.id));
+}
+
 /** Perfis autorizados a registrar crises; espelha a RLS de `registros_crise` (migração 20261028000002). */
 export const PERFIS_REGISTRAM_CRISE: readonly PerfilUsuario[] = ['PROFESSOR', 'COORDENACAO'];
 

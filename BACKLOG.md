@@ -74,7 +74,7 @@ Acompanhamento ágil das entregas do projeto alinhadas ao cronograma de 14 seman
 
 ### Testes & Build
 - ✅ `npm run build` — TypeScript strict + Vite production build sem erros
-- ✅ `npm test` — Vitest: 121 testes (10 arquivos) importando o código real (`utils/regras`, `services/filaSync`, `utils/tempo`): RN01, RN02, RN03, mascaramento de IP, perfil padrão, perfis que registram crise, visibilidade por perfil, estados de sincronização, registro de atividades, IP mascarado, bloqueio da coleta ao revogar, cálculo do SUS, agregações do PEI, integração do IndexedDB com a fila (fake-indexeddb), configuração de publicação e contraste da paleta (lê o `index.css`)
+- ✅ `npm test` — Vitest: 126 testes (10 arquivos) importando o código real (`utils/regras`, `services/filaSync`, `utils/tempo`): RN01, RN02, RN03, mascaramento de IP, perfil padrão, perfis que registram crise, visibilidade por perfil, estados de sincronização, registro de atividades, IP mascarado, bloqueio da coleta ao revogar, cálculo do SUS, agregações do PEI, integração do IndexedDB com a fila (fake-indexeddb), configuração de publicação e contraste da paleta (lê o `index.css`)
 - ✅ Lint: ESLint configurado em 24/11/2026 (`npm run lint`, no CI): 0 erros e 10 avisos das regras do React Compiler (`set-state-in-effect` e `immutability`), mantidos como aviso até uma refatoração planejada; Prettier não configurado
 
 ---
@@ -144,9 +144,9 @@ Detalhes, antes/depois e roteiro de teste em [MELHORIAS_UX_2026-10.md](MELHORIAS
 - **30/11/2026:** vídeo do pitch publicado no YouTube como não listado (https://youtu.be/7h_UnCPRPrE).
 - **30/11/2026:** o login com conta real falhava porque a migração `20261026000001` não estava aplicada; corrigido no banco e registrado em `20261130000001_repara_auth.sql`. Uma crise enviada com conta real foi confirmada no servidor.
 - **01/12/2026:** teste com conta real (crise sem conexão simulada, SUS e consentimento). Defeitos abertos:
-  - [ ] **BUG-01** (Pilares 1 e 2): "Salvar Nota" altera o fim e a duração da crise.
-  - [ ] **BUG-02** (Pilares 1 e 3): crises de exemplo aparecem como enviadas em conta real e entram no PEI.
-  - [ ] **BUG-03** (Pilar 1): o PEI não lê as crises do servidor; texto "anteriormente exibido como" no painel.
+  - [x] **BUG-01** (Pilares 1 e 2): "Salvar Nota" alterava o fim e a duração da crise. Corrigido e conferido em demonstração local.
+  - [x] **BUG-02** (Pilares 1 e 3): exemplos apareciam como enviados em conta real e entravam no PEI. Corrigido; falta conferir no site publicado.
+  - [x] **BUG-03** (Pilar 1): o PEI não lia as crises do servidor. Corrigido (126 testes); falta conferir no site publicado.
 
 ---
 

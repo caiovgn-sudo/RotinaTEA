@@ -109,7 +109,7 @@ Estratégia de garantia da qualidade alinhada à norma **ISO/IEC 25010**, ao mod
 | Verificação | Resultado |
 | :--- | :--- |
 | `npx tsc --noEmit` (TypeScript estrito) | Sem erros |
-| `npm test` (Vitest) | **121 testes aprovados em 10 arquivos** |
+| `npm test` (Vitest) | **126 testes aprovados em 10 arquivos** |
 | `npm run build` (Vite + PWA) | Build concluído; 26 entradas precacheadas (523 KiB) |
 | `npm run lint` (ESLint) | 0 erros; 10 avisos das regras do React Compiler (setState em efeito e uso antes da declaração), mantidos como aviso |
 | `npm audit --omit=dev` | 0 vulnerabilidades nas dependências de produção |

@@ -123,7 +123,7 @@ export const DashboardPEI: React.FC<DashboardPEIProps> = ({
             {formatarTempo(duracaoMediaSegundos)}
           </h2>
           <p className="legenda" style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: 4 }}>
-            Média para estabilização (anteriormente exibido como {duracaoMediaSegundos}s)
+            Média para estabilização
           </p>
         </div>
 

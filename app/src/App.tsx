@@ -11,6 +11,7 @@ import {
   iniciarCriseLocal,
   encerrarCriseLocal,
   carregarCrises,
+  baixarCrisesDoServidor,
   carregarItensFilaSync,
   sincronizarFilaBatch,
   reativarItemNaFila,
@@ -22,7 +23,7 @@ import {
 import { AuthProvider, useAuth, ehUsuarioDemo, MODO_DEMO_HABILITADO } from './context/AuthContext';
 import { useConexaoReal } from './hooks/useConexaoReal';
 import { conexaoEfetiva } from './utils/sync';
-import { podeRegistrarCrise, coletaPermitida, MENSAGEM_COLETA_BLOQUEADA } from './utils/regras';
+import { podeRegistrarCrise, coletaPermitida, crisesVisiveis, MENSAGEM_COLETA_BLOQUEADA } from './utils/regras';
 import { acessoVisao, acessoVisoes, tipoAcesso, PROPOSITO_VISAO, NOME_PERFIL } from './utils/acesso';
 import {
   Atividade,
@@ -115,6 +116,8 @@ const AppContent: React.FC = () => {
   const demo = ehUsuarioDemo(usuario);
   const acessos = acessoVisoes(usuario, demo);
   const visaoPermitida = acessoVisao(perfilAtual, usuario, demo).permitida;
+  // Em conta real, os exemplos fictícios ficam fora do histórico e das métricas
+  const crises = crisesVisiveis(historicoCrises, demo);
 
   // Inicialização do Banco de Dados
   useEffect(() => {
@@ -196,6 +199,24 @@ const AppContent: React.FC = () => {
     void reagir();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOnline]);
+
+  // Conta real de educador: ao abrir a visão ou voltar a conexão, traz as crises registradas em outros aparelhos
+  const contaId = usuario?.id;
+  const podeLerCrises = !demo && podeRegistrarCrise(usuario?.perfil);
+  const estudanteId = estudanteAtual?.id;
+  useEffect(() => {
+    if (!contaId || !podeLerCrises || !estudanteId || !isOnline) return;
+    let cancelado = false;
+    const atualizar = async () => {
+      if ((await baixarCrisesDoServidor(estudanteId)) === 0 || cancelado) return;
+      const lista = await carregarCrises(estudanteId);
+      if (!cancelado) setHistoricoCrises(lista);
+    };
+    atualizar().catch(() => undefined);
+    return () => {
+      cancelado = true;
+    };
+  }, [contaId, podeLerCrises, estudanteId, isOnline, perfilAtual]);
 
   const handleSincronizarAgora = async () => {
     setSincronizando(true);
@@ -297,10 +318,14 @@ const AppContent: React.FC = () => {
     const encerrada = await encerrarCriseLocal(criseId, observacoes, isOnline);
     setCriseAtiva(null);
     if (estudanteAtual) {
-      const crises = await carregarCrises(estudanteAtual.id);
-      setHistoricoCrises(crises);
+      setHistoricoCrises(await carregarCrises(estudanteAtual.id));
     }
     await atualizarFilaSync();
+    if (observacoes !== undefined) {
+      registrar('CRISE_ENCERRADA', 'Observação da crise salva neste aparelho' + (isOnline ? ' e na fila de envio.' : '; envio pendente (sem conexão).'));
+      exibirAviso('Observação salva. O horário e a duração da crise não mudam.');
+      return;
+    }
     registrar('CRISE_ENCERRADA', 'Crise encerrada: ' + encerrada.duracaoSegundos + 's. Salva neste aparelho' + (isOnline ? ' e na fila de envio.' : '; envio pendente (sem conexão).'));
 
     if (!isOnline) {
@@ -563,7 +588,7 @@ const AppContent: React.FC = () => {
                   <RegistroCriseComponent
                     estudante={estudanteAtual}
                     criseAtiva={criseAtiva}
-                    historicoCrises={historicoCrises}
+                    historicoCrises={crises}
                     onIniciarCrise={handleIniciarCrise}
                     onEncerrarCrise={handleEncerrarCrise}
                     isOnline={isOnline}
@@ -574,7 +599,7 @@ const AppContent: React.FC = () => {
                 )}
                 <PainelSincronizacao
                   fila={filaSync}
-                  crises={historicoCrises}
+                  crises={crises}
                   isOnline={isOnline}
                   modoDemo={demo}
                   ocupado={sincronizando}
@@ -617,7 +642,7 @@ const AppContent: React.FC = () => {
               carregarDadosEstudante(est.id);
             }}
             itensRotina={itensRotina}
-            crises={historicoCrises}
+            crises={crises}
             filaSync={filaSync}
             modoDemo={demo}
           />
