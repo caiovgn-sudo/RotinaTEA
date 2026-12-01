@@ -127,9 +127,20 @@ As trocas de perfil foram feitas no SQL Editor e lidas ao recarregar a página, 
 2. **Exemplos marcados como enviados.** As 2 crises de exemplo criadas no aparelho aparecem como "Enviada ao servidor" em conta real, mas não estão no banco, e entram nas métricas do PEI.
 3. **PEI só com dados do aparelho.** O aplicativo não lê as crises do servidor: a crise registrada em outro navegador não apareceu, embora o painel cite dados "neste aparelho e no servidor". O painel também exibe o texto sobrando "anteriormente exibido como".
 
-**Correção (01/12/2026):** o fim da crise é gravado uma única vez; fora do modo demonstração os exemplos fictícios ficam fora do histórico e do PEI; Professor e Coordenação passam a receber as crises do servidor ao abrir a visão ou reconectar; o texto sobrando foi retirado. Cinco testes automatizados novos. O defeito 1 foi conferido na tela em modo demonstração local; os defeitos 2 e 3 **ainda não foram conferidos no site publicado com conta real**.
+**Correção (01/12/2026):** o fim da crise é gravado uma única vez; fora do modo demonstração os exemplos fictícios ficam fora do histórico e do PEI; Professor e Coordenação passam a receber as crises do servidor ao abrir a visão ou reconectar; o texto sobrando foi retirado. Cinco testes automatizados novos.
 
-Limites que permanecem: exclusões feitas no servidor não são refletidas no aparelho, e as crises recebidas ficam guardadas no navegador mesmo depois de sair da conta.
+**Conferência no site publicado (01/12/2026, após a publicação da correção), com a conta de teste como Professor:**
+
+| Correção | Como foi conferida | Resultado |
+|---|---|---|
+| 1. Duração | Só na tela em modo demonstração local e por teste automatizado | **Não repetida no site** |
+| 2. Exemplos | Histórico do navegador que já tinha os 2 exemplos guardados | Exemplos fora do histórico e da contagem |
+| 3. Leitura do servidor | Uma crise de teste (42 s) inserida pelo SQL Editor e depois apagada | Apareceu no histórico ao recarregar a página |
+| 3. Texto sobrando | Busca no arquivo publicado | Ausente |
+
+A visão de Coordenação não foi repetida com conta real, e a leitura não foi testada a partir de um segundo aparelho.
+
+Limites que permanecem: exclusões feitas no servidor não são refletidas no aparelho (no teste, uma crise já apagada do banco continuou na tela como "Enviada ao servidor"), e as crises recebidas ficam guardadas no navegador mesmo depois de sair da conta.
 
 ## 5. O que este roteiro não cobre
 - A **configuração do CSP** (política de conteúdo) não foi incluída: o aplicativo usa fontes do Google e pictogramas da API do ARASAAC, e uma política errada quebraria a tela sem que eu pudesse testá-la na Vercel. Fica como melhoria futura, de preferência primeiro em modo "somente relatório".

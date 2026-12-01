@@ -28,7 +28,7 @@ React 18 · TypeScript · Vite · vite-plugin-pwa (Service Worker) · IndexedDB 
 |---|---|
 | Prancha visual, temporizador, registro de crise em 1 clique, painel do PEI, formulário SUS | Implementados |
 | Testes automatizados | 126 testes em 10 arquivos, sem falhas (`npm test`); integração contínua no GitHub Actions |
-| Sincronização com o Supabase | Testada com um dublê e, em 30/11 e 01/12, com conta real (queda de conexão simulada); 3 defeitos achados e corrigidos em 01/12, dois ainda por conferir no site ([DEPLOY_VERCEL.md](DEPLOY_VERCEL.md)) |
+| Sincronização com o Supabase | Testada com um dublê e, em 30/11 e 01/12, com conta real (queda de conexão simulada); 3 defeitos achados e corrigidos em 01/12; exemplos ocultos e leitura do servidor conferidos no site ([DEPLOY_VERCEL.md](DEPLOY_VERCEL.md)) |
 | Publicação (Vercel) | **Publicado em 24/11/2026**: https://rotinatea.vercel.app (modo de demonstração desligado, só contas reais). Deploy automático pela `main`; Site URL do Supabase Auth configurado. Teste com conta real feito em 30/11 e 01/12, com ressalvas |
 | Validação com usuários (questionário de 7 perguntas) | 24 respostas, amostra de conveniência; aceitação preliminar favorável ([VALIDACAO_PRODUTO.md](VALIDACAO_PRODUTO.md)) |
 | Avaliação de usabilidade (SUS) com educadores | Aplicada em 30/11 a 5 participantes (remota): média **96,0**, meta 68. Amostra pequena, sem generalização ([RESULTADOS_SUS.md](RESULTADOS_SUS.md)) |

@@ -81,7 +81,7 @@ Código, testes, migrações e toda a documentação em Markdown estão no GitHu
 ## 5. Pendências (dependem da equipe)
 
 1. Repetir o SUS com mais educadores e observação das tarefas, se houver prazo.
-2. Conferir no site publicado as correções de 01/12.
+2. Testar a sincronização em um aparelho físico sem rede.
 3. Trocar a chave pública do Supabase.
 4. Ensaiar o pitch com o vídeo de apoio.
 5. Confirmar com a orientadora a prioridade dos requisitos e a necessidade de aprovação do termo de consentimento.

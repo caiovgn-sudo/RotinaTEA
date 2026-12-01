@@ -34,7 +34,7 @@ Toda mudança deve dizer a qual pilar serve: 1 engenharia, 2 qualidade/testes, 3
 |---|---|
 | Prancha, temporizador, crise em 1 clique, PEI, SUS (formulário), contraste | Implementado e testado |
 | Questionário de validação com usuários | **24 respostas** (amostra de conveniência, 6 educadores); aceitação preliminar favorável; resultados em `VALIDACAO_PRODUTO.md` |
-| Sincronização | Testada com dublê e testada com conta real em 30/11 e 01/12 (crise com e sem conexão simulada, SUS e consentimento); 3 defeitos corrigidos em 01/12, dois por conferir no site (`DEPLOY_VERCEL.md`) |
+| Sincronização | Testada com dublê e testada com conta real em 30/11 e 01/12 (crise com e sem conexão simulada, SUS e consentimento); 3 defeitos corrigidos em 01/12; exemplos ocultos e leitura do servidor conferidos no site (`DEPLOY_VERCEL.md`) |
 | Migrações 1 a 8 | A 2 **não estava aplicada**; corrigido no banco em 30/11 (migração 8). As demais, aplicadas até 29/10/2026 |
 | Publicação na Vercel | **Feita em 24/11/2026**: https://rotinatea.vercel.app, com `VITE_MODO_DEMO=false` (só contas reais). Site URL e Redirect URLs do Supabase Auth já configurados (24/11/2026). Teste com conta real feito em 30/11 e 01/12. A demonstração da banca continua local (`npm run dev` em `app`) |
 | Avaliação SUS com educadores | **Aplicada em 30/11** a 5 participantes, por formulário remoto: média 96,0 (90 a 100). Citar sempre com os limites: `RESULTADOS_SUS.md` |
@@ -50,7 +50,7 @@ Nunca digam à banca que a nuvem foi validada, que o SUS comprova a usabilidade 
 1. **SUS:** estudar os limites em `RESULTADOS_SUS.md` antes da banca, em especial a rodada descartada e os comentários repetidos.
 2. Trocar a chave pública do Supabase (`DEPLOY_VERCEL.md`, seção 2).
 3. (Vercel criada e conectada ao GitHub, e Site URL e Redirect URLs do Supabase Auth já configurados: cada alteração na `main` publica sozinha.)
-4. Conferir no site publicado, com conta real, as correções de 01/12 e, se possível, repetir o envio sem rede em um aparelho (`DEPLOY_VERCEL.md`, seção 4).
+4. Se possível, repetir o envio sem rede em um aparelho físico e conferir a leitura a partir de um segundo aparelho (`DEPLOY_VERCEL.md`, seção 4).
 5. Repetir a medição do botão de crise (RNF05) em um tablet e conferir o relatório do PEI impresso.
 6. (Vídeo do pitch publicado no YouTube em 30/11: https://youtu.be/7h_UnCPRPrE.)
 7. Corrigir o artigo conforme os comentários da orientadora (pasta "ARTIGOS PARA CORRIGIR - BANCA FINAL", que ela cria no Drive) e ensaiar o pitch.
@@ -90,6 +90,6 @@ Arquivos do TCC (Drive, pasta Entrega Final): `Artigo_RotinaTEA_v14`, `Banner_Ro
 ## 9. Se perguntarem na banca
 
 - "Foi testado com educadores?" Sim, de forma inicial: 5 participantes responderam ao SUS remotamente (média 96,0). Amostra pequena e de conveniência, sem observação das tarefas; uma primeira rodada foi descartada.
-- "A nuvem funciona?" O envio funcionou com conta real: crise (com e sem conexão simulada), SUS e consentimento. A leitura das crises de outros aparelhos foi implementada em 01/12 e testada com dublê; falta conferir no site e testar em um aparelho sem rede.
+- "A nuvem funciona?" O envio funcionou com conta real: crise (com e sem conexão simulada), SUS e consentimento. A leitura das crises de outros aparelhos foi implementada em 01/12 e conferida no site com um registro inserido direto no banco; falta testar com um segundo aparelho e sem rede.
 - "Diagnostica ou prevê crise?" Não. São contagens simples, com aviso quando há menos de 5 crises.
 - "E sem internet?" Funciona; envia depois, em ordem.
