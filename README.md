@@ -28,8 +28,8 @@ React 18 · TypeScript · Vite · vite-plugin-pwa (Service Worker) · IndexedDB 
 |---|---|
 | Prancha visual, temporizador, registro de crise em 1 clique, painel do PEI, formulário SUS | Implementados |
 | Testes automatizados | 121 testes em 10 arquivos, sem falhas (`npm test`); integração contínua no GitHub Actions |
-| Sincronização com o Supabase | Testada com um dublê; teste ponta a ponta com conta real **pendente** |
-| Publicação (Vercel) | **Publicado em 24/11/2026**: https://rotinatea.vercel.app (modo de demonstração desligado, só contas reais). Deploy automático pela `main`; Site URL do Supabase Auth configurado. Teste de ponta a ponta com conta real **pendente** |
+| Sincronização com o Supabase | Testada com um dublê; envio de uma crise com conta real confirmado em 30/11; falta o teste sem internet ([DEPLOY_VERCEL.md](DEPLOY_VERCEL.md)) |
+| Publicação (Vercel) | **Publicado em 24/11/2026**: https://rotinatea.vercel.app (modo de demonstração desligado, só contas reais). Deploy automático pela `main`; Site URL do Supabase Auth configurado. Teste de ponta a ponta com conta real **parcial** |
 | Validação com usuários (questionário de 7 perguntas) | 24 respostas, amostra de conveniência; aceitação preliminar favorável ([VALIDACAO_PRODUTO.md](VALIDACAO_PRODUTO.md)) |
 | Avaliação de usabilidade (SUS) com educadores | Aplicada em 30/11 a 5 participantes (remota): média **96,0**, meta 68. Amostra pequena, sem generalização ([RESULTADOS_SUS.md](RESULTADOS_SUS.md)) |
 | Dados | Fictícios; nenhuma criança real; alunos identificados só por código |
@@ -142,4 +142,4 @@ Passo a passo da publicação na Vercel, da troca da chave pública do Supabase,
 
 Orientação por visão, navegação com visões bloqueadas explicadas, conexão real separada do simulador, painel de sincronização, selos de envio por crise, registro de atividades, diálogo de confirmação, painel da LGPD detalhado e ajustes de acessibilidade. Antes e depois, decisões e roteiro de teste: [MELHORIAS_UX_2026-10.md](MELHORIAS_UX_2026-10.md).
 
-**Limitações (não concluído):** a revogação do consentimento bloqueia novos registros de crise apenas no aparelho (sem regra no servidor); o IP do aceite não é capturado; a redação da base legal precisa de revisão; a medição de contraste cobre apenas texto (não mede bordas, ícones e anel do temporizador); não houve teste com leitor de tela nem com conta real do Supabase para a sessão encerrada e a sincronização.
+**Limitações (não concluído):** a revogação do consentimento bloqueia novos registros de crise apenas no aparelho (sem regra no servidor); o IP do aceite não é capturado; a redação da base legal precisa de revisão; a medição de contraste cobre apenas texto (não mede bordas, ícones e anel do temporizador); não houve teste com leitor de tela, nem com conta real da sessão encerrada e do envio feito sem internet.
