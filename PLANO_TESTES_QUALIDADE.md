@@ -36,7 +36,7 @@ Estratégia de garantia da qualidade alinhada à norma **ISO/IEC 25010**, ao mod
 
 ### 3.1 Cobertura automatizada por requisito e regra (auditoria de 01/12/2026)
 
-138 testes em 11 arquivos. "Sim" = há teste que importa o código real e falharia se a regra quebrasse; "Parcial" = só parte da regra; "Não" = sem teste automatizado.
+141 testes em 12 arquivos. "Sim" = há teste que importa o código real e falharia se a regra quebrasse; "Parcial" = só parte da regra; "Não" = sem teste automatizado.
 
 | Item | Teste automatizado | Arquivo(s) |
 |---|---|---|
@@ -52,7 +52,7 @@ Estratégia de garantia da qualidade alinhada à norma **ISO/IEC 25010**, ao mod
 | RF05 Painel do PEI | Sim | `pei.test.ts` |
 | RF06 Consentimento | Parcial | lógica em `db.test.ts` e `integracao.test.ts`; RLS em `rls.test.ts`; tela sem teste |
 | RF07 Perfis e visões | Sim | `acesso.test.ts` |
-| RF08 Autenticação | Parcial | perfil de cadastro em `db.test.ts`; login e sessão sem teste |
+| RF08 Autenticação | Parcial | perfil de cadastro em `db.test.ts`; mensagens de erro de login e cadastro (rede x senha) em `erroAuth.test.ts`; fluxo de login e sessão sem teste |
 | RF09 Sincronização | Sim (com dublê) | `integracao.test.ts`, `sync.test.ts`; servidor real só em teste manual |
 | RF10 Relatório em PDF | Não | depende da impressão do navegador |
 | RF11 Busca ARASAAC | Não | — |
@@ -138,7 +138,7 @@ Estratégia de garantia da qualidade alinhada à norma **ISO/IEC 25010**, ao mod
 | Verificação | Resultado |
 | :--- | :--- |
 | `npx tsc --noEmit` (TypeScript estrito) | Sem erros |
-| `npm test` (Vitest) | **138 testes aprovados em 11 arquivos** (01/12/2026) |
+| `npm test` (Vitest) | **141 testes aprovados em 12 arquivos** (01/12/2026) |
 | `npm run build` (Vite + PWA) | Build concluído; 27 entradas precacheadas (525,89 KiB); maiores arquivos: `supabase` 214 kB, `vendor` 140 kB, `index` 135 kB |
 | `npm run lint` (ESLint) | 0 erros; 10 avisos das regras do React Compiler (setState em efeito e uso antes da declaração), mantidos como aviso |
 | `npm audit --omit=dev` | 0 vulnerabilidades nas dependências de produção |
