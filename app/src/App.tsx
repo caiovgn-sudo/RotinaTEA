@@ -221,6 +221,28 @@ const AppContent: React.FC = () => {
     };
   }, [contaId, podeLerCrises, estudanteId, isOnline, perfilAtual]);
 
+  // Ao abrir o app ou entrar na conta já com conexão, envia o que ficou pendente na fila.
+  // Antes só a mudança de conexão disparava o envio: quem reabria o app depois de voltar a internet
+  // ficava com o registro parado até fazer outra ação (RN03).
+  useEffect(() => {
+    if (!contaId || demo || !isOnline) return;
+    let cancelado = false;
+    const enviarPendentes = async () => {
+      const enviados = await sincronizarFilaBatch();
+      if (cancelado) return;
+      await atualizarFilaSync();
+      if (enviados > 0) {
+        registrar('SINCRONIZACAO', enviados + ' registro(s) pendente(s) enviados ao servidor.');
+        if (estudanteAtual) setHistoricoCrises(await carregarCrises(estudanteAtual.id));
+      }
+    };
+    enviarPendentes().catch(() => undefined);
+    return () => {
+      cancelado = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [contaId, demo]);
+
   const handleSincronizarAgora = async () => {
     setSincronizando(true);
     try {

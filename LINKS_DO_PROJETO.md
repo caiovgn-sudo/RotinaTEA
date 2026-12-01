@@ -87,7 +87,7 @@ npx vercel --prod
 ### Verificações técnicas concluídas (build local):
 - ✅ `manifest.webmanifest` gerado pelo plugin a partir de `vite.config.ts` (fonte única desde 01/12) com ícones 72–512px, atalhos, categorias
 - ✅ Service Worker (Workbox) gerado: `sw.js` + `workbox-*.js`
-- ✅ Cache strategies: NetworkFirst (Supabase API), CacheFirst (ARASAAC)
+- ✅ Cache: CacheFirst (pictogramas ARASAAC). As chamadas ao Supabase não passam pelo cache (dados offline no IndexedDB), desde 01/12/2026
 - ✅ Build de produção Vite + PWA plugin: 27 entradas precacheadas (525,89 KiB, conferido em 01/12/2026)
 - ✅ `vite.config.ts` configurado com `registerType: 'autoUpdate'`
 

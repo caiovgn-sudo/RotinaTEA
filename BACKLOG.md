@@ -63,7 +63,7 @@ Acompanhamento ágil das entregas do projeto alinhadas ao cronograma de 14 seman
 | `db.ts` (IndexedDB) | ✅ | Seed, CRUD, fila de sync com retry (máx. 3) e **upsert idempotente pelo UUID local**; rede fora das transações IndexedDB (`filaSync.ts`) |
 | `supabase.ts` | ✅ | Cliente configurado, verificação de conectividade, persistência de sessão |
 | `AuthContext.tsx` | ✅ | Perfil lido do servidor (`usuarios`); cadastro sempre como Responsável; **modo demonstração explícito, sem senha e sem acesso remoto** (`VITE_MODO_DEMO`) |
-| `vite.config.ts` | ✅ | **PWA plugin** (manifest, SW, cache strategies para Supabase/ARASAAC) |
+| `vite.config.ts` | ✅ | **PWA plugin** (manifest, SW, cache dos pictogramas ARASAAC; o Supabase não passa pelo cache desde 01/12/2026) |
 
 ### Acessibilidade & PWA
 - ✅ WCAG 2.1 AA: contraste, foco visível, touch targets ≥ 48px, `prefers-reduced-motion`
@@ -74,7 +74,7 @@ Acompanhamento ágil das entregas do projeto alinhadas ao cronograma de 14 seman
 
 ### Testes & Build
 - ✅ `npm run build` — TypeScript strict + Vite production build sem erros
-- ✅ `npm test` — Vitest: 141 testes (12 arquivos) importando o código real (`utils/regras`, `services/filaSync`, `utils/tempo`): RN01, RN02, RN03, mascaramento de IP, perfil padrão, perfis que registram crise, visibilidade por perfil, estados de sincronização, registro de atividades, IP mascarado, bloqueio da coleta ao revogar, cálculo do SUS, agregações do PEI, integração do IndexedDB com a fila (fake-indexeddb), configuração de publicação e contraste da paleta (lê o `index.css`)
+- ✅ `npm test` — Vitest: 146 testes (12 arquivos) importando o código real (`utils/regras`, `services/filaSync`, `utils/tempo`): RN01, RN02, RN03, mascaramento de IP, perfil padrão, perfis que registram crise, visibilidade por perfil, estados de sincronização, registro de atividades, IP mascarado, bloqueio da coleta ao revogar, cálculo do SUS, agregações do PEI, integração do IndexedDB com a fila (fake-indexeddb), configuração de publicação e contraste da paleta (lê o `index.css`)
 - ✅ Lint: ESLint configurado em 24/11/2026 (`npm run lint`, no CI): 0 erros e 10 avisos das regras do React Compiler (`set-state-in-effect` e `immutability`), mantidos como aviso até uma refatoração planejada; Prettier não configurado
 
 ---
