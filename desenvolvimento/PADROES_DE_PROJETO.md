@@ -99,6 +99,6 @@ O RotinaTEA é um Progressive Web App (PWA) em React 18 e TypeScript, com persis
 
 ## 5. Limitações
 
-- A sincronização com o Supabase foi testada com um dublê; com conta real, só o envio de uma crise com conexão foi confirmado (30/11).
+- A sincronização com o Supabase foi testada com um dublê; o envio também foi conferido com conta real (30/11 e 01/12), com queda de conexão simulada.
 - A revogação do consentimento bloqueia novos registros apenas no aparelho; ainda não há regra equivalente no servidor.
 - Não há política de segurança de conteúdo (CSP) configurada.

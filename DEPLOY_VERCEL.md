@@ -102,12 +102,32 @@ Faça no site publicado (ou em `npm run dev` com o `.env` real e `VITE_MODO_DEMO
 | Correção no banco, promoção a Professor e vínculo aos exemplos | Feito; vínculo devolveu 2, e uma consulta no papel `authenticated` leu o perfil e os 2 estudantes |
 | Login no site publicado | Feito |
 | Crise como Professor (passo 4) | **Registro confirmado no servidor** por consulta SQL: 1 linha, 39 segundos, da conta de teste. O selo na tela não foi conferido |
-| Passos 5 a 7 (sem internet, SUS, consentimento) | **Não executados** |
+| Passos 5 a 7 | Executados em 01/12 (tabela abaixo) |
 | Passo 8 (limpeza) | Pendente |
 
 Na mesma data havia 2 outras contas sem perfil, ambas sem e-mail confirmado.
 
+### Execução de 01/12/2026
+
+| Passo | Como foi feito | Resultado |
+|---|---|---|
+| 5. Crise sem internet | Queda **simulada** na página (`navigator.onLine` falso e `fetch` bloqueado); não foi o modo avião de um aparelho | Selo "Salva só neste aparelho" e 2 itens na fila; ao restaurar, envio automático, selo "Enviada ao servidor" e linha confirmada no banco, com a observação |
+| 6. SUS (Coordenação) | Resposta de teste, toda neutra | Linha no banco (50 pontos, `COORDENACAO`). O bloco "No servidor" só mostrou a resposta depois de recarregar a página |
+| 7. Consentimento (Responsável) | Revogar e reativar o aluno fictício ALN-8921 | Revogação confirmada no banco (`ativo` falso, `revogado_em` preenchido, `responsavel_id` da conta); reativação confirmada |
+| Retorno | Conta de volta a Professor | Confirmado. Restam 6 vínculos (2 de cada papel usado) até a limpeza |
+| 8. Limpeza | | Pendente |
+
+As trocas de perfil foram feitas no SQL Editor e lidas ao recarregar a página, sem novo login.
+
+**Não testado:** aparelho físico sem rede, abertura do aplicativo já sem conexão, sessão encerrada pelo servidor e bloqueio de nova crise com consentimento revogado.
+
+**Defeitos encontrados (em aberto):**
+
+1. **Duração alterada ao salvar a observação.** "Salvar Nota" encerra a crise de novo e grava o horário desse clique como fim. No teste, a duração passou de 13 s para 19 s (`RegistroCrise.tsx`, `encerrarCriseLocal`).
+2. **Exemplos marcados como enviados.** As 2 crises de exemplo criadas no aparelho aparecem como "Enviada ao servidor" em conta real, mas não estão no banco, e entram nas métricas do PEI.
+3. **PEI só com dados do aparelho.** O aplicativo não lê as crises do servidor: a crise registrada em outro navegador não apareceu, embora o painel cite dados "neste aparelho e no servidor". O painel também exibe o texto sobrando "anteriormente exibido como".
+
 ## 5. O que este roteiro não cobre
 - A **configuração do CSP** (política de conteúdo) não foi incluída: o aplicativo usa fontes do Google e pictogramas da API do ARASAAC, e uma política errada quebraria a tela sem que eu pudesse testá-la na Vercel. Fica como melhoria futura, de preferência primeiro em modo "somente relatório".
-- A **sessão encerrada pelo servidor** está coberta apenas por testes com um dublê do Supabase. Com conta real, só o envio de uma crise com conexão foi confirmado (30/11); o envio depois de ficar sem internet não foi exercitado.
+- A **sessão encerrada pelo servidor** está coberta apenas por testes com um dublê do Supabase. O envio depois de ficar sem internet foi exercitado só com queda simulada no navegador (01/12), não em um aparelho sem rede.
 - O **consentimento** continua sendo gravado do aparelho para o servidor; a leitura do consentimento do servidor ao entrar em outro aparelho não existe ainda.

@@ -135,4 +135,4 @@ Em alinhamento direto com o **Diagrama de Classes** oficial do projeto:
 ### ADR 05: Supabase como banco remoto e camada de segurança, no lugar de API própria
 - **Contexto**: o desenho inicial previa uma API Node.js com JWT. Para um projeto de dois autores, manter um servidor próprio aumentaria o código e a superfície de ataque.
 - **Decisão**: usar o Supabase (PostgreSQL, autenticação e API gerada). A separação entre perfis é aplicada por Row Level Security no banco (migrações em `app/supabase/migrations`), e o perfil é fixado no servidor.
-- **Consequência**: menos código de servidor e regras de acesso que valem mesmo se a interface for contornada. Em contrapartida, o teste ponta a ponta com conta real está incompleto (publicação feita em 24/11/2026), e a chave pública do Supabase ainda precisa ser trocada (ver `DEPLOY_VERCEL.md`).
+- **Consequência**: menos código de servidor e regras de acesso que valem mesmo se a interface for contornada. Em contrapartida, o teste com conta real (30/11 e 01/12) deixou defeitos em aberto (publicação feita em 24/11/2026), e a chave pública do Supabase ainda precisa ser trocada (ver `DEPLOY_VERCEL.md`).

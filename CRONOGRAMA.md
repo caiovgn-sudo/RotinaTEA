@@ -29,7 +29,7 @@
 | Avaliação de usabilidade com educadores (SUS) | 24/11 a 30/11 | Concluída | Aplicação remota em 30/11 a 5 participantes: média 96,0 (90 a 100), acima da meta de 68; limites em `RESULTADOS_SUS.md` |
 | Resultados e discussões com os dados da validação, considerações finais e resumo | 01/12 a 07/12 | Em andamento | Resultados do questionário já no artigo (v11); SUS incluído no artigo (v14) |
 | Publicação (Vercel) | 24/11 | Concluída | https://rotinatea.vercel.app, publicada pela CLI em 24/11/2026, com o modo de demonstração desligado |
-| Teste de envio à nuvem com conta real | 08/12 a 14/12 | Em andamento | Em 30/11: cadastro, login e envio de uma crise confirmados; faltam sem internet, SUS e consentimento (`DEPLOY_VERCEL.md`) |
+| Teste de envio à nuvem com conta real | 08/12 a 14/12 | Concluída com ressalvas | Em 30/11 e 01/12: crise com e sem conexão simulada, SUS e consentimento confirmados no servidor; 3 defeitos em aberto (`DEPLOY_VERCEL.md`) |
 | Correção do artigo conforme os comentários da orientadora (pasta "ARTIGOS PARA CORRIGIR - BANCA FINAL") | até 14/12 | Pendente | Aguardando os comentários |
 | Revisão geral, protocolo do SUS e roteiro da banca (24/11) | 24/11 | Concluída | `PROTOCOLO_AVALIACAO_SUS.md`, `ROTEIRO_BANCA_FINAL.md`, integração contínua e correção de documentos desatualizados |
 | Entrega final: produto e projeto final | 15/12 a 22/12 | Pendente | Reserva do calendário da disciplina, depois das 14 semanas planejadas |
@@ -50,6 +50,6 @@
 ## 3. Riscos e pendências
 
 - **Validação com usuários:** a meta de 20 respostas foi atingida (24), mas a amostra é de conveniência, com 6 educadores, 3 adultos no espectro, 8 responsáveis e 7 de outras áreas, e sem observação das tarefas. Os resultados indicam aceitação preliminar e não permitem generalizar. O SUS foi aplicado depois, em 30/11, a 5 participantes (`RESULTADOS_SUS.md`).
-- **Nuvem:** o envio ao Supabase foi testado com um dublê e, em 30/11, uma crise foi enviada com conta real; falta o teste sem internet. A publicação na Vercel foi feita em 24/11/2026.
+- **Nuvem:** envio testado com dublê e com conta real (30/11 e 01/12, queda de conexão simulada); falta aparelho sem rede, e o aplicativo não lê do servidor as crises de outros aparelhos. A publicação na Vercel foi feita em 24/11/2026.
 - **Desempenho (RNF05):** há uma medição preliminar (cerca de 10 ms), a ser repetida em tablet com o sistema publicado.
 - **Parecer pedagógico e comentários do artigo:** dependem da orientadora.

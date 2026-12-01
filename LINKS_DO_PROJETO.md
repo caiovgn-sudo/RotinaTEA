@@ -36,10 +36,10 @@ Arquivos atuais: `Artigo_RotinaTEA_v14` (.docx e .pdf), `Banner_RotinaTEA_v14` (
 
 - **URL de Produção:** https://rotinatea.vercel.app (projeto `rotinatea`, time `RotinaTEA`, plano Hobby)
 - **Como foi publicado:** pela CLI da Vercel, a partir de `docs/app`, com as variáveis de produção abaixo e `VITE_MODO_DEMO=false` (só contas reais; sem login de demonstração).
-- **Conferido:** a página carrega, o manifesto e o service worker estão presentes e o console não acusa erros. **Conferido em 30/11:** cadastro, login e envio de uma crise com conta real. **Não conferido:** envio depois de ficar sem internet e instalação do PWA em aparelho.
+- **Conferido:** a página carrega, o manifesto e o service worker estão presentes e o console não acusa erros. **Conferido em 30/11 e 01/12:** cadastro, login e envio de crise, SUS e consentimento com conta real, com queda de conexão simulada. **Não conferido:** aparelho sem rede e instalação do PWA em aparelho.
 - **Deploy automático:** o repositório do GitHub está conectado ao projeto (branch de produção `main`; as outras branches e PRs geram previews). O **Root Directory** do projeto é `app`, porque a raiz do Git é `docs`. Conferido em 24/11/2026 com um redeploy a partir da `main`.
 - **Supabase Auth (24/11/2026):** Site URL definido como `https://rotinatea.vercel.app`; Redirect URLs `https://rotinatea.vercel.app/**` e `http://localhost:5173/**` (desenvolvimento).
-- **Pendências:** trocar a chave pública do Supabase (`DEPLOY_VERCEL.md`, seção 2) e completar o teste de ponta a ponta com conta real.
+- **Pendências:** trocar a chave pública do Supabase (`DEPLOY_VERCEL.md`, seção 2) e corrigir os defeitos achados no teste com conta real.
 - **Atenção:** com o Root Directory `app`, deploys pela CLI devem ser feitos a partir de `docs` (raiz do Git), não de `docs/app`.
 
 ### Site de teste para a avaliação com educadores (30/11/2026)
@@ -118,7 +118,7 @@ npx vercel --prod
 - [x] Build de produção bem-sucedido na Vercel
 - [x] URL de produção acessível (https://rotinatea.vercel.app)
 - [x] Supabase project configurado com migração aplicada (**concluído** em 30/11, com o reparo do Auth)
-- [x] RLS policies validadas em produção (parcial: leitura de `usuarios` e envio de crise conferidos em 30/11)
+- [x] RLS policies validadas em produção (parcial: conferidos o acesso ao próprio perfil e os envios de crise, SUS e consentimento)
 - [ ] PWA instalável verificado em dispositivo real
 - [x] `LINKS_DO_PROJETO.md` atualizado com URLs reais confirmadas (GitHub + Supabase)
 
