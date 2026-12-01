@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { IDBFactory } from 'fake-indexeddb';
 import type { RegistroCrise } from '../types';
+import { crisesVisiveis } from '../utils/regras';
 
 // Pilar 2 (Qualidade): testes de integração do armazenamento local. Usam o código real de services/db.ts
 // sobre um IndexedDB simulado (fake-indexeddb), com o cliente do Supabase substituído por um dublê.
@@ -10,6 +11,7 @@ const sb = vi.hoisted(() => ({
   sessao: null as null | { user: { id: string } },
   upsertErro: null as null | { message: string },
   chamadas: [] as { tabela: string; linha: Record<string, unknown>; opcoes: unknown }[],
+  linhasServidor: [] as Record<string, unknown>[],
   rpcDados: null as unknown,
   rpcErro: null as null | { message: string }
 }));
@@ -22,7 +24,8 @@ vi.mock('./supabase', () => ({
         sb.chamadas.push({ tabela, linha, opcoes });
         return { error: sb.upsertErro };
       },
-      delete: () => ({ eq: async () => ({ error: null }) })
+      delete: () => ({ eq: async () => ({ error: null }) }),
+      select: () => ({ eq: async () => ({ data: sb.linhasServidor, error: null }) })
     }),
     rpc: async () => ({ data: sb.rpcDados, error: sb.rpcErro })
   },
@@ -38,6 +41,7 @@ beforeEach(async () => {
   sb.sessao = null;
   sb.upsertErro = null;
   sb.chamadas = [];
+  sb.linhasServidor = [];
   sb.rpcDados = null;
   sb.rpcErro = null;
   db = await import('./db');
@@ -105,6 +109,76 @@ describe('Crise: ciclo local (RN01 e RN03)', () => {
     const b = await db.carregarCrises(db.SEED_ESTUDANTE_1_ID);
     expect(b).toEqual(a);
     expect(a).toHaveLength(2);
+  });
+});
+
+describe('Observação depois de encerrar', () => {
+  it('não altera o fim nem a duração e reenvia o registro com a observação', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    try {
+      vi.setSystemTime(new Date('2026-12-01T10:00:00.000Z'));
+      const nova = await db.iniciarCriseLocal(db.SEED_ESTUDANTE_1_ID, 'prof-1');
+      vi.setSystemTime(new Date('2026-12-01T10:00:13.000Z'));
+      const encerrada = await db.encerrarCriseLocal(nova.id, undefined, false);
+      vi.setSystemTime(new Date('2026-12-01T10:00:19.000Z'));
+      const comNota = await db.encerrarCriseLocal(nova.id, 'ruído', false);
+
+      expect(comNota.dataHoraFim).toBe(encerrada.dataHoraFim);
+      expect(comNota.duracaoSegundos).toBe(13);
+      expect(comNota.observacoes).toBe('ruído');
+      const fila = await db.carregarItensFilaSync();
+      expect(fila.some((i) => (i.payload as RegistroCrise).observacoes === 'ruído')).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe('Leitura das crises do servidor', () => {
+  const linha = (id: string, extra: Record<string, unknown> = {}) => ({
+    id,
+    estudante_id: 'e0000001-0000-4000-a000-000000000001',
+    professor_id: 'prof-remoto',
+    data_hora_inicio: '2026-12-01T10:00:00+00:00',
+    data_hora_fim: '2026-12-01T10:00:39+00:00',
+    duracao_segundos: 39,
+    observacoes: 'registrada em outro aparelho',
+    criado_em_local: '2026-12-01T10:00:00+00:00',
+    ...extra
+  });
+
+  it('sem sessão real, não grava nada', async () => {
+    sb.linhasServidor = [linha('remota-1')];
+    expect(await db.baixarCrisesDoServidor(db.SEED_ESTUDANTE_1_ID)).toBe(0);
+    expect((await db.carregarCrises(db.SEED_ESTUDANTE_1_ID)).some((c) => c.id === 'remota-1')).toBe(false);
+  });
+
+  it('com sessão, grava como enviada a crise de outro aparelho, sem duplicar', async () => {
+    sb.sessao = { user: { id: 'conta-1' } };
+    sb.linhasServidor = [linha('remota-1')];
+    await db.baixarCrisesDoServidor(db.SEED_ESTUDANTE_1_ID);
+    await db.baixarCrisesDoServidor(db.SEED_ESTUDANTE_1_ID);
+    const achadas = (await db.carregarCrises(db.SEED_ESTUDANTE_1_ID)).filter((c) => c.id === 'remota-1');
+    expect(achadas).toHaveLength(1);
+    expect(achadas[0]).toMatchObject({ duracaoSegundos: 39, sincronizadoOffline: true });
+  });
+
+  it('não sobrescreve um registro com envio pendente', async () => {
+    const nova = await db.iniciarCriseLocal(db.SEED_ESTUDANTE_1_ID, 'prof-1');
+    await db.encerrarCriseLocal(nova.id, 'versão local', false);
+    sb.sessao = { user: { id: 'conta-1' } };
+    sb.linhasServidor = [linha(nova.id)];
+    expect(await db.baixarCrisesDoServidor(db.SEED_ESTUDANTE_1_ID)).toBe(0);
+    const local = (await db.carregarCrises(db.SEED_ESTUDANTE_1_ID)).find((c) => c.id === nova.id);
+    expect(local?.observacoes).toBe('versão local');
+  });
+});
+
+describe('Exemplos fictícios em conta real', () => {
+  it('ficam de fora fora do modo demonstração e continuam na demonstração', async () => {
+    const todas = await db.carregarCrises(db.SEED_ESTUDANTE_1_ID);
+    expect(crisesVisiveis(todas, false)).toHaveLength(0);
+    expect(crisesVisiveis(todas, true)).toHaveLength(2);
   });
 });
 

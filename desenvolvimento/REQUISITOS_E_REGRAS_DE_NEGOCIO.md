@@ -24,7 +24,7 @@ O RotinaTEA é um Progressive Web App com prancha de rotina visual para o aluno 
 | RF06 | Gestão de consentimento LGPD pelo responsável, com confirmação na revogação e bloqueio de novos registros enquanto revogado | Implementado | `ConsentimentoLGPD.tsx`; `db.test.ts` | Essencial |
 | RF07 | Seleção de perfil com visões distintas | Implementado (perfil definido no servidor) | Figura 4; `acesso.test.ts`; migração `20261028000001` | Importante |
 | RF08 | Autenticação e controle de sessão por perfil | Implementado (Supabase Auth) | `AuthContext.tsx` | Importante |
-| RF09 | Sincronização da fila local com o banco remoto | Parcial (envio testada com conta real em 30/11 e 01/12 (crise com e sem conexão simulada, SUS e consentimento); 3 defeitos em aberto; sem leitura do servidor) | `filaSync.ts`; `sync.test.ts` | Essencial |
+| RF09 | Sincronização da fila local com o banco remoto | Parcial (envio testada com conta real em 30/11 e 01/12 (crise com e sem conexão simulada, SUS e consentimento); 3 defeitos corrigidos em 01/12; leitura das crises do servidor por conferir no site) | `filaSync.ts`; `sync.test.ts` | Essencial |
 | RF10 | Exportação do relatório do PEI em PDF | Implementado (relatório com gráficos; o PDF sai da opção de salvar do navegador) | `RelatorioPEI.tsx` | Desejável |
 | RF11 | Busca de pictogramas na API do ARASAAC ao criar atividades | Implementado | `ConfiguracaoRotina.tsx` | Desejável |
 | RF12 | Formulário SUS integrado para coleta de usabilidade | Implementado (cálculo, gravação local e envio por fila; envio com conta real conferido em 01/12) | Figura 9; `sus.test.ts` | Importante |
@@ -40,7 +40,7 @@ O RotinaTEA é um Progressive Web App com prancha de rotina visual para o aluno 
 | RNF03 | Privacidade | Anonimização na origem e consentimento revogável (LGPD, arts. 11 e 14) | Implementado; sem regra de revogação no servidor | Essencial |
 | RNF04 | Segurança | Supabase Auth, perfil fixado no servidor e RLS, com gravação de crises restrita a professor e coordenação | Migrações aplicadas em 28/10/2026 (4 políticas confirmadas) | Essencial |
 | RNF05 | Desempenho | Botão de crise com resposta em menos de 1 segundo, mesmo sem rede | Medição preliminar em 17/11/2026: cerca de 10 ms online e no máximo 14 ms offline simulado (ver seção 5.1) | Importante |
-| RNF06 | Manutenibilidade | Separação entre interface, regras e dados; testes automatizados | 121 testes em 10 arquivos, sem falhas | Importante |
+| RNF06 | Manutenibilidade | Separação entre interface, regras e dados; testes automatizados | 126 testes em 10 arquivos, sem falhas | Importante |
 | RNF07 | Usabilidade | Pontuação SUS medida com educadores (meta: 68 pontos) | Medido: 96,0 (5 participantes, 30/11) | Importante |
 
 ## 4. Regras de negócio

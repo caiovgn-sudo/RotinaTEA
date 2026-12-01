@@ -16,7 +16,7 @@ export function PainelPEI({ duracaoMediaSegundos = 310 }: PainelPEIProps) {
       <h2 className="destaque-tempo stat-value">{formatarTempo(duracaoMediaSegundos)}</h2>
 
       <p className="legenda" style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: 4 }}>
-        Média para estabilização (anteriormente exibido como {duracaoMediaSegundos}s)
+        Média para estabilização
       </p>
     </div>
   );

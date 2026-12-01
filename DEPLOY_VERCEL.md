@@ -121,11 +121,15 @@ As trocas de perfil foram feitas no SQL Editor e lidas ao recarregar a página, 
 
 **Não testado:** aparelho físico sem rede, abertura do aplicativo já sem conexão, sessão encerrada pelo servidor e bloqueio de nova crise com consentimento revogado.
 
-**Defeitos encontrados (em aberto):**
+**Defeitos encontrados** (corrigidos no código em 01/12; ver a nota após a lista):
 
 1. **Duração alterada ao salvar a observação.** "Salvar Nota" encerra a crise de novo e grava o horário desse clique como fim. No teste, a duração passou de 13 s para 19 s (`RegistroCrise.tsx`, `encerrarCriseLocal`).
 2. **Exemplos marcados como enviados.** As 2 crises de exemplo criadas no aparelho aparecem como "Enviada ao servidor" em conta real, mas não estão no banco, e entram nas métricas do PEI.
 3. **PEI só com dados do aparelho.** O aplicativo não lê as crises do servidor: a crise registrada em outro navegador não apareceu, embora o painel cite dados "neste aparelho e no servidor". O painel também exibe o texto sobrando "anteriormente exibido como".
+
+**Correção (01/12/2026):** o fim da crise é gravado uma única vez; fora do modo demonstração os exemplos fictícios ficam fora do histórico e do PEI; Professor e Coordenação passam a receber as crises do servidor ao abrir a visão ou reconectar; o texto sobrando foi retirado. Cinco testes automatizados novos. O defeito 1 foi conferido na tela em modo demonstração local; os defeitos 2 e 3 **ainda não foram conferidos no site publicado com conta real**.
+
+Limites que permanecem: exclusões feitas no servidor não são refletidas no aparelho, e as crises recebidas ficam guardadas no navegador mesmo depois de sair da conta.
 
 ## 5. O que este roteiro não cobre
 - A **configuração do CSP** (política de conteúdo) não foi incluída: o aplicativo usa fontes do Google e pictogramas da API do ARASAAC, e uma política errada quebraria a tela sem que eu pudesse testá-la na Vercel. Fica como melhoria futura, de preferência primeiro em modo "somente relatório".

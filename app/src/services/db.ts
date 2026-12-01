@@ -3,7 +3,7 @@ import { Estudante, ItemRotina, RegistroCrise, RotinaVisual, ConsentimentoLGPD, 
 import { calcularPontuacaoSUS, SUS_VERSAO_INSTRUMENTO, resumoDoServidor, type ResumoSUS } from '../utils/sus';
 import { supabase, verificarConectividadeSupabase } from './supabase';
 import { processarFilaSync } from './filaSync';
-import { calcularDuracaoSegundos, podeExcluirCrise } from '../utils/regras';
+import { calcularDuracaoSegundos, podeExcluirCrise, IDS_CRISES_EXEMPLO } from '../utils/regras';
 import { logger } from '../utils/logger';
 import { reativarItemFila, responsavelParaEnvio } from '../utils/sync';
 
@@ -142,7 +142,7 @@ export async function seedInitialDataIfEmpty(): Promise<void> {
       // Crises históricas para visualização analítica no PEI
       const crisesIniciais: RegistroCrise[] = [
         {
-          id: 'f0000001-0000-4000-a000-000000000001',
+          id: IDS_CRISES_EXEMPLO[0],
           estudanteId: SEED_ESTUDANTE_1_ID,
           professorId: SEED_PROFESSOR_ID,
           dataHoraInicio: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000 + 10 * 3600 * 1000).toISOString(),
@@ -153,7 +153,7 @@ export async function seedInitialDataIfEmpty(): Promise<void> {
           criadoEmLocal: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString()
         },
         {
-          id: 'f0000001-0000-4000-a000-000000000002',
+          id: IDS_CRISES_EXEMPLO[1],
           estudanteId: SEED_ESTUDANTE_1_ID,
           professorId: SEED_PROFESSOR_ID,
           dataHoraInicio: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000 + 11 * 3600 * 1000).toISOString(),
@@ -332,12 +332,15 @@ export async function encerrarCriseLocal(
     getReq.onsuccess = () => {
       const atual: RegistroCrise | undefined = getReq.result;
       if (!atual) return reject(new Error('Crise não encontrada'));
-      try {
-        atual.dataHoraFim = agora;
-        atual.duracaoSegundos = calcularDuracaoSegundos(atual.dataHoraInicio, agora);
-      } catch (e) {
-        tx.abort();
-        return reject(e);
+      // O fim é gravado uma única vez: salvar a observação depois não altera horário nem duração.
+      if (atual.dataHoraFim === null) {
+        try {
+          atual.dataHoraFim = agora;
+          atual.duracaoSegundos = calcularDuracaoSegundos(atual.dataHoraInicio, agora);
+        } catch (e) {
+          tx.abort();
+          return reject(e);
+        }
       }
       if (observacoes !== undefined) atual.observacoes = observacoes;
       atual.sincronizadoOffline = false; // só vira true após confirmação do servidor
@@ -368,6 +371,77 @@ export async function carregarCrises(estudanteId?: string): Promise<RegistroCris
     };
     req.onerror = () => reject(req.error);
   });
+}
+
+interface LinhaCrise {
+  id: string;
+  estudante_id: string;
+  professor_id: string;
+  data_hora_inicio: string;
+  data_hora_fim: string | null;
+  duracao_segundos: number | null;
+  observacoes: string | null;
+  criado_em_local: string | null;
+}
+
+/**
+ * Traz do servidor as crises do estudante (a RLS limita às contas vinculadas) e as guarda neste aparelho.
+ * Registro com envio pendente aqui nunca é sobrescrito. Exclusões feitas no servidor não são refletidas.
+ * Devolve quantos registros foram gravados; sem sessão ou com falha, devolve 0 e mantém o que já existe.
+ */
+export async function baixarCrisesDoServidor(estudanteId: string): Promise<number> {
+  if (!(await sessaoRemotaAtiva())) return 0;
+  let linhas: LinhaCrise[];
+  try {
+    const { data, error } = await supabase
+      .from('registros_crise')
+      .select('id, estudante_id, professor_id, data_hora_inicio, data_hora_fim, duracao_segundos, observacoes, criado_em_local')
+      .eq('estudante_id', estudanteId);
+    if (error) {
+      logger.erro('[Sync] Não foi possível ler as crises do servidor', error);
+      return 0;
+    }
+    linhas = (data ?? []) as LinhaCrise[];
+  } catch (err) {
+    logger.erro('[Sync] Falha ao ler as crises do servidor', err);
+    return 0;
+  }
+
+  const db = await getDB();
+  const tx = db.transaction(['crises', 'sync_queue'], 'readwrite');
+  const store = tx.objectStore('crises');
+  let gravadas = 0;
+  const filaReq = tx.objectStore('sync_queue').getAll();
+  filaReq.onsuccess = () => {
+    const pendentes = new Set(
+      (filaReq.result as SyncItem[])
+        .filter((i) => i.tipo === 'REGISTRO_CRISE')
+        .map((i) => (i.payload as RegistroCrise).id)
+    );
+    linhas.forEach((l) => {
+      if (!l.data_hora_fim || pendentes.has(l.id)) return;
+      const fim = l.data_hora_fim;
+      const getReq = store.get(l.id);
+      getReq.onsuccess = () => {
+        const local: RegistroCrise | undefined = getReq.result;
+        if (local && !local.sincronizadoOffline) return;
+        store.put({
+          id: l.id,
+          estudanteId: l.estudante_id,
+          professorId: l.professor_id,
+          dataHoraInicio: l.data_hora_inicio,
+          dataHoraFim: fim,
+          duracaoSegundos: l.duracao_segundos ?? calcularDuracaoSegundos(l.data_hora_inicio, fim),
+          observacoes: l.observacoes ?? undefined,
+          sincronizadoOffline: true,
+          criadoEmLocal: l.criado_em_local ?? l.data_hora_inicio
+        } satisfies RegistroCrise);
+        gravadas++;
+      };
+    });
+  };
+  await aguardarTransacao(tx);
+  return gravadas;
 }
 
 export async function excluirCriseLocal(criseId: string): Promise<void> {
