@@ -143,6 +143,24 @@ A visão de Coordenação não foi repetida com conta real, e a leitura não foi
 
 Limites que permanecem: exclusões feitas no servidor não são refletidas no aparelho (no teste, uma crise já apagada do banco continuou na tela como "Enviada ao servidor"), e as crises recebidas ficam guardadas no navegador mesmo depois de sair da conta.
 
+### Teste em modo avião em aparelho físico (01/12/2026)
+
+Celular Android, navegador Opera, site oficial, conta de teste como Professor. A equipe ligou o modo avião, recarregou a página (abriu sem rede), registrou uma crise e religou a rede.
+
+| Verificação | Resultado |
+|---|---|
+| Abrir o aplicativo sem rede | **Funcionou**: a página recarregou sem conexão e manteve a conta |
+| Registro da crise sem rede | Gravado no aparelho, segundo a equipe |
+| Chegada ao servidor | **Falhou.** Consulta no banco às 16:58 e de novo depois: 0 crises. Nos registros de acesso do Supabase, o celular entrou às 16:59 (hora de Manaus) e o aplicativo checou o servidor, mas nenhum envio de crise foi feito |
+
+**Causas encontradas no código** (o estado do aparelho não foi inspecionado, então não se sabe qual delas ocorreu; qualquer uma impede a chegada da crise):
+
+1. O service worker guardava em cache, por 24 h, as leituras do Supabase. Sem rede, a checagem de conexão recebia a resposta guardada e "passava"; o envio falhava e gastava as 3 tentativas, e o item ficava como "Falhou o envio", fora dos envios automáticos.
+2. Com o token de acesso vencido (dura 1 h) e sem rede, o Supabase responde "sem sessão"; uma crise encerrada enquanto o aplicativo se julgava online não entrava na fila.
+3. Ao abrir o aplicativo já com rede e itens pendentes, nada era enviado até a conexão mudar.
+
+**Correção (01/12/2026):** o Supabase deixou de passar pelo cache do service worker, e o cache antigo é apagado ao abrir o aplicativo. Uma falha de rede interrompe a rodada sem gastar tentativa. Com login guardado no aparelho, o registro sempre entra na fila. Ao abrir o aplicativo ou entrar na conta com rede, os pendentes são enviados. Cinco testes automatizados novos. **O teste no aparelho precisa ser repetido depois da publicação.**
+
 ## 5. O que este roteiro não cobre
 - A **configuração do CSP** (política de conteúdo) não foi incluída: o aplicativo usa fontes do Google e pictogramas da API do ARASAAC, e uma política errada quebraria a tela sem que eu pudesse testá-la na Vercel. Fica como melhoria futura, de preferência primeiro em modo "somente relatório".
 - A **sessão encerrada pelo servidor** está coberta apenas por testes com um dublê do Supabase. O envio depois de ficar sem internet foi exercitado só com queda simulada no navegador (01/12), não em um aparelho sem rede.

@@ -12,7 +12,7 @@ import {
   coletaPermitida,
   MENSAGEM_COLETA_BLOQUEADA
 } from '../utils/regras';
-import { processarFilaSync } from './filaSync';
+import { processarFilaSync, ErroSemRede } from './filaSync';
 import { formatarTempo } from '../utils/tempo';
 import type { SyncItem } from '../types';
 
@@ -186,6 +186,25 @@ describe('RN03 — Fila de sincronização offline-first', () => {
     });
     expect(total).toBe(1);
     expect(concluidos).toEqual(['2']);
+  });
+
+  it('sem rede (ErroSemRede), a rodada para e nenhuma tentativa é gasta', async () => {
+    const itens = [criarItem('1', '2026-09-21T10:01:00.000Z', 2), criarItem('2', '2026-09-21T10:02:00.000Z')];
+    const tentados: string[] = [];
+    const falhas: SyncItem[] = [];
+    const total = await processarFilaSync(itens, {
+      enviar: async (i) => {
+        tentados.push(i.id);
+        throw new ErroSemRede();
+      },
+      aoSucesso: async () => {},
+      aoFalha: async (i) => {
+        falhas.push(i);
+      }
+    });
+    expect(total).toBe(0);
+    expect(tentados).toEqual(['1']); // não insiste nos demais sem conexão
+    expect(falhas).toHaveLength(0); // o item com 2 tentativas não vira ERRO por falta de internet
   });
 
   it('idempotência: se o servidor confirmou mas a limpeza local falhou, o item continua na fila', async () => {

@@ -2,11 +2,12 @@
 import { Estudante, ItemRotina, RegistroCrise, RotinaVisual, ConsentimentoLGPD, RespostaSUS, PerfilUsuario, SyncItem, SyncPayload } from '../types';
 import { calcularPontuacaoSUS, SUS_VERSAO_INSTRUMENTO, resumoDoServidor, type ResumoSUS } from '../utils/sus';
 import { supabase, verificarConectividadeSupabase } from './supabase';
-import { processarFilaSync } from './filaSync';
+import { processarFilaSync, ErroSemRede } from './filaSync';
 import { calcularDuracaoSegundos, podeExcluirCrise, IDS_CRISES_EXEMPLO } from '../utils/regras';
 import { logger } from '../utils/logger';
 import { reativarItemFila, responsavelParaEnvio } from '../utils/sync';
 import { descricaoSegura } from '../utils/atividades';
+import { ehErroDeRede } from '../utils/erroAuth';
 
 const DB_NAME = 'rotinatea_offline_db';
 const DB_VERSION = 3;
@@ -260,13 +261,29 @@ function solicitarSincronizacao(isOnline: boolean): void {
   void sincronizarFilaBatch().catch((err) => logger.erro('[Sync] Falha em segundo plano', err));
 }
 
+/**
+ * Há login guardado neste aparelho, mesmo com o token vencido? Sem rede, o Supabase não consegue
+ * renovar o token e `getSession()` responde "sem sessão"; o registro não pode ficar fora da fila por isso.
+ */
+export function haSessaoGuardada(armazenamento: Pick<Storage, 'length' | 'key'> | null | undefined = globalThis.localStorage): boolean {
+  try {
+    if (!armazenamento) return false;
+    for (let i = 0; i < armazenamento.length; i++) {
+      if (/^sb-.+-auth-token$/.test(armazenamento.key(i) ?? '')) return true;
+    }
+  } catch {
+    // armazenamento indisponível
+  }
+  return false;
+}
+
 /** Persistência local primeiro (RN03); a fila é gravada em transação separada, sem await de rede. */
 async function registrarNaFilaSeNecessario(
   tipo: SyncItem['tipo'],
   payload: SyncPayload,
   isOnline: boolean
 ): Promise<void> {
-  if (!isOnline || (await sessaoRemotaAtiva())) {
+  if (!isOnline || haSessaoGuardada() || (await sessaoRemotaAtiva())) {
     await adicionarAFilaSincronizacao(tipo, payload);
   }
   solicitarSincronizacao(isOnline);
@@ -549,6 +566,14 @@ async function executarSincronizacao(): Promise<number> {
 
 // --- Envio por tipo: sempre idempotente (upsert pelo mesmo UUID local) ---
 
+/** Falha de rede interrompe a rodada sem gastar tentativa; erro do servidor conta como tentativa. */
+function resultadoDoEnvio(error: { message?: string } | null, contexto: string): boolean {
+  if (!error) return true;
+  if (ehErroDeRede(error)) throw new ErroSemRede();
+  logger.erro(contexto, error);
+  return false;
+}
+
 async function enviarItemParaSupabase(item: SyncItem): Promise<boolean> {
   switch (item.tipo) {
     case 'REGISTRO_CRISE':
@@ -580,8 +605,7 @@ async function enviarCrise(crise: RegistroCrise): Promise<boolean> {
     },
     { onConflict: 'id' }
   );
-  if (error) logger.erro('[Sync] Erro ao sincronizar crise', error);
-  return !error;
+  return resultadoDoEnvio(error, '[Sync] Erro ao sincronizar crise');
 }
 
 async function enviarItemRotina(it: ItemRotina): Promise<boolean> {
@@ -598,8 +622,7 @@ async function enviarItemRotina(it: ItemRotina): Promise<boolean> {
     },
     { onConflict: 'id' }
   );
-  if (error) logger.erro('[Sync] Erro ao sincronizar item de rotina', error);
-  return !error;
+  return resultadoDoEnvio(error, '[Sync] Erro ao sincronizar item de rotina');
 }
 
 async function enviarConsentimento(c: ConsentimentoLGPD): Promise<boolean> {
@@ -622,8 +645,7 @@ async function enviarConsentimento(c: ConsentimentoLGPD): Promise<boolean> {
     },
     { onConflict: 'id' }
   );
-  if (error) logger.erro('[Sync] Erro ao sincronizar consentimento', error);
-  return !error;
+  return resultadoDoEnvio(error, '[Sync] Erro ao sincronizar consentimento');
 }
 
 async function enviarRespostaSUS(r: RespostaSUS): Promise<boolean> {
@@ -640,8 +662,7 @@ async function enviarRespostaSUS(r: RespostaSUS): Promise<boolean> {
     },
     { onConflict: 'id', ignoreDuplicates: true }
   );
-  if (error) logger.erro('[Sync] Erro ao sincronizar resposta SUS', error);
-  return !error;
+  return resultadoDoEnvio(error, '[Sync] Erro ao sincronizar resposta SUS');
 }
 
 // --- Etapas locais curtas (uma transação por etapa, sem rede dentro) ---

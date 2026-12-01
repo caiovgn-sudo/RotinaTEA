@@ -93,19 +93,10 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest,woff2}'],
         cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+        // O Supabase NÃO passa pelo cache do service worker: os dados offline ficam no IndexedDB.
+        // Uma resposta guardada fazia a checagem de conexão "passar" sem internet (o envio falhava e
+        // gastava as tentativas) e deixava dados de uma conta no cache do aparelho por 24 h.
         runtimeCaching: [
-          {
-            urlPattern: /^https:\/\/.*\.supabase\.co\/.*/i,
-            handler: 'NetworkFirst',
-            options: {
-              cacheName: 'supabase-api',
-              expiration: {
-                maxEntries: 100,
-                maxAgeSeconds: 60 * 60 * 24 // 24 horas
-              },
-              networkTimeoutSeconds: 10
-            }
-          },
           {
             urlPattern: /^https:\/\/api\.arasaac\.org\/.*/i,
             handler: 'CacheFirst',

@@ -9,6 +9,18 @@
 import type { SyncItem } from '../types';
 import { statusAposFalha } from '../utils/regras';
 
+/**
+ * Lançado por `enviar` quando a falha é de rede (sem conexão com o servidor). Não é culpa do item:
+ * a rodada para e nenhuma tentativa é gasta, para o registro não virar "Falhou o envio" só por
+ * falta de internet (RN03).
+ */
+export class ErroSemRede extends Error {
+  constructor() {
+    super('Sem conexão com o servidor');
+    this.name = 'ErroSemRede';
+  }
+}
+
 export interface ManipuladoresFila {
   /** Envia o item ao servidor. Deve ser idempotente (upsert pelo id do registro). */
   enviar: (item: SyncItem) => Promise<boolean>;
@@ -29,7 +41,8 @@ export async function processarFilaSync(itens: SyncItem[], h: ManipuladoresFila)
     let enviado: boolean;
     try {
       enviado = await h.enviar(item);
-    } catch {
+    } catch (erro) {
+      if (erro instanceof ErroSemRede) break; // sem rede: os demais também falhariam; nada é contado
       enviado = false;
     }
 

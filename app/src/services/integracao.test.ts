@@ -88,6 +88,29 @@ describe('Crise: ciclo local (RN01 e RN03)', () => {
     expect(await db.carregarItensFilaSync()).toHaveLength(0);
   });
 
+  it('com login guardado e token vencido sem rede, a crise entra na fila mesmo se o app acha que está online', async () => {
+    // Sem rede, o Supabase não renova o token vencido e getSession() responde "sem sessão" (sb.sessao = null)
+    const g = globalThis as unknown as { localStorage?: unknown };
+    const anterior = g.localStorage;
+    g.localStorage = { length: 1, key: (i: number) => (i === 0 ? 'sb-projeto-auth-token' : null) };
+    try {
+      const nova = await db.iniciarCriseLocal(db.SEED_ESTUDANTE_1_ID, 'prof-1');
+      await db.encerrarCriseLocal(nova.id, undefined, true);
+      const fila = await db.carregarItensFilaSync();
+      expect(fila).toHaveLength(1);
+      expect((fila[0].payload as RegistroCrise).id).toBe(nova.id);
+    } finally {
+      g.localStorage = anterior;
+    }
+  });
+
+  it('haSessaoGuardada reconhece só a chave de sessão do Supabase', () => {
+    const fake = (chaves: string[]) => ({ length: chaves.length, key: (i: number) => chaves[i] ?? null });
+    expect(db.haSessaoGuardada(fake(['sb-abc-auth-token']))).toBe(true);
+    expect(db.haSessaoGuardada(fake(['rotinatea_sessao_usuario', 'sb-abc-outra']))).toBe(false);
+    expect(db.haSessaoGuardada(null)).toBe(false);
+  });
+
   it('RN01: não exclui crise em andamento e a mantém salva', async () => {
     const nova = await db.iniciarCriseLocal(db.SEED_ESTUDANTE_1_ID, 'prof-1');
     await expect(db.excluirCriseLocal(nova.id)).rejects.toThrow(/RN01/);
@@ -300,6 +323,15 @@ describe('Sincronização com o servidor (dublê do Supabase)', () => {
     const antes = sb.chamadas.length;
     await db.sincronizarFilaBatch();
     expect(sb.chamadas.length).toBe(antes);
+  });
+
+  it('sem rede na hora do envio, o item continua pendente e sem tentativa gasta', async () => {
+    await enfileirarCrise();
+    sb.sessao = { user: { id: 'prof-1' } };
+    sb.upsertErro = { message: 'TypeError: Failed to fetch' };
+    for (let i = 0; i < 4; i++) expect(await db.sincronizarFilaBatch()).toBe(0);
+    const [item] = await db.carregarItensFilaSync();
+    expect(item).toMatchObject({ status: 'PENDENTE', tentativas: 0 });
   });
 
   it('"tentar novamente" devolve o item com erro à fila e o envio passa a funcionar', async () => {

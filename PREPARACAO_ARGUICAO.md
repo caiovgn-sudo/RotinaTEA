@@ -22,7 +22,7 @@ Cada registro tem um UUID gerado no aparelho; o envio é por upsert desse id. De
 ## Qualidade e testes (Pilar 2)
 
 **6. Como sabem que funciona?**
-141 testes automatizados (Vitest) que importam o código real, verificação estrita de tipos, ESLint, build e auditoria de dependências a cada push (CI). Teste manual com conta real no site publicado em 30/11 e 01/12. *Prova:* `npm test`; `.github/workflows/ci.yml`; `PLANO_TESTES_QUALIDADE.md`, seção 3.1.
+146 testes automatizados (Vitest) que importam o código real, verificação estrita de tipos, ESLint, build e auditoria de dependências a cada push (CI). Teste manual com conta real no site publicado em 30/11 e 01/12. *Prova:* `npm test`; `.github/workflows/ci.yml`; `PLANO_TESTES_QUALIDADE.md`, seção 3.1.
 
 **7. O que não tem teste?**
 Interações de tela (arrastar e soltar, login), relatório impresso, busca do ARASAAC, configuração da rotina e testes de ponta a ponta. A RLS é conferida pelo texto das migrações, não executando contra o banco. Cobertura de linhas não é medida. *Prova:* `PLANO_TESTES_QUALIDADE.md`, seção 3.1.
@@ -84,7 +84,7 @@ Sim: as crises baixadas e os registros locais permanecem no navegador. Em aparel
 Porque o trabalho constrói um artefato para um problema real e o avalia por critérios definidos antes (verificação técnica e SUS). *Prova:* artigo, seção 3.1.
 
 **24. Onde estão os três pilares e o PDCA?**
-Pilar 1: arquitetura, migrações e CI; Pilar 2: plano de testes, matriz de rastreabilidade e 141 testes; Pilar 3: LGPD, RLS e governança. PDCA: plano (requisitos), execução (código), verificação (testes, teste com conta real, auditoria) e ação (correções de 01/12). *Prova:* `README.md`, `PLANO_TESTES_QUALIDADE.md`, `GOVERNANCA_SERVICOS_METAS.md`.
+Pilar 1: arquitetura, migrações e CI; Pilar 2: plano de testes, matriz de rastreabilidade e 146 testes; Pilar 3: LGPD, RLS e governança. PDCA: plano (requisitos), execução (código), verificação (testes, teste com conta real, auditoria) e ação (correções de 01/12). *Prova:* `README.md`, `PLANO_TESTES_QUALIDADE.md`, `GOVERNANCA_SERVICOS_METAS.md`.
 
 **25. Usaram inteligência artificial? Quem é o autor?**
 Sim, como apoio: Claude e Claude Code (documentação, testes, revisão técnica e auditoria), Gemini e Antigravity (heurísticas e front-end). As decisões de projeto, as regras e a revisão final são dos autores, e o código passa pelos testes. Está na declaração do artigo. *Prova:* artigo, Declaração de uso de IA.

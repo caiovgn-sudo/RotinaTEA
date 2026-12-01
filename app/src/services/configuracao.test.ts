@@ -44,6 +44,13 @@ describe('Manifesto do PWA', () => {
     expect(vite).toMatch(/sizes:\s*'192x192'/);
     expect(vite).toMatch(/sizes:\s*'512x512'/);
   });
+
+  it('o service worker não guarda respostas do Supabase em cache (dados offline ficam no IndexedDB)', () => {
+    // Uma resposta guardada fazia a checagem de conexão passar sem internet e deixava dados da conta no cache
+    expect(vite).not.toMatch(/urlPattern:[^\n]*supabase/);
+    expect(vite).not.toMatch(/cacheName:\s*'supabase-api'/);
+    expect(ler('../main.tsx')).toMatch(/caches\.delete\('supabase-api'\)/);
+  });
 });
 
 describe('vercel.json', () => {

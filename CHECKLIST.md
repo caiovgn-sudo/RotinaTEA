@@ -14,7 +14,7 @@
 >
 > Lighthouse em produção em 24/11/2026: acessibilidade 100 após corrigir o contraste do cartão concluído (ver `PLANO_TESTES_QUALIDADE.md`, seção 5).
 >
-> Hoje (01/12/2026): 141 testes em 12 arquivos, 36 commits, integração contínua no GitHub Actions (`.github/workflows/ci.yml`). Ver `PLANO_TESTES_QUALIDADE.md`, seção 5, e `BACKLOG.md`, revisão de 24/11/2026.
+> Hoje (01/12/2026): 146 testes em 12 arquivos, 36 commits, integração contínua no GitHub Actions (`.github/workflows/ci.yml`). Ver `PLANO_TESTES_QUALIDADE.md`, seção 5, e `BACKLOG.md`, revisão de 24/11/2026.
 
 ---
 
