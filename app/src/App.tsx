@@ -4,6 +4,7 @@ import {
   seedInitialDataIfEmpty,
   carregarEstudantes,
   carregarItensRotina,
+  obterRotinaDoEstudante,
   alternarStatusItem,
   salvarOrdemItens,
   adicionarItemRotina,
@@ -17,7 +18,6 @@ import {
   reativarItemNaFila,
   carregarConsentimento,
   alternarConsentimento,
-  SEED_ROTINA_1_ID,
   SEED_PROFESSOR_ID
 } from './services/db';
 import { AuthProvider, useAuth, ehUsuarioDemo, MODO_DEMO_HABILITADO } from './context/AuthContext';
@@ -77,6 +77,8 @@ const AppContent: React.FC = () => {
   const [estudantes, setEstudantes] = useState<Estudante[]>([]);
   const [estudanteAtual, setEstudanteAtual] = useState<Estudante | null>(null);
   const [itensRotina, setItensRotina] = useState<ItemRotina[]>([]);
+  // Rotina do estudante atual; null quando ele não tem rotina neste aparelho
+  const [rotinaId, setRotinaId] = useState<string | null>(null);
   const [criseAtiva, setCriseAtiva] = useState<RegistroCrise | null>(null);
   const [historicoCrises, setHistoricoCrises] = useState<RegistroCrise[]>([]);
   const [consentimento, setConsentimento] = useState<ConsentimentoLGPD | null>(null);
@@ -139,13 +141,14 @@ const AppContent: React.FC = () => {
   }, []);
 
   const carregarDadosEstudante = async (estudanteId: string) => {
-    const itens = await carregarItensRotina(SEED_ROTINA_1_ID);
+    // Cada aluno vê só a própria rotina (antes, a rotina do primeiro aluno aparecia para todos)
+    const rotina = await obterRotinaDoEstudante(estudanteId);
+    setRotinaId(rotina?.id ?? null);
+    const itens = rotina ? await carregarItensRotina(rotina.id) : [];
     setItensRotina(itens);
 
     const pendente = itens.find((i) => !i.concluido) || itens[0];
-    if (pendente) {
-      setAtividadeTimer({ id: pendente.id, titulo: pendente.titulo, duracao: pendente.duracaoMinutos });
-    }
+    setAtividadeTimer(pendente ? { id: pendente.id, titulo: pendente.titulo, duracao: pendente.duracaoMinutos } : null);
 
     const ativa = await obterCriseAtiva();
     setCriseAtiva(ativa);
@@ -275,7 +278,7 @@ const AppContent: React.FC = () => {
   // Ações da Prancha
   const handleAlternarItem = async (itemId: string) => {
     await alternarStatusItem(itemId);
-    const atualizados = await carregarItensRotina(SEED_ROTINA_1_ID);
+    const atualizados = rotinaId ? await carregarItensRotina(rotinaId) : [];
     setItensRotina(atualizados);
   };
 
@@ -286,7 +289,7 @@ const AppContent: React.FC = () => {
 
   const handleAdicionarItem = async (novo: Omit<ItemRotina, 'id'>) => {
     await adicionarItemRotina(novo, isOnline);
-    const atualizados = await carregarItensRotina(SEED_ROTINA_1_ID);
+    const atualizados = rotinaId ? await carregarItensRotina(rotinaId) : [];
     setItensRotina(atualizados);
     setAbaProfessor('ACOMPANHAMENTO');
     registrar('ROTINA', 'Cartão adicionado à rotina do aluno.');
@@ -621,13 +624,15 @@ const AppContent: React.FC = () => {
                   itemIdAtivoTimer={atividadeTimer?.id || null}
                 />
               </>
-            ) : (
+            ) : rotinaId ? (
               <ConfiguracaoRotina
                 itens={itensRotina}
                 onAdicionarItem={handleAdicionarItem}
-                rotinaId={SEED_ROTINA_1_ID}
+                rotinaId={rotinaId}
                 isOnline={isOnline}
               />
+            ) : (
+              <p className="estado-vazio">Este aluno ainda não tem rotina cadastrada neste aparelho.</p>
             )}
           </>
         )}

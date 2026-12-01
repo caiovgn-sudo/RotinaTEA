@@ -31,6 +31,8 @@ export function descricaoSegura(texto: string): string {
     .replace(/ALN-\d{4}/gi, '[código do aluno]')
     .replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, '[e-mail]')
     .replace(/\d{3}[.\s]?\d{3}[.\s]?\d{3}[-\s]?\d{2}/g, '[número]')
+    // Telefone com ou sem DDD (ex.: (92) 99123-4567, 92 3234-5678); exige 8 ou 9 dígitos no número
+    .replace(/(\(?\d{2}\)?[\s-]?)?9?\d{4}[-\s]?\d{4}\b/g, '[número]')
     .trim();
 }
 
