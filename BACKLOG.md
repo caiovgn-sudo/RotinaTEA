@@ -145,8 +145,10 @@ Detalhes, antes/depois e roteiro de teste em [MELHORIAS_UX_2026-10.md](MELHORIAS
 - **30/11/2026:** o login com conta real falhava porque a migração `20261026000001` não estava aplicada; corrigido no banco e registrado em `20261130000001_repara_auth.sql`. Uma crise enviada com conta real foi confirmada no servidor.
 - **01/12/2026:** teste com conta real (crise sem conexão simulada, SUS e consentimento). Defeitos abertos:
   - [x] **BUG-01** (Pilares 1 e 2): "Salvar Nota" alterava o fim e a duração da crise. Corrigido e conferido em demonstração local.
-  - [x] **BUG-02** (Pilares 1 e 3): exemplos apareciam como enviados em conta real e entravam no PEI. Corrigido; falta conferir no site publicado.
-  - [x] **BUG-03** (Pilar 1): o PEI não lia as crises do servidor. Corrigido (126 testes); falta conferir no site publicado.
+  - [x] **BUG-02** (Pilares 1 e 3): exemplos apareciam como enviados em conta real e entravam no PEI. Corrigido e conferido no site publicado em 01/12.
+  - [x] **BUG-03** (Pilar 1): o PEI não lia as crises do servidor. Corrigido (126 testes) e conferido no site, como Professor, em 01/12.
+  - [ ] **LIM-01** (Pilares 1 e 3): crise apagada no servidor continua no aparelho como "Enviada ao servidor".
+  - [ ] **LIM-02** (Pilar 3, LGPD): crises recebidas permanecem no navegador depois de sair da conta.
 
 ---
 

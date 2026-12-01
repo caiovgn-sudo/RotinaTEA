@@ -41,7 +41,7 @@ Se algo travar, dizer "vou mostrar pelo vídeo" e abrir o vídeo curto do pitch,
 ## 3. Riscos da demonstração
 
 - **Internet:** as figuras vêm da API do ARASAAC e as fontes do Google; sem rede algumas imagens podem faltar. O vídeo cobre isso.
-- **Site publicado, sem modo demonstração:** https://rotinatea.vercel.app só aceita contas reais (`VITE_MODO_DEMO=false`). Para a demonstração da banca, rodar localmente. O envio com conta real foi conferido em 30/11 e 01/12; as correções de 01/12 ainda precisam ser conferidas no site; não generalizar.
+- **Site publicado, sem modo demonstração:** https://rotinatea.vercel.app só aceita contas reais (`VITE_MODO_DEMO=false`). Para a demonstração da banca, rodar localmente. O envio com conta real foi conferido em 30/11 e 01/12; em 01/12 as correções dos exemplos e da leitura do servidor foram conferidas no site; não generalizar para aparelhos físicos.
 - **Fonte Montserrat:** se o computador não tiver a fonte, o PowerPoint troca por outra. Levar o PDF do pitch.
 - **QR Code do slide 7:** leva ao repositório; conferir se abre antes.
 
@@ -49,13 +49,13 @@ Se algo travar, dizer "vou mostrar pelo vídeo" e abrir o vídeo curto do pitch,
 
 1. **Foi testado com educadores?** Sim, de forma inicial. Cinco participantes usaram a versão de teste e responderam ao SUS remotamente: média 96,0 (90 a 100). Não observamos as tarefas; uma primeira rodada foi descartada porque o envio simultâneo gerou respostas rápidas demais; quatro comentários da rodada válida repetem textos daquela; e as notas altas podem ter viés de cortesia. O questionário de validação teve 24 participantes, só 6 educadores.
 2. **O questionário prova que o sistema funciona?** Não. É amostra de conveniência, autodeclarada, e indica aceitação preliminar; não permite generalizar nem afirmar redução de crises.
-3. **A nuvem funciona?** A fila de sincronização é idempotente e foi testada com um dublê do Supabase (22 testes de integração). Em 30/11 e 01/12, crise (inclusive com queda de conexão simulada), SUS e consentimento chegaram ao servidor com conta real. Falta testar em aparelho sem rede. A leitura das crises de outros aparelhos foi implementada em 01/12 e ainda não foi conferida no site.
+3. **A nuvem funciona?** A fila de sincronização é idempotente e foi testada com um dublê do Supabase (22 testes de integração). Em 30/11 e 01/12, crise (inclusive com queda de conexão simulada), SUS e consentimento chegaram ao servidor com conta real. Falta testar em aparelho sem rede. A leitura das crises de outros aparelhos foi implementada em 01/12 e conferida no site com um registro inserido direto no banco, não a partir de um segundo aparelho.
 4. **Como protege dados de crianças (LGPD)?** Aluno só por código anonimizado (RN02), IP mascarado, termo de consentimento revogável com bloqueio de novos registros no aparelho, RLS por perfil. Limitação: sem regra equivalente de revogação no servidor.
 5. **E se a internet cair?** Grava no IndexedDB, envia depois em ordem e só tira da fila após a confirmação do servidor (RN03).
 6. **Diferença para Tiimo, Rotina Divertida e SymboTalk?** Eles organizam a rotina ou a comunicação; o RotinaTEA liga a rotina ao registro de crise e ao relatório do PEI.
 7. **Diagnostica ou prevê crises?** Não. São contagens simples, com aviso quando há menos de 5 crises.
 8. **Por que PWA?** Instala sem loja, funciona offline e usa uma base de código para tablet e celular.
-9. **O que falta?** SUS com mais educadores e observação das tarefas, conferir no site as correções de 01/12 e repetir o teste em um aparelho sem rede (site em https://rotinatea.vercel.app), e teste em tablet e com leitor de tela.
+9. **O que falta?** SUS com mais educadores e observação das tarefas, repetir o teste em um aparelho sem rede (site em https://rotinatea.vercel.app), e teste em tablet e com leitor de tela.
 10. **Por que mudaram de API própria para Supabase?** Para reduzir código e superfície de ataque em um projeto de dois autores; o RLS aplica a separação por perfil (ADR em `ARQUITETURA_ENGENHARIA.md`).
 
 ## 5. Checklist de ensaio

@@ -24,7 +24,7 @@ O RotinaTEA é um Progressive Web App com prancha de rotina visual para o aluno 
 | RF06 | Gestão de consentimento LGPD pelo responsável, com confirmação na revogação e bloqueio de novos registros enquanto revogado | Implementado | `ConsentimentoLGPD.tsx`; `db.test.ts` | Essencial |
 | RF07 | Seleção de perfil com visões distintas | Implementado (perfil definido no servidor) | Figura 4; `acesso.test.ts`; migração `20261028000001` | Importante |
 | RF08 | Autenticação e controle de sessão por perfil | Implementado (Supabase Auth) | `AuthContext.tsx` | Importante |
-| RF09 | Sincronização da fila local com o banco remoto | Parcial (envio testada com conta real em 30/11 e 01/12 (crise com e sem conexão simulada, SUS e consentimento); 3 defeitos corrigidos em 01/12; leitura das crises do servidor por conferir no site) | `filaSync.ts`; `sync.test.ts` | Essencial |
+| RF09 | Sincronização da fila local com o banco remoto | Parcial (envio testado com conta real em 30/11 e 01/12 (crise com e sem conexão simulada, SUS e consentimento); 3 defeitos corrigidos em 01/12; leitura das crises do servidor conferida no site; exclusões não refletidas) | `filaSync.ts`; `sync.test.ts` | Essencial |
 | RF10 | Exportação do relatório do PEI em PDF | Implementado (relatório com gráficos; o PDF sai da opção de salvar do navegador) | `RelatorioPEI.tsx` | Desejável |
 | RF11 | Busca de pictogramas na API do ARASAAC ao criar atividades | Implementado | `ConfiguracaoRotina.tsx` | Desejável |
 | RF12 | Formulário SUS integrado para coleta de usabilidade | Implementado (cálculo, gravação local e envio por fila; envio com conta real conferido em 01/12) | Figura 9; `sus.test.ts` | Importante |
