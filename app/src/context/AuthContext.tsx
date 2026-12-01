@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useRef, ReactNode } from 'react';
 import { supabase } from '../services/supabase';
 import { Usuario, PerfilUsuario } from '../types';
+import { mensagemErroLogin, mensagemErroCadastro, MSG_SEM_CONEXAO } from '../utils/erroAuth';
 
 /**
  * Modo demonstração: acesso explícito, SEM senha e SEM sessão no servidor, que opera apenas
@@ -205,14 +206,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         password: senha
       });
       if (error) {
-        const naoConfirmado = /not confirmed/i.test(error.message);
-        return {
-          error: new Error(
-            naoConfirmado
-              ? 'Confirme seu e-mail antes de entrar (verifique sua caixa de entrada).'
-              : 'E-mail ou senha inválidos.'
-          )
-        };
+        return { error: new Error(mensagemErroLogin(error)) };
       }
       if (!data.user) {
         return { error: new Error('Não foi possível autenticar. Tente novamente.') };
@@ -229,7 +223,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       setUsuario(doBanco);
       return { error: null };
     } catch {
-      return { error: new Error('Falha na conexão com o servidor. Verifique sua internet.') };
+      return { error: new Error(MSG_SEM_CONEXAO) };
     }
   };
 
@@ -245,7 +239,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         options: { data: { nome: nome.trim() } }
       });
       if (error) {
-        return { error: new Error(error.message) };
+        return { error: new Error(mensagemErroCadastro(error)) };
       }
 
       if (data.session && data.user) {
