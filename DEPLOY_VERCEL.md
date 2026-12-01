@@ -42,6 +42,8 @@ dados é o RLS), mas o correto é substituí-la:
 
 Não troque o segredo JWT do projeto sem necessidade: isso derruba as sessões e invalida outras chaves.
 
+**Feito em 01/12/2026.** O site passou a usar a chave **publishable** (`sb_publishable_…`) em `VITE_SUPABASE_ANON_KEY`, na Vercel e no `app/.env`, com novo deploy. Depois de a equipe conferir o login, as chaves legadas (anon e service_role, baseadas em JWT) foram desativadas no painel às 18:42 (hora de Manaus). Conferência sem exibir valores: a chave antiga do histórico do repositório passou a ser recusada (HTTP 401, "legacy API keys … were disabled"), e a nova responde 200 na autenticação e na leitura do banco. O código publicado não contém mais a chave antiga. A senha da conta de teste foi mantida, por decisão da equipe.
+
 ## 3. Projeto na Vercel
 
 1. **Add New → Project** e importe o repositório do GitHub.

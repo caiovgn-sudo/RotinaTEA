@@ -39,7 +39,7 @@ No teste com conta real: duração alterada ao salvar a observação, exemplos m
 O aluno só aparece por código (ALN-XXXX); nome, CPF e foto não são armazenados (RN02). A observação livre passa por um filtro que remove e-mail, CPF e telefone antes de gravar. O responsável pode revogar o consentimento, o que bloqueia novos registros. O acesso no banco é por perfil e por vínculo com o aluno (RLS). Todos os dados do sistema são fictícios. *Limite:* o filtro não reconhece nomes próprios; por isso há o aviso no campo. *Prova:* `utils/regras.ts`, `utils/atividades.ts`, migrações.
 
 **11. A chave do Supabase está no código publicado. Isso é falha?**
-A chave pública (anon) é feita para ficar no navegador; quem protege os dados é a RLS. A chave apareceu no histórico do repositório e deve ser trocada por boa prática. A chave secreta (service role) nunca foi usada no projeto nem encontrada no repositório. *Prova:* `DEPLOY_VERCEL.md`, seção 2.
+A chave pública (anon) é feita para ficar no navegador; quem protege os dados é a RLS. A chave apareceu no histórico do repositório e, por boa prática, foi trocada em 01/12/2026: o site usa a chave publishable nova e a antiga foi desativada (responde 401). A chave secreta (service role) nunca foi usada no projeto nem encontrada no repositório. *Prova:* `DEPLOY_VERCEL.md`, seção 2.
 
 **12. Quem pode ver e alterar o quê?**
 Leitura só por contas vinculadas ao aluno. Crise: só Professor e Coordenação vinculados, em nome próprio; não se exclui crise em andamento. Consentimento: só o responsável legal vinculado altera. Rotina: só educadores vinculados. Perfil: definido no servidor; o usuário não pode mudar o próprio. *Prova:* migração `20261201000001` e `VERIFICAR_RLS.sql`. A migração foi aplicada e conferida em 01/12/2026.
