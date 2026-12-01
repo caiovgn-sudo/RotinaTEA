@@ -24,7 +24,7 @@ O RotinaTEA é um Progressive Web App com prancha de rotina visual para o aluno 
 | RF06 | Gestão de consentimento LGPD pelo responsável, com confirmação na revogação e bloqueio de novos registros enquanto revogado | Implementado | `ConsentimentoLGPD.tsx`; `db.test.ts` | Essencial |
 | RF07 | Seleção de perfil com visões distintas | Implementado (perfil definido no servidor) | Figura 4; `acesso.test.ts`; migração `20261028000001` | Importante |
 | RF08 | Autenticação e controle de sessão por perfil | Implementado (Supabase Auth) | `AuthContext.tsx` | Importante |
-| RF09 | Sincronização da fila local com o banco remoto | Parcial (fila idempotente; teste com conta real pendente) | `filaSync.ts`; `sync.test.ts` | Essencial |
+| RF09 | Sincronização da fila local com o banco remoto | Parcial (fila idempotente; envio de uma crise com conta real confirmado em 30/11; falta o teste sem internet) | `filaSync.ts`; `sync.test.ts` | Essencial |
 | RF10 | Exportação do relatório do PEI em PDF | Implementado (relatório com gráficos; o PDF sai da opção de salvar do navegador) | `RelatorioPEI.tsx` | Desejável |
 | RF11 | Busca de pictogramas na API do ARASAAC ao criar atividades | Implementado | `ConfiguracaoRotina.tsx` | Desejável |
 | RF12 | Formulário SUS integrado para coleta de usabilidade | Implementado (cálculo, gravação local e envio por fila; envio com conta real não testado) | Figura 9; `sus.test.ts` | Importante |
@@ -90,7 +90,7 @@ Mesma matriz do Quadro 5 do artigo (v14). Liga cada objetivo específico aos req
 |---|---|---|---|
 | a) Requisitos e modelagem | RF01 a RF12; RNF01 a RNF07; RN01 a RN05 | Essencial | Este documento; diagramas UML; wireframes (`DOCUMENTO_DE_INTERFACE.md`) |
 | b) Prancha, temporizador e crise em um clique | RF01, RF02, RF03; RNF01, RNF05; RN01 | Essencial | Testes de regras e de integração; medição preliminar do RNF05 (seção 5.1) |
-| c) Persistência local e fila de sincronização | RF09; RNF02, RNF04; RN03 | Essencial | `integracao.test.ts`, `sync.test.ts`; envio com conta real pendente |
+| c) Persistência local e fila de sincronização | RF09; RNF02, RNF04; RN03 | Essencial | `integracao.test.ts`, `sync.test.ts`; envio de uma crise com conta real confirmado em 30/11; falta o teste sem internet |
 | d) Anonimização e consentimento (LGPD) | RF05, RF06; RNF03; RN02, RN04, RN05 | Essencial | Testes de anonimização e de bloqueio da coleta; revogação válida só no aparelho |
 | e) Avaliação de usabilidade (SUS) | RF12; RNF07 | Importante | Formulário implementado; aplicação remota a 5 participantes em 30/11 (`RESULTADOS_SUS.md`) |
 

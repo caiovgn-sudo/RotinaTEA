@@ -1,5 +1,7 @@
 -- ============================================================
 -- RotinaTEA — Migração de Ajustes de Autenticação e RLS
+-- ATENÇÃO: não execute este arquivo depois da 20261028000001; ele recriaria a política de INSERT
+-- e o gatilho antigo, que aceita o perfil vindo do cadastro. Para reparo, use a 20261130000001_repara_auth.sql.
 -- Arquivo: supabase/migrations/20261026000001_ajustes_auth_rls.sql
 -- Ambiente: Supabase (PostgreSQL)
 -- Objetivo:

@@ -34,9 +34,9 @@ Toda mudança deve dizer a qual pilar serve: 1 engenharia, 2 qualidade/testes, 3
 |---|---|
 | Prancha, temporizador, crise em 1 clique, PEI, SUS (formulário), contraste | Implementado e testado |
 | Questionário de validação com usuários | **24 respostas** (amostra de conveniência, 6 educadores); aceitação preliminar favorável; resultados em `VALIDACAO_PRODUTO.md` |
-| Sincronização | Testada só contra um **dublê** do Supabase. **Falta teste ponta a ponta com conta real** |
-| Migrações 1 a 7 | Aplicadas e conferidas no Supabase até 29/10/2026 |
-| Publicação na Vercel | **Feita em 24/11/2026**: https://rotinatea.vercel.app, com `VITE_MODO_DEMO=false` (só contas reais). Site URL e Redirect URLs do Supabase Auth já configurados (24/11/2026). **Falta** o teste com conta real. A demonstração da banca continua local (`npm run dev` em `app`) |
+| Sincronização | Testada com um **dublê** do Supabase; envio de uma crise com conta real confirmado em 30/11; falta o teste sem internet |
+| Migrações 1 a 8 | A 2 **não estava aplicada**; corrigido no banco em 30/11 (migração 8). As demais, aplicadas até 29/10/2026 |
+| Publicação na Vercel | **Feita em 24/11/2026**: https://rotinatea.vercel.app, com `VITE_MODO_DEMO=false` (só contas reais). Site URL e Redirect URLs do Supabase Auth já configurados (24/11/2026). Teste com conta real **parcial** (30/11). A demonstração da banca continua local (`npm run dev` em `app`) |
 | Avaliação SUS com educadores | **Aplicada em 30/11** a 5 participantes, por formulário remoto: média 96,0 (90 a 100). Citar sempre com os limites: `RESULTADOS_SUS.md` |
 | Relatório do PEI impresso em papel | Não conferido |
 | Leitor de tela, tablet, axe/Lighthouse | Não testados |
@@ -50,7 +50,7 @@ Nunca digam à banca que a nuvem foi validada, que o SUS comprova a usabilidade 
 1. **SUS:** estudar os limites em `RESULTADOS_SUS.md` antes da banca, em especial a rodada descartada e os comentários repetidos.
 2. Trocar a chave pública do Supabase (`DEPLOY_VERCEL.md`, seção 2).
 3. (Vercel criada e conectada ao GitHub, e Site URL e Redirect URLs do Supabase Auth já configurados: cada alteração na `main` publica sozinha.)
-4. Teste ponta a ponta com conta real: cadastrar, promover a Professor via SQL, vincular aos exemplos, registrar uma crise e ver o selo mudar para "Enviada". Roteiro na seção 4 do `DEPLOY_VERCEL.md`.
+4. Completar o teste com conta real: sem internet, SUS e consentimento, e depois limpar os dados de teste (`DEPLOY_VERCEL.md`, seção 4).
 5. Repetir a medição do botão de crise (RNF05) em um tablet e conferir o relatório do PEI impresso.
 6. (Vídeo do pitch publicado no YouTube em 30/11: https://youtu.be/7h_UnCPRPrE.)
 7. Corrigir o artigo conforme os comentários da orientadora (pasta "ARTIGOS PARA CORRIGIR - BANCA FINAL", que ela cria no Drive) e ensaiar o pitch.
@@ -70,7 +70,7 @@ Repositório: https://github.com/caiovgn-sudo/RotinaTEA (raiz Git em `docs`; o a
 | `DEPLOY_VERCEL.md` | Publicação e teste com conta real |
 | `BACKLOG.md`, `PLANEJAMENTO.md`, `CRONOGRAMA.md` | O que falta e quando |
 | `ROTEIRO_BANCA_FINAL.md` | Apresentação de 7 minutos, demo e perguntas |
-| `app/supabase/migrations/` | As 7 migrações, em ordem |
+| `app/supabase/migrations/` | As 8 migrações, em ordem |
 
 Arquivos do TCC (Drive, pasta Entrega Final): `Artigo_RotinaTEA_v14`, `Banner_RotinaTEA_v14` e `Pitch_Final_RotinaTEA_v14` (.pptx e .pdf), além de `pitch - RotinaTEA Web.mp4` (2:32, plano B da apresentação) e `RotinaTEA Web.mp4` (5:07, completo). No repositório há duas peças históricas de setembro, o pré-projeto (`RotinaTEA PréProjeto TCC.docx`) e o primeiro deck (`RotinaTEA-ApresentaçãoSlide TCC.pptx`), que ainda citam a API Node.js e o JWT do desenho inicial; valem como registro, não como versão atual.
 
@@ -90,6 +90,6 @@ Arquivos do TCC (Drive, pasta Entrega Final): `Artigo_RotinaTEA_v14`, `Banner_Ro
 ## 9. Se perguntarem na banca
 
 - "Foi testado com educadores?" Sim, de forma inicial: 5 participantes responderam ao SUS remotamente (média 96,0). Amostra pequena e de conveniência, sem observação das tarefas; uma primeira rodada foi descartada.
-- "A nuvem funciona?" Fila implementada e coberta por 17 testes de integração com dublê; falta a validação com conta real.
+- "A nuvem funciona?" Em parte comprovado: fila coberta por 17 testes de integração com dublê e uma crise enviada com conta real em 30/11. Falta testar o envio depois de ficar sem internet.
 - "Diagnostica ou prevê crise?" Não. São contagens simples, com aviso quando há menos de 5 crises.
 - "E sem internet?" Funciona; envia depois, em ordem.

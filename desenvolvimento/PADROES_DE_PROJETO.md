@@ -16,7 +16,7 @@ O RotinaTEA é um Progressive Web App (PWA) em React 18 e TypeScript, com persis
 | Estado de sessão | `src/context` e `src/hooks` | Sessão e perfil do usuário (`AuthContext`) e estado real da conexão (`useConexaoReal`). |
 | Regras de negócio | `src/utils` | Funções puras e testáveis: `regras.ts` (RN01 a RN03), `acesso.ts`, `pei.ts`, `sus.ts`, `sync.ts`. |
 | Acesso a dados | `src/services` | `db.ts` (IndexedDB), `filaSync.ts` (fila de envio) e `supabase.ts` (cliente remoto). |
-| Banco remoto | `supabase/migrations` | Esquema, políticas RLS e funções administrativas, versionados em 7 migrações. |
+| Banco remoto | `supabase/migrations` | Esquema, políticas RLS e funções administrativas, versionados em 8 migrações. |
 
 ---
 
@@ -99,6 +99,6 @@ O RotinaTEA é um Progressive Web App (PWA) em React 18 e TypeScript, com persis
 
 ## 5. Limitações
 
-- A sincronização com o Supabase foi testada com um dublê; o teste ponta a ponta com conta real está pendente.
+- A sincronização com o Supabase foi testada com um dublê; com conta real, só o envio de uma crise com conexão foi confirmado (30/11).
 - A revogação do consentimento bloqueia novos registros apenas no aparelho; ainda não há regra equivalente no servidor.
 - Não há política de segurança de conteúdo (CSP) configurada.

@@ -36,10 +36,10 @@ Arquivos atuais: `Artigo_RotinaTEA_v14` (.docx e .pdf), `Banner_RotinaTEA_v14` (
 
 - **URL de Produção:** https://rotinatea.vercel.app (projeto `rotinatea`, time `RotinaTEA`, plano Hobby)
 - **Como foi publicado:** pela CLI da Vercel, a partir de `docs/app`, com as variáveis de produção abaixo e `VITE_MODO_DEMO=false` (só contas reais; sem login de demonstração).
-- **Conferido:** a página carrega, o manifesto e o service worker estão presentes e o console não acusa erros. **Não conferido:** cadastro e login reais, sincronização com conta real e instalação do PWA em aparelho.
+- **Conferido:** a página carrega, o manifesto e o service worker estão presentes e o console não acusa erros. **Conferido em 30/11:** cadastro, login e envio de uma crise com conta real. **Não conferido:** envio depois de ficar sem internet e instalação do PWA em aparelho.
 - **Deploy automático:** o repositório do GitHub está conectado ao projeto (branch de produção `main`; as outras branches e PRs geram previews). O **Root Directory** do projeto é `app`, porque a raiz do Git é `docs`. Conferido em 24/11/2026 com um redeploy a partir da `main`.
 - **Supabase Auth (24/11/2026):** Site URL definido como `https://rotinatea.vercel.app`; Redirect URLs `https://rotinatea.vercel.app/**` e `http://localhost:5173/**` (desenvolvimento).
-- **Pendências:** trocar a chave pública do Supabase (`DEPLOY_VERCEL.md`, seção 2) e rodar o teste de ponta a ponta com conta real.
+- **Pendências:** trocar a chave pública do Supabase (`DEPLOY_VERCEL.md`, seção 2) e completar o teste de ponta a ponta com conta real.
 - **Atenção:** com o Root Directory `app`, deploys pela CLI devem ser feitos a partir de `docs` (raiz do Git), não de `docs/app`.
 
 ### Site de teste para a avaliação com educadores (30/11/2026)
@@ -73,10 +73,10 @@ npx vercel --prod
 - **Dashboard do Projeto:** https://supabase.com/dashboard/project/<ref-do-projeto>
 - **API URL:** https://<ref-do-projeto>.supabase.co
 - **Chave Anônima (anon):** Configurada no `.env` local e deve ser adicionada na Vercel
-- **Status da migração:** ✅ **Aplicada** — banco remoto está `up to date` (verificado via `supabase db push`)
+- **Status da migração:** a `20261026000001` **não estava aplicada** (constatado em 30/11/2026); o que faltava foi reposto pela `20261130000001_repara_auth.sql`
 
-### Migrações (7 arquivos em `app/supabase/migrations/`, aplicadas até 29/10/2026):
-- Esquema inicial: `20261013000001_schema_inicial.sql`; as seis seguintes endurecem perfis e RLS, gravam o SUS e criam dados de exemplo.
+### Migrações (8 arquivos em `app/supabase/migrations/`; reparo aplicado em 30/11/2026):
+- Esquema inicial: `20261013000001_schema_inicial.sql`; as seguintes integram o Auth, perfis e RLS, gravam o SUS e criam dados de exemplo.
 - Tabelas: `usuarios`, `estudantes`, `vinculos_usuario_estudante`, `rotinas_visuais`, `itens_rotina`, `registros_crise`, `consentimentos_lgpd`, `fila_sincronizacao`
 - RLS: Políticas por `auth.uid()` e vínculos — **ativas e funcionando**
 
@@ -117,8 +117,8 @@ npx vercel --prod
 - [x] Variáveis de ambiente configuradas na Vercel (5 variáveis de produção)
 - [x] Build de produção bem-sucedido na Vercel
 - [x] URL de produção acessível (https://rotinatea.vercel.app)
-- [x] Supabase project configurado com migração aplicada (**concluído**: `up to date`)
-- [x] RLS policies validadas em produção (**concluído**: migração aplicada)
+- [x] Supabase project configurado com migração aplicada (**concluído** em 30/11, com o reparo do Auth)
+- [x] RLS policies validadas em produção (parcial: leitura de `usuarios` e envio de crise conferidos em 30/11)
 - [ ] PWA instalável verificado em dispositivo real
 - [x] `LINKS_DO_PROJETO.md` atualizado com URLs reais confirmadas (GitHub + Supabase)
 

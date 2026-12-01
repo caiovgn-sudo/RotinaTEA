@@ -13,12 +13,13 @@ Supabase, uma por vez, na ordem:
 | # | Arquivo | O que faz | Situação |
 |---|---|---|---|
 | 1 | `20261013000001_schema_inicial.sql` | Tabelas, RLS inicial | Aplicada |
-| 2 | `20261026000001_ajustes_auth_rls.sql` | Integra `usuarios` ao Supabase Auth | Aplicada |
+| 2 | `20261026000001_ajustes_auth_rls.sql` | Integra `usuarios` ao Supabase Auth | **Não estava aplicada** (constatado em 30/11); coberta pela migração 8. Não executar depois da 3 |
 | 3 | `20261028000001_endurece_perfis.sql` | Perfil fixo no servidor | Aplicada |
 | 4 | `20261028000002_restringe_crises.sql` | Gravação de crises só por professor e coordenação | Aplicada (4 políticas confirmadas) |
 | 5 | `20261028000003_respostas_sus.sql` | Tabela das respostas do SUS | Aplicada (2 políticas confirmadas) |
 | 6 | `20261029000001_resumo_sus.sql` | Função `resumo_sus()` (só agregados, só Coordenação) | Aplicada (função confirmada no servidor em 29/10/2026) |
 | 7 | `20261029000002_dados_exemplo_remotos.sql` | Estudantes, rotina e cartões de exemplo no servidor | Aplicada (função confirmada no servidor em 29/10/2026) |
+| 8 | `20261130000001_repara_auth.sql` | Repõe `senha_hash` opcional, a leitura de `usuarios` e o gatilho de cadastro | Mesmo conteúdo aplicado em 30/11/2026 |
 
 Conferência da 6 e da 7, em consultas separadas:
 
@@ -93,7 +94,20 @@ Faça no site publicado (ou em `npm run dev` com o `.env` real e `VITE_MODO_DEMO
    delete from public.registros_crise where professor_id = (select id from public.usuarios where email = 'voce+teste@gmail.com');
    ```
 
+### Execução de 30/11/2026
+
+| Passo | Resultado |
+|---|---|
+| Cadastro e confirmação do e-mail | Feito. O primeiro login falhou ("Conta sem perfil cadastrado") porque a migração 2 não estava aplicada |
+| Correção no banco, promoção a Professor e vínculo aos exemplos | Feito; vínculo devolveu 2, e uma consulta no papel `authenticated` leu o perfil e os 2 estudantes |
+| Login no site publicado | Feito |
+| Crise como Professor (passo 4) | **Registro confirmado no servidor** por consulta SQL: 1 linha, 39 segundos, da conta de teste. O selo na tela não foi conferido |
+| Passos 5 a 7 (sem internet, SUS, consentimento) | **Não executados** |
+| Passo 8 (limpeza) | Pendente |
+
+Na mesma data havia 2 outras contas sem perfil, ambas sem e-mail confirmado.
+
 ## 5. O que este roteiro não cobre
 - A **configuração do CSP** (política de conteúdo) não foi incluída: o aplicativo usa fontes do Google e pictogramas da API do ARASAAC, e uma política errada quebraria a tela sem que eu pudesse testá-la na Vercel. Fica como melhoria futura, de preferência primeiro em modo "somente relatório".
-- A **sessão encerrada pelo servidor** e a **sincronização com conta real** estão implementadas e cobertas por testes com um dublê do Supabase, mas só este roteiro as exercita de verdade.
+- A **sessão encerrada pelo servidor** está coberta apenas por testes com um dublê do Supabase. Com conta real, só o envio de uma crise com conexão foi confirmado (30/11); o envio depois de ficar sem internet não foi exercitado.
 - O **consentimento** continua sendo gravado do aparelho para o servidor; a leitura do consentimento do servidor ao entrar em outro aparelho não existe ainda.

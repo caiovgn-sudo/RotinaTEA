@@ -60,7 +60,7 @@ Código, testes, migrações e toda a documentação em Markdown estão no GitHu
 |---|---|---|
 | Sistema (1) | Prancha visual, temporizador, registro de crise em 1 clique, painel do PEI com gráficos, formulário SUS gravado, consentimento LGPD com bloqueio ao revogar | até 29/10 |
 | Interface e acessibilidade (1 e 2) | Orientação por visão, painel de sincronização, selos de envio, registro de atividades, contraste medido nos 3 modos | 28/10 |
-| Banco e segurança (3) | Perfil fixado no servidor, RLS de crises e do SUS, função `resumo_sus`, dados de exemplo (7 migrações) | 28 e 29/10 |
+| Banco e segurança (3) | Perfil fixado no servidor, RLS de crises e do SUS, função `resumo_sus`, dados de exemplo (7 migrações; reparo do Auth em 30/11) | 28 e 29/10 |
 | Pré-banca (1) | Slides, roteiro de 7 minutos e vídeo de demonstração | 29/10 |
 | Documentos de desenvolvimento (1 e 2) | Requisitos e regras, padrões de projeto, heurística, documento de interface, ODS 4 e 3, cronograma | 16 a 17/11 |
 | Artigo, banner e pitch (1) | Artigo v1 a v11, banner e pitch nos modelos da orientadora, relatório ABNT | 29/10 a 24/11 |
@@ -81,7 +81,7 @@ Código, testes, migrações e toda a documentação em Markdown estão no GitHu
 ## 5. Pendências (dependem da equipe)
 
 1. Repetir o SUS com mais educadores e observação das tarefas, se houver prazo.
-2. Testar a sincronização com conta real no site publicado.
+2. Completar o teste com conta real (sem internet, SUS e consentimento).
 3. Trocar a chave pública do Supabase.
 4. Ensaiar o pitch com o vídeo de apoio.
 5. Confirmar com a orientadora a prioridade dos requisitos e a necessidade de aprovação do termo de consentimento.
