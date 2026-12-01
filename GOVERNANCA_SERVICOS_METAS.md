@@ -44,7 +44,7 @@ Estrutura de governança ágil, gerenciamento de serviços inspirado no ITIL (de
 | **Resistência do Professor por Falta de Tempo** | Média | Alto | Redução do fluxo de registro de crise a **1 clique** para iniciar e **1 clique** para finalizar. |
 | **Validação limitada (amostra pequena e de conveniência)** | Alta | Médio | Declarar os limites no artigo (24 respostas, 6 educadores, autodeclaradas), não generalizar e repetir o SUS com mais participantes e observação das tarefas (a rodada de 30/11 teve 5, em `RESULTADOS_SUS.md`). |
 | **Dados sem comprovação em documentos** | Média | Alto | Toda cifra do artigo, do banner e do pitch deve ter origem rastreável (`VALIDACAO_PRODUTO.md`); números não comprovados foram retirados em 24/11/2026. |
-| **Sincronização validada só em parte com conta real** | Média | Médio | Executar o roteiro de `DEPLOY_VERCEL.md` antes de afirmar que a nuvem está validada. |
+| **Sincronização com defeitos conhecidos** | Média | Médio | Corrigir os defeitos de `DEPLOY_VERCEL.md` e repetir o teste em um aparelho sem rede antes de afirmar que a nuvem está validada. |
 
 ---
 

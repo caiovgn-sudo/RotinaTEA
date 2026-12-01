@@ -122,6 +122,6 @@ Estratégia de garantia da qualidade alinhada à norma **ISO/IEC 25010**, ao mod
 ### Lacunas de qualidade (não executado)
 
 - Lighthouse nas demais visões e nos modos de alto contraste, e axe na página inteira (inclui Login, Header, SUS, consentimento e relatório do PEI); teste com leitor de tela; teste em outros navegadores e em tablet.
-- Teste completo da sincronização com conta real do Supabase: em 30/11 só o envio de uma crise com conexão foi confirmado; faltam sem internet, SUS e consentimento.
+- Sincronização com conta real em aparelho físico sem rede e sessão encerrada pelo servidor (em 30/11 e 01/12 foram conferidos os envios com queda simulada; resultados e defeitos em `DEPLOY_VERCEL.md`).
 - Avaliação de usabilidade com educadores (SUS): ver `PROTOCOLO_AVALIACAO_SUS.md`.
 - Testes de componente (React Testing Library) e E2E (Playwright/Cypress).

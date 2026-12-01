@@ -120,14 +120,14 @@ Detalhes, antes/depois e roteiro de teste em [MELHORIAS_UX_2026-10.md](MELHORIAS
 - [x] **UX05** (Pilar 2): alvos de toque ≥ 48px, contraste dos elementos alterados, "Mostrar senha" acessível por teclado, SUS sem etiquetas Positivo/Negativo e cabeçalho sem rolagem horizontal no celular.
 
 **Limitações restantes (não concluído):**
-- A migração do SUS foi aplicada no Supabase (2 políticas confirmadas em 28/10/2026); as migrações `20261029000001` e `20261029000002` foram aplicadas (funções `resumo_sus` e `vincular_conta_aos_exemplos` confirmadas no servidor em 29/10/2026; os códigos ALN-4412 e ALN-8921 conferidos no SQL Editor), o envio com conta real foi testado só para uma crise, em 30/11 (DEPLOY_VERCEL.md).
+- A migração do SUS foi aplicada no Supabase (2 políticas confirmadas em 28/10/2026); as migrações `20261029000001` e `20261029000002` foram aplicadas (funções `resumo_sus` e `vincular_conta_aos_exemplos` confirmadas no servidor em 29/10/2026; os códigos ALN-4412 e ALN-8921 conferidos no SQL Editor), o envio com conta real foi testado em 30/11 e 01/12 (DEPLOY_VERCEL.md).
 - O relatório do PEI usa a impressão do navegador (a opção de salvar em PDF vem do próprio navegador); a aparência impressa não foi conferida em papel nem em outros navegadores. As leituras de padrão são indícios estatísticos simples, não diagnóstico.
 - O CSP (política de conteúdo) não foi configurado na Vercel; o aplicativo usa fontes do Google e a API do ARASAAC. Não há tela que consolide as respostas (consulta por SQL) e as faixas de classificação têm `REVISAR` (conferir a referência no artigo).
 - O bloqueio ao revogar vale **no aparelho** (estado local, IndexedDB): não há regra no servidor (RLS) que impeça um educador de gravar crises de um aluno com consentimento revogado, e a revogação feita em outro aparelho só chega aqui quando houver sincronização do termo. Também não apaga dados já coletados.
 - O IP do aceite não é capturado pelo aplicativo (aparece "Não registrado").
 - A redação da base legal (LGPD arts. 11 e 14) precisa de revisão antes da banca.
 - A medição de contraste cobre só **texto**; contraste de elementos que não são texto (bordas, ícones, anel do temporizador), foco e hover por tela não são medidos (apenas os tokens de hover são testados).
-- Sem teste com leitor de tela, sem testes de componente e sem teste da sessão encerrada nem do envio com conta real depois de ficar sem internet.
+- Sem teste com leitor de tela, sem testes de componente e sem teste da sessão encerrada nem do envio com um aparelho físico sem rede.
 - O registro de atividades é local e não é trilha de auditoria.
 - Desativar o simulador em produção também remove o login de demonstração (`VITE_MODO_DEMO=false`).
 
@@ -143,6 +143,10 @@ Detalhes, antes/depois e roteiro de teste em [MELHORIAS_UX_2026-10.md](MELHORIAS
 - **Aberto:** Prettier; 10 avisos de lint (React Compiler); 4 avisos de ferramentas de build; SUS com educadores; teste de sincronização com conta real; teste em tablet e com leitor de tela; vídeo de demonstração.
 - **30/11/2026:** vídeo do pitch publicado no YouTube como não listado (https://youtu.be/7h_UnCPRPrE).
 - **30/11/2026:** o login com conta real falhava porque a migração `20261026000001` não estava aplicada; corrigido no banco e registrado em `20261130000001_repara_auth.sql`. Uma crise enviada com conta real foi confirmada no servidor.
+- **01/12/2026:** teste com conta real (crise sem conexão simulada, SUS e consentimento). Defeitos abertos:
+  - [ ] **BUG-01** (Pilares 1 e 2): "Salvar Nota" altera o fim e a duração da crise.
+  - [ ] **BUG-02** (Pilares 1 e 3): crises de exemplo aparecem como enviadas em conta real e entram no PEI.
+  - [ ] **BUG-03** (Pilar 1): o PEI não lê as crises do servidor; texto "anteriormente exibido como" no painel.
 
 ---
 
