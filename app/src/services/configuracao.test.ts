@@ -32,6 +32,20 @@ describe('Variáveis de ambiente', () => {
   });
 });
 
+describe('Manifesto do PWA', () => {
+  const vite = ler('../../vite.config.ts');
+
+  it('vem de uma fonte só (vite.config.ts) e tem o mínimo para ser instalável', () => {
+    // public/manifest.webmanifest era sobrescrito na compilação pelo manifesto do plugin; foi removido
+    expect(() => ler('../../public/manifest.webmanifest')).toThrow();
+    expect(vite).toMatch(/manifest:\s*\{/);
+    expect(vite).toMatch(/start_url:\s*'\/'/);
+    expect(vite).toMatch(/display:\s*'standalone'/);
+    expect(vite).toMatch(/sizes:\s*'192x192'/);
+    expect(vite).toMatch(/sizes:\s*'512x512'/);
+  });
+});
+
 describe('vercel.json', () => {
   const config = JSON.parse(ler('../../vercel.json')) as {
     rewrites: { source: string; destination: string }[];
