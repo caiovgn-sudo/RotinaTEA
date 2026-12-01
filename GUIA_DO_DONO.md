@@ -48,7 +48,7 @@ Nunca digam à banca que a nuvem foi validada, que o SUS comprova a usabilidade 
 ## 5. O que fazer a seguir (ordem sugerida)
 
 1. **SUS:** estudar os limites em `RESULTADOS_SUS.md` antes da banca, em especial a rodada descartada e os comentários repetidos.
-2. Trocar a chave pública do Supabase (`DEPLOY_VERCEL.md`, seção 2).
+2. ~~Trocar a chave pública do Supabase~~ feito em 01/12/2026 (`DEPLOY_VERCEL.md`, seção 2).
 3. (Vercel criada e conectada ao GitHub, e Site URL e Redirect URLs do Supabase Auth já configurados: cada alteração na `main` publica sozinha.)
 4. Se possível, repetir o envio sem rede em um aparelho físico e conferir a leitura a partir de um segundo aparelho (`DEPLOY_VERCEL.md`, seção 4).
 5. Repetir a medição do botão de crise (RNF05) em um tablet e conferir o relatório do PEI impresso.

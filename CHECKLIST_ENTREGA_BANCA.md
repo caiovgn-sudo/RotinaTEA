@@ -37,7 +37,7 @@ Arquivo entregue: `Artigo_RotinaTEA_v15` (Drive, Entrega Final; cópia em `entre
 | Sistema publicado | FEITO | https://rotinatea.vercel.app | — |
 | Segurança do banco (RLS) | FEITO | Migração `20261201000001` aplicada e conferida em 01/12 (`supabase/scripts/VERIFICAR_RLS.sql`) | — |
 | Dados de teste removidos do banco | FEITO | Crise de teste apagada em 01/12; nova consulta confirmou 0 crises | — |
-| Chave pública e senha da conta de teste | PENDENTE | `DEPLOY_VERCEL.md`, seção 2; relatório da auditoria | Trocar a chave pública; a equipe decidiu manter a senha |
+| Chave pública e senha da conta de teste | FEITO | Chave publishable em uso desde 01/12; chaves legadas desativadas e a antiga recusada (`DEPLOY_VERCEL.md`, seção 2) | Senha mantida por decisão da equipe |
 | Testes, lint, tipos e build verdes | FEITO | 146 testes, 0 erros de lint, build ok | — |
 | Roteiro de demonstração | FEITO | `ROTEIRO_DEMONSTRACAO_BANCA.md` | Ensaiar |
 
