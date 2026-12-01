@@ -34,6 +34,35 @@ Estratégia de garantia da qualidade alinhada à norma **ISO/IEC 25010**, ao mod
 
 ---
 
+### 3.1 Cobertura automatizada por requisito e regra (auditoria de 01/12/2026)
+
+138 testes em 11 arquivos. "Sim" = há teste que importa o código real e falharia se a regra quebrasse; "Parcial" = só parte da regra; "Não" = sem teste automatizado.
+
+| Item | Teste automatizado | Arquivo(s) |
+|---|---|---|
+| RN01 (início e fim; não excluir em andamento) | Sim | `db.test.ts`, `integracao.test.ts`, `rls.test.ts` (política de exclusão mantida) |
+| RN02 (só código; observação sem contatos) | Sim | `db.test.ts`, `atividades.test.ts`, `integracao.test.ts` (observação enviada ao servidor) |
+| RN03 (local primeiro, fila idempotente) | Sim | `db.test.ts` (fila pura, caminhos de erro e limite), `integracao.test.ts` (IndexedDB e dublê) |
+| RN04 (revogação com confirmação; bloqueio) | Parcial | `db.test.ts` e `integracao.test.ts` (bloqueio e revogação); `rls.test.ts` (regra no servidor, só texto da política); o diálogo só pelo axe |
+| RN05 (só agregados) | Parcial | `pei.test.ts` (agregações); o conteúdo do relatório impresso não é testado |
+| RF01 Prancha | Parcial | `acessibilidade.test.tsx` (cartão); arrastar e soltar sem teste |
+| RF02 Temporizador | Parcial | `acessibilidade.test.tsx`, formatação em `db.test.ts`; a contagem não é testada |
+| RF03 Crise em 1 clique | Sim | `integracao.test.ts` |
+| RF04 Configuração da rotina | Não | — |
+| RF05 Painel do PEI | Sim | `pei.test.ts` |
+| RF06 Consentimento | Parcial | lógica em `db.test.ts` e `integracao.test.ts`; RLS em `rls.test.ts`; tela sem teste |
+| RF07 Perfis e visões | Sim | `acesso.test.ts` |
+| RF08 Autenticação | Parcial | perfil de cadastro em `db.test.ts`; login e sessão sem teste |
+| RF09 Sincronização | Sim (com dublê) | `integracao.test.ts`, `sync.test.ts`; servidor real só em teste manual |
+| RF10 Relatório em PDF | Não | depende da impressão do navegador |
+| RF11 Busca ARASAAC | Não | — |
+| RF12 SUS | Sim | `sus.test.ts`, `integracao.test.ts` |
+| RNF01 Acessibilidade | Parcial | `contraste.test.ts`, `acessibilidade.test.tsx`; sem leitor de tela |
+| RNF04 Segurança (RLS) | Parcial | `rls.test.ts` confere o conjunto final de políticas lido das migrações; a prova de execução é `supabase/scripts/VERIFICAR_RLS.sql` no banco |
+| Configuração e PWA | Sim | `configuracao.test.ts` (variáveis, `vercel.json`, manifesto de fonte única) |
+
+**Cobertura de linhas:** não medida. Exigiria uma dependência nova (`@vitest/coverage-v8`), o que o congelamento do produto não permite; fica como limitação.
+
 ## 4. Especificação dos Casos de Teste
 
 ### Caso de Teste 01: Registro Rápido de Crise em 1 Clique (RF03 / RN01)
@@ -104,13 +133,13 @@ Estratégia de garantia da qualidade alinhada à norma **ISO/IEC 25010**, ao mod
 
 ---
 
-## 5. Evidências executadas (24/11/2026)
+## 5. Evidências executadas (24/11/2026, números atualizados em 01/12/2026)
 
 | Verificação | Resultado |
 | :--- | :--- |
 | `npx tsc --noEmit` (TypeScript estrito) | Sem erros |
-| `npm test` (Vitest) | **126 testes aprovados em 10 arquivos** |
-| `npm run build` (Vite + PWA) | Build concluído; 26 entradas precacheadas (523 KiB) |
+| `npm test` (Vitest) | **138 testes aprovados em 11 arquivos** (01/12/2026) |
+| `npm run build` (Vite + PWA) | Build concluído; 27 entradas precacheadas (525,89 KiB); maiores arquivos: `supabase` 214 kB, `vendor` 140 kB, `index` 135 kB |
 | `npm run lint` (ESLint) | 0 erros; 10 avisos das regras do React Compiler (setState em efeito e uso antes da declaração), mantidos como aviso |
 | `npm audit --omit=dev` | 0 vulnerabilidades nas dependências de produção |
 | `npm audit` (todas) | 4 avisos moderados em ferramentas de build (`glob`/`minimatch`, via Workbox); a correção exige atualização com mudança de versão e não afeta o código enviado ao navegador |

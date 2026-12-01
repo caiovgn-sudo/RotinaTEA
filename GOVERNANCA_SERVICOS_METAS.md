@@ -44,6 +44,7 @@ Estrutura de governança ágil, gerenciamento de serviços inspirado no ITIL (de
 | **Resistência do Professor por Falta de Tempo** | Média | Alto | Redução do fluxo de registro de crise a **1 clique** para iniciar e **1 clique** para finalizar. |
 | **Validação limitada (amostra pequena e de conveniência)** | Alta | Médio | Declarar os limites no artigo (24 respostas, 6 educadores, autodeclaradas), não generalizar e repetir o SUS com mais participantes e observação das tarefas (a rodada de 30/11 teve 5, em `RESULTADOS_SUS.md`). |
 | **Dados sem comprovação em documentos** | Média | Alto | Toda cifra do artigo, do banner e do pitch deve ter origem rastreável (`VALIDACAO_PRODUTO.md`); números não comprovados foram retirados em 24/11/2026. |
+| **Políticas RLS amplas demais** (consentimento gravável por qualquer conta sem vínculo; rotinas alteráveis pelo responsável; crise aceita no servidor após revogação) | Média | Alto | Corrigidas na migração `20261201000001` (auditoria de 01/12/2026), **a aplicar** no banco e conferir com `supabase/scripts/VERIFICAR_RLS.sql`. Teste `rls.test.ts` protege o texto das políticas. |
 | **Sincronização sem teste em aparelho físico** | Média | Médio | Repetir o teste em um aparelho sem rede e a partir de um segundo aparelho; tratar exclusões não refletidas e dados que permanecem no navegador (`DEPLOY_VERCEL.md`). |
 
 ---

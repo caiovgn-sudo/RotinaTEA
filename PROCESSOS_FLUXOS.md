@@ -62,6 +62,21 @@ sequenceDiagram
     end
 ```
 
+### 2.0 Leitura das crises do servidor (desde 01/12/2026)
+
+Quando uma conta real de Professor ou Coordenação abre a visão, ou quando a conexão volta, o aplicativo busca no Supabase as crises encerradas do aluno (a RLS limita às contas vinculadas) e as grava no IndexedDB como "Enviada ao servidor" (`baixarCrisesDoServidor`, em `db.ts`). Um registro com envio pendente neste aparelho nunca é sobrescrito. Limites: exclusões feitas no servidor não são refletidas, e os registros baixados ficam no navegador após a saída da conta. Esse fluxo não aparece no diagrama de atividades nem no de sequência.
+
+```mermaid
+sequenceDiagram
+    participant PWA as App (React PWA)
+    participant SB as Supabase (RLS)
+    participant IDB as IndexedDB
+    PWA->>SB: SELECT registros_crise do aluno (sessão real)
+    SB-->>PWA: Linhas permitidas pela RLS
+    PWA->>IDB: Grava as encerradas que não têm envio pendente
+    IDB-->>PWA: Histórico e painel do PEI atualizados
+```
+
 ### 2.1 Diagrama de atividades: decisões do registro e do envio
 
 Complementa o diagrama de sequência acima mostrando as decisões do fluxo (consentimento, conexão, confirmação do servidor e limite de tentativas). É a Figura 4 do artigo (v15). Imagem: `imagens/diagramas/atividades-registro-crise.png`.
