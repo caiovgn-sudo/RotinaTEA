@@ -30,7 +30,8 @@ O RotinaTEA adota uma arquitetura desacoplada e modular baseada no princípio de
 ┌───────────────────────────────────────────────────────────────┐
 │                  CAMADA DE PERSISTÊNCIA LOCAL                 │
 │                 (IndexedDB do Navegador / PWA)                │
-│    - Tabelas: usuarios, rotinas, itens, crises, fila_sync     │
+│  - estudantes, rotinas, itens_rotina, crises, consentimentos, │
+│    sync_queue (fila) e sus_respostas                          │
 └──────────────────────────────┬────────────────────────────────┘
                                │ (Quando online - segundo plano)
                                ▼

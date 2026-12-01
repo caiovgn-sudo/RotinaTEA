@@ -1,6 +1,6 @@
 # Organização do Drive e histórico do projeto — RotinaTEA
 
-Atualizado em 30/11/2026. Este documento tem uma cópia no Drive, na pasta raiz do RotinaTEA (`00_Indice_e_Historico_RotinaTEA.docx`). Serve para qualquer pessoa da equipe ou da orientação achar cada documento e entender o que já foi feito.
+Atualizado em 01/12/2026. Este documento tem uma cópia no Drive, na pasta raiz do RotinaTEA (`00_Indice_e_Historico_RotinaTEA.docx`). Serve para qualquer pessoa da equipe ou da orientação achar cada documento e entender o que já foi feito.
 
 ## 1. Mapa das pastas
 
@@ -15,7 +15,7 @@ A pasta do projeto segue o padrão das outras equipes (KIRA, PEI Vivo e demais):
 
 Regra para novos arquivos: um arquivo por versão atual; ao subir uma nova versão, a anterior vai para a lixeira, para ninguém abrir o arquivo errado.
 
-## 2. Inventário por pasta (30/11/2026)
+## 2. Inventário por pasta (01/12/2026)
 
 ### Documentação
 | Arquivo | Conteúdo |
@@ -65,7 +65,7 @@ Código, testes, migrações e toda a documentação em Markdown estão no GitHu
 | Documentos de desenvolvimento (1 e 2) | Requisitos e regras, padrões de projeto, heurística, documento de interface, ODS 4 e 3, cronograma | 16 a 17/11 |
 | Artigo, banner e pitch (1) | Artigo v1 a v11, banner e pitch nos modelos da orientadora, relatório ABNT | 29/10 a 24/11 |
 | Validação com usuários (2 e 3) | Formulário anônimo de 7 perguntas; 24 respostas; resultados em `VALIDACAO_PRODUTO.md`; números sem comprovação (46 respostas, 85%, 92%) retirados de todos os documentos | 23 e 24/11 |
-| Qualidade (2) | 126 testes em 10 arquivos, integração contínua no GitHub, ESLint, auditoria de acessibilidade (axe-core e Lighthouse: acessibilidade 100 em produção após corrigir o contraste do cartão concluído) | 24/11 |
+| Qualidade (2) | 138 testes em 11 arquivos (eram 126 na v15), integração contínua no GitHub, ESLint, auditoria de acessibilidade (axe-core e Lighthouse: acessibilidade 100 em produção após corrigir o contraste do cartão concluído) | 24/11 |
 | Publicação (1) | Site na Vercel com deploy automático pela `main` e Supabase Auth configurado | 24/11 |
 | Governança (3) | Protocolo do SUS com termo em rascunho, roteiro da banca final, plano de testes com evidências e lacunas declaradas | 24/11 |
 | Vídeos de demonstração (1) | Regravação em 30/11 do vídeo completo e do vídeo curto do pitch; correção da busca de pictogramas no ARASAAC (RF11), que retornava erro 400 | 30/11 |

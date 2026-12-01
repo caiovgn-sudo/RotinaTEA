@@ -134,6 +134,40 @@ describe('Observação depois de encerrar', () => {
   });
 });
 
+describe('RN02: observação livre enviada ao servidor', () => {
+  it('remove e-mail e números longos (CPF, telefone) antes de gravar e de enfileirar', async () => {
+    sb.sessao = { user: { id: 'prof-1' } };
+    const nova = await db.iniciarCriseLocal(db.SEED_ESTUDANTE_1_ID, 'prof-1');
+    const encerrada = await db.encerrarCriseLocal(
+      nova.id,
+      'Mãe ligou (92 99123-4567, mae@exemplo.com); CPF 123.456.789-09. Ruído no pátio.',
+      false
+    );
+    expect(encerrada.observacoes).not.toMatch(/@|\d{3}\.\d{3}|99123/);
+    expect(encerrada.observacoes).toContain('Ruído no pátio.');
+    const fila = await db.carregarItensFilaSync();
+    const obsNaFila = (fila[0].payload as RegistroCrise).observacoes ?? '';
+    expect(obsNaFila).toBe(encerrada.observacoes);
+
+    await db.sincronizarFilaBatch();
+    const enviada = sb.chamadas.find((c) => c.tabela === 'registros_crise');
+    expect(String(enviada?.linha.observacoes)).not.toMatch(/@|123\.456/);
+  });
+
+  it('observação comum continua igual', async () => {
+    const nova = await db.iniciarCriseLocal(db.SEED_ESTUDANTE_1_ID, 'prof-1');
+    const encerrada = await db.encerrarCriseLocal(nova.id, 'Transição para a quadra', false);
+    expect(encerrada.observacoes).toBe('Transição para a quadra');
+  });
+});
+
+describe('Rotina por estudante', () => {
+  it('devolve a rotina do aluno que a possui e nenhuma para o aluno sem rotina', async () => {
+    expect((await db.obterRotinaDoEstudante(db.SEED_ESTUDANTE_1_ID))?.id).toBe(db.SEED_ROTINA_1_ID);
+    expect(await db.obterRotinaDoEstudante(db.SEED_ESTUDANTE_2_ID)).toBeNull();
+  });
+});
+
 describe('Leitura das crises do servidor', () => {
   const linha = (id: string, extra: Record<string, unknown> = {}) => ({
     id,

@@ -1,6 +1,6 @@
 # Links do Projeto RotinaTEA
 
-> **Atualizado em:** 2026-11-24  
+> **Atualizado em:** 2026-12-01  
 > O histórico de commits está em https://github.com/caiovgn-sudo/RotinaTEA/commits/main (o hash do último commit muda a cada alteração).
 
 ---
@@ -77,7 +77,7 @@ npx vercel --prod
 
 ### Migrações (8 arquivos em `app/supabase/migrations/`; reparo aplicado em 30/11/2026):
 - Esquema inicial: `20261013000001_schema_inicial.sql`; as seguintes integram o Auth, perfis e RLS, gravam o SUS e criam dados de exemplo.
-- Tabelas: `usuarios`, `estudantes`, `vinculos_usuario_estudante`, `rotinas_visuais`, `itens_rotina`, `registros_crise`, `consentimentos_lgpd`, `fila_sincronizacao`
+- Tabelas: `usuarios`, `estudantes`, `vinculos_usuario_estudante`, `rotinas_visuais`, `itens_rotina`, `registros_crise`, `consentimentos_lgpd`, `respostas_sus`. Não há tabela de fila no servidor: a fila de sincronização fica no IndexedDB (`sync_queue`)
 - RLS: Políticas por `auth.uid()` e vínculos — **ativas e funcionando**
 
 ---
@@ -85,10 +85,10 @@ npx vercel --prod
 ## 📱 PWA - Instalação e Validação
 
 ### Verificações técnicas concluídas (build local):
-- ✅ `manifest.webmanifest` gerado com ícones 72–512px, atalhos, categorias
+- ✅ `manifest.webmanifest` gerado pelo plugin a partir de `vite.config.ts` (fonte única desde 01/12) com ícones 72–512px, atalhos, categorias
 - ✅ Service Worker (Workbox) gerado: `sw.js` + `workbox-*.js`
 - ✅ Cache strategies: NetworkFirst (Supabase API), CacheFirst (ARASAAC)
-- ✅ Build de produção Vite + PWA plugin: 26 entradas precacheadas (523 KiB, conferido em 24/11/2026)
+- ✅ Build de produção Vite + PWA plugin: 27 entradas precacheadas (525,89 KiB, conferido em 01/12/2026)
 - ✅ `vite.config.ts` configurado com `registerType: 'autoUpdate'`
 
 ### Passos para validar em dispositivo real (necessário acesso físico):

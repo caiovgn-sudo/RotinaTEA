@@ -6,6 +6,7 @@ import { processarFilaSync } from './filaSync';
 import { calcularDuracaoSegundos, podeExcluirCrise, IDS_CRISES_EXEMPLO } from '../utils/regras';
 import { logger } from '../utils/logger';
 import { reativarItemFila, responsavelParaEnvio } from '../utils/sync';
+import { descricaoSegura } from '../utils/atividades';
 
 const DB_NAME = 'rotinatea_offline_db';
 const DB_VERSION = 3;
@@ -183,6 +184,19 @@ export async function carregarEstudantes(): Promise<Estudante[]> {
   });
 }
 
+/**
+ * Rotina do estudante guardada neste aparelho, ou null se ele não tiver rotina.
+ * Evita exibir a rotina de um aluno como se fosse de outro ao trocar de estudante.
+ */
+export async function obterRotinaDoEstudante(estudanteId: string): Promise<RotinaVisual | null> {
+  const db = await getDB();
+  return new Promise((resolve, reject) => {
+    const req = db.transaction('rotinas', 'readonly').objectStore('rotinas').getAll();
+    req.onsuccess = () => resolve(((req.result || []) as RotinaVisual[]).find((r) => r.estudanteId === estudanteId) ?? null);
+    req.onerror = () => reject(req.error);
+  });
+}
+
 export async function carregarItensRotina(rotinaId: string): Promise<ItemRotina[]> {
   const db = await getDB();
   return new Promise((resolve, reject) => {
@@ -342,7 +356,8 @@ export async function encerrarCriseLocal(
           return reject(e);
         }
       }
-      if (observacoes !== undefined) atual.observacoes = observacoes;
+      // RN02: a observação é texto livre e vai ao servidor; e-mails e números longos (CPF, telefone) são removidos.
+      if (observacoes !== undefined) atual.observacoes = descricaoSegura(observacoes);
       atual.sincronizadoOffline = false; // só vira true após confirmação do servidor
       store.put(atual);
       resolve(atual);

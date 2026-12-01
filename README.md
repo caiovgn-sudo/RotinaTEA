@@ -1,13 +1,22 @@
 # RotinaTEA — Plataforma Digital de Tecnologia Assistiva
 
-[![CI](https://github.com/caiovgn-sudo/RotinaTEA/actions/workflows/ci.yml/badge.svg)](https://github.com/caiovgn-sudo/RotinaTEA/actions/workflows/ci.yml) [![Testes](https://img.shields.io/badge/testes-126%20passando-2e7d32)](app/src) [![React](https://img.shields.io/badge/React-18-3a6b7e)](https://react.dev) [![TypeScript](https://img.shields.io/badge/TypeScript-5-3a6b7e)](https://www.typescriptlang.org) [![PWA](https://img.shields.io/badge/PWA-offline--first-5c8374)](ARQUITETURA_ENGENHARIA.md) [![WCAG](https://img.shields.io/badge/WCAG-2.1%20AA-5c8374)](DIRETRIZES_UX_ACESSIBILIDADE.md) [![LGPD](https://img.shields.io/badge/LGPD-anonimiza%C3%A7%C3%A3o%20na%20origem-b45309)](ARQUITETURA_ENGENHARIA.md) ![Status](https://img.shields.io/badge/status-TCC%20em%20valida%C3%A7%C3%A3o-757575)
+[![CI](https://github.com/caiovgn-sudo/RotinaTEA/actions/workflows/ci.yml/badge.svg)](https://github.com/caiovgn-sudo/RotinaTEA/actions/workflows/ci.yml) [![Testes](https://img.shields.io/badge/testes-138%20passando-2e7d32)](app/src) [![React](https://img.shields.io/badge/React-18-3a6b7e)](https://react.dev) [![TypeScript](https://img.shields.io/badge/TypeScript-5-3a6b7e)](https://www.typescriptlang.org) [![PWA](https://img.shields.io/badge/PWA-offline--first-5c8374)](ARQUITETURA_ENGENHARIA.md) [![WCAG](https://img.shields.io/badge/WCAG-2.1%20AA-5c8374)](DIRETRIZES_UX_ACESSIBILIDADE.md) [![LGPD](https://img.shields.io/badge/LGPD-anonimiza%C3%A7%C3%A3o%20na%20origem-b45309)](ARQUITETURA_ENGENHARIA.md) ![Status](https://img.shields.io/badge/status-TCC%20em%20valida%C3%A7%C3%A3o-757575)
 
 > **Solução digital centrada nas necessidades reais de alunos com Transtorno do Espectro Autista (TEA), educadores, familiares e gestores escolares.**
 
 O **RotinaTEA** é um Progressive Web App (PWA) acessível, intuitivo e com arquitetura *offline-first*, desenvolvido para promover previsibilidade, reduzir a sobrecarga sensorial e mitigar crises de ansiedade durante transições de atividades escolares, otimizando simultaneamente o registro e a análise comportamental pelos docentes para alimentar o Plano de Ensino Individualizado (PEI).
 
 **Trabalho de Conclusão de Curso** · Sistemas de Informação · CEUNI FAMETRO · turma SIS231N01 · Manaus – AM · 2026
-**Autores:** Caio Victor Galvão do Nascimento e Pedro Neves Alberto · **Orientadora:** Profa. Luana Magalhães Leal
+**Autores:** Caio Victor Galvão do Nascimento e Pedro Neves Alberto · **Orientadora:** Profa. MBA Luana Magalhães Leal
+**Sistema publicado:** https://rotinatea.vercel.app (somente contas reais) · **Repositório:** https://github.com/caiovgn-sudo/RotinaTEA
+
+### Os três pilares do projeto
+
+| Pilar | O que cobre | Onde está |
+|---|---|---|
+| **1. Engenharia e arquitetura** | PWA offline-first, IndexedDB com fila de sincronização idempotente, Supabase (PostgreSQL, Auth e RLS) | `app/src/services/db.ts`, `filaSync.ts`, [ARQUITETURA_ENGENHARIA.md](ARQUITETURA_ENGENHARIA.md) |
+| **2. Qualidade e testes** | TypeScript estrito, ESLint, Vitest (unitários, integração com IndexedDB simulado, acessibilidade com axe-core, contraste e políticas RLS), CI no GitHub | `app/src/**/*.test.ts*`, [PLANO_TESTES_QUALIDADE.md](PLANO_TESTES_QUALIDADE.md) |
+| **3. Governança, LGPD e segurança** | Aluno só por código (RN02), consentimento revogável, perfil fixado no servidor, RLS por perfil e vínculo | `app/supabase/migrations/`, [GOVERNANCA_SERVICOS_METAS.md](GOVERNANCA_SERVICOS_METAS.md) |
 
 ### Funcionalidades
 
@@ -20,14 +29,14 @@ O **RotinaTEA** é um Progressive Web App (PWA) acessível, intuitivo e com arqu
 
 ### Tecnologias
 
-React 18 · TypeScript · Vite · vite-plugin-pwa (Service Worker) · IndexedDB · Supabase (PostgreSQL, Auth, RLS) · Vitest.
+React 18 · TypeScript 5 · Vite 8 · vite-plugin-pwa 2 (Service Worker Workbox) · IndexedDB · Supabase JS 2 (PostgreSQL, Auth, RLS) · Vitest 5 · ESLint 10 · axe-core 4 · lucide-react (ícones).
 
-### Situação atual (novembro de 2026)
+### Situação atual (01/12/2026)
 
 | Item | Situação |
 |---|---|
 | Prancha visual, temporizador, registro de crise em 1 clique, painel do PEI, formulário SUS | Implementados |
-| Testes automatizados | 126 testes em 10 arquivos, sem falhas (`npm test`); integração contínua no GitHub Actions |
+| Testes automatizados | 138 testes em 11 arquivos, sem falhas (`npm test`); integração contínua no GitHub Actions |
 | Sincronização com o Supabase | Testada com um dublê e, em 30/11 e 01/12, com conta real (queda de conexão simulada); 3 defeitos achados e corrigidos em 01/12; exemplos ocultos e leitura do servidor conferidos no site ([DEPLOY_VERCEL.md](DEPLOY_VERCEL.md)) |
 | Publicação (Vercel) | **Publicado em 24/11/2026**: https://rotinatea.vercel.app (modo de demonstração desligado, só contas reais). Deploy automático pela `main`; Site URL do Supabase Auth configurado. Teste com conta real feito em 30/11 e 01/12, com ressalvas |
 | Validação com usuários (questionário de 7 perguntas) | 24 respostas, amostra de conveniência; aceitação preliminar favorável ([VALIDACAO_PRODUTO.md](VALIDACAO_PRODUTO.md)) |
@@ -52,7 +61,7 @@ Também em `imagens/`: temporizador visual (`tela-3-temporizador.jpg`) e formul�
 
 Enquanto ferramentas existentes focam exclusivamente em comunicação alternativa (SymboTalk), gamificação sem métricas (Rotina Divertida) ou possuem alta complexidade voltada a adultos (Tiimo), o **RotinaTEA integra duas frentes simultâneas**:
 1. **Para o Aluno com TEA**: Prancha visual interativa com pictogramas padronizados (ARASAAC), drag-and-drop acessível e temporizador regressivo suave (sem gatilhos sensoriais).
-2. **Para o Professor**: Botão de registro rápido de crises em **1 clique**, persistência imediata local (IndexedDB) e sincronização automática em lote, cruzando tarefas realizadas e gatilhos de desregulação.
+2. **Para o Professor**: Botão de registro rápido de crises em **1 clique**, persistência imediata local (IndexedDB) e envio posterior ao servidor por fila. O painel do PEI mostra, lado a lado, a conclusão das tarefas do dia e os padrões das crises (por dia, faixa de horário e dia da semana); o sistema não cruza automaticamente tarefas e gatilhos nem faz qualquer inferência clínica.
 
 ---
 
@@ -89,25 +98,63 @@ Enquanto ferramentas existentes focam exclusivamente em comunicação alternativ
 ## 🚀 Como Executar a Aplicação Localmente
 
 ### Pré-requisitos
-- **Node.js** (versão 18 ou superior — testado no v24.21.0)
-- **NPM** (versão 9 ou superior — testado no 11.19.0)
+- **Node.js 20.19 ou superior (linha 20) ou 22.12 ou superior** — exigência do Vite 8 e do Vitest 5. A integração contínua usa o Node 22; testado localmente no v24.21.0.
+- **NPM** 9 ou superior (testado no 11.19.0).
 
-### Passos de Instalação e Execução
+### Passos de instalação e execução
 ```bash
-# 1. Navegue até a pasta da aplicação
+# 1. Pasta da aplicação
 cd app
 
-# 2. Instale as dependências
-npm install
+# 2. Dependências (versões travadas no package-lock.json)
+npm ci
 
-# 3. Inicie o servidor de desenvolvimento
+# 3. Variáveis de ambiente: copie o exemplo e preencha (nunca envie o .env ao Git)
+cp .env.example .env
+
+# 4. Servidor de desenvolvimento (http://localhost:5173)
 npm run dev
 
-# 4. Execute os testes automatizados
-npm test
+# 5. Versão de produção local, com Service Worker e uso offline (http://localhost:4173)
+npm run build
+npm run preview
 ```
 
-A aplicação estará disponível em `http://localhost:5173`. Para ver o sistema sem criar conta, abra **Entrar → Demonstração** e escolha um perfil (dados fictícios, nada é enviado a servidor).
+Sem o `.env` o aplicativo **não abre** (as duas variáveis do Supabase são obrigatórias). Para usar só o **modo demonstração**, valores de exemplo bastam, como na CI: `VITE_SUPABASE_URL=https://exemplo.supabase.co` e qualquer texto em `VITE_SUPABASE_ANON_KEY`; nada é enviado ao servidor. Para ver o sistema sem criar conta, abra **Entrar → Demonstração** e escolha um perfil (dados fictícios, nada é enviado ao servidor). Roteiro da banca: [ROTEIRO_DEMONSTRACAO_BANCA.md](ROTEIRO_DEMONSTRACAO_BANCA.md).
+
+### Scripts (`app/package.json`)
+
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | Servidor de desenvolvimento (Vite) |
+| `npm run build` | Verificação de tipos (`tsc`) e compilação de produção com o Service Worker |
+| `npm run preview` | Serve a compilação de produção localmente |
+| `npm test` | Testes automatizados (Vitest) |
+| `npm run lint` | ESLint em `src` |
+
+### Variáveis de ambiente (somente os nomes; valores em `app/.env`, fora do Git)
+
+`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_APP_ENV`, `VITE_MODO_DEMO` (`false` em produção), `VITE_SUS_ATALHOS_TESTE` (`false` fora do desenvolvimento). Modelo comentado em `app/.env.example`.
+
+### Testes
+
+`npm test` roda 138 testes em 11 arquivos: regras RN01 a RN05, fila de sincronização, integração do IndexedDB com um dublê do Supabase, acesso por perfil, SUS, relatório do PEI, contraste WCAG, auditoria axe-core, configuração de publicação e o conjunto final das políticas RLS lido das migrações. A CI (`.github/workflows/ci.yml`) roda lint, tipos, testes, build e `npm audit --omit=dev` a cada push e pull request.
+
+### Estrutura de pastas
+
+```
+docs/                      raiz do repositório (documentação do TCC em Markdown)
+├── app/                   aplicação (React + Vite)
+│   ├── src/components/    telas e componentes
+│   ├── src/services/      IndexedDB, fila, cliente Supabase e testes de integração
+│   ├── src/utils/         regras de negócio puras (RN01–RN05, SUS, PEI, sincronização)
+│   ├── src/context/       autenticação e modo demonstração
+│   └── supabase/migrations/  esquema, RLS e funções (cópia idêntica em supabase/migrations)
+├── supabase/scripts/      SQL para conferir a RLS e limpar dados de teste (aplicação manual)
+├── desenvolvimento/       requisitos, padrões de projeto, heurística e interface
+├── imagens/               telas, wireframes, gráficos e diagrama de atividades
+└── entrega_drive/         cópia local do artigo entregue (o original fica no Drive)
+```
 
 > **Vídeo de demonstração (pitch, 2:32):** https://youtu.be/7h_UnCPRPrE (não listado no YouTube, publicado em 30/11/2026; dados fictícios).
 
@@ -142,4 +189,4 @@ Passo a passo da publicação na Vercel, da troca da chave pública do Supabase,
 
 Orientação por visão, navegação com visões bloqueadas explicadas, conexão real separada do simulador, painel de sincronização, selos de envio por crise, registro de atividades, diálogo de confirmação, painel da LGPD detalhado e ajustes de acessibilidade. Antes e depois, decisões e roteiro de teste: [MELHORIAS_UX_2026-10.md](MELHORIAS_UX_2026-10.md).
 
-**Limitações (não concluído):** a revogação do consentimento bloqueia novos registros de crise apenas no aparelho (sem regra no servidor); o IP do aceite não é capturado; a redação da base legal precisa de revisão; a medição de contraste cobre apenas texto (não mede bordas, ícones e anel do temporizador); não houve teste com leitor de tela, nem com conta real da sessão encerrada, nem com um aparelho sem rede.
+**Limitações (não concluído):** a revogação do consentimento bloqueia novos registros de crise no aparelho; desde 01/12/2026 o servidor também recusa crise iniciada depois da revogação (migração `20261201000001`, aplicada e conferida); o IP do aceite não é capturado; a redação da base legal precisa de revisão; a medição de contraste cobre apenas texto (não mede bordas, ícones e anel do temporizador); não houve teste com leitor de tela, nem com conta real da sessão encerrada, nem com um aparelho sem rede.

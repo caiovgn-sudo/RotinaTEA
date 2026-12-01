@@ -20,16 +20,18 @@ Pessoas com TEA frequentemente processam estímulos visuais, auditivos e espacia
 
 ## 2. Paleta de Cores Atenuada (Design Tokens)
 
+Nomes conforme `app/src/index.css` (modo padrão). Os modos de alto contraste e amarelo/preto redefinem os mesmos tokens; o texto sobre preenchimentos usa tokens próprios (`--on-fill` e os sufixos `-text`), conferidos por `contraste.test.ts`.
+
 | Token CSS | Cor Hexadecimal | Finalidade / Justificativa |
 | :--- | :--- | :--- |
-| `--cor-fundo` | `#F4F6F8` | Cinza claro suave, evita o brilho excessivo do branco puro (`#FFFFFF`). |
-| `--cor-superficie` | `#FFFFFF` | Superfície dos cartões e módulos para manter contraste limpo. |
-| `--cor-primaria` | `#3A6B7E` | Azul Sereno atenuado: transmite calma, estabilidade e foco cognitivo. |
-| `--cor-secundaria` | `#5C8374` | Verde Sálvia: associado à tranquilidade e finalização de tarefas. |
-| `--cor-alerta-suave`| `#D4A373` | Âmbar Suave: cor para o temporizador e atenção, sem o terror do vermelho puro. |
-| `--cor-crise-ativo` | `#C85A54` | Terracota Suave: botão de crise do professor (visível sem alarmar o aluno). |
-| `--cor-texto-forte` | `#1F2937` | Contraste de texto escuro com taxa >= 7:1 (acima do mínimo de 4,5:1 do nível AA; o alvo do projeto é WCAG 2.1 AA). |
-| `--cor-texto-medio` | `#4B5563` | Texto secundário legível com taxa >= 4.5:1 (WCAG AA). |
+| `--bg-app` | `#F4F6F8` | Cinza claro suave, evita o brilho excessivo do branco puro (`#FFFFFF`). |
+| `--bg-surface` | `#FFFFFF` | Superfície dos cartões e módulos para manter contraste limpo. |
+| `--primary` | `#3A6B7E` | Azul Sereno atenuado: transmite calma, estabilidade e foco cognitivo. |
+| `--success` | `#5C8374` | Verde Sálvia: associado à tranquilidade e finalização de tarefas. |
+| `--warning` | `#D4A373` | Âmbar Suave: cor para o temporizador e atenção, sem o terror do vermelho puro. |
+| `--crisis` | `#C85A54` | Terracota Suave: botão de crise do professor (visível sem alarmar o aluno). |
+| `--text-main` | `#1F2937` | Contraste de texto escuro com taxa >= 7:1 (acima do mínimo de 4,5:1 do nível AA; o alvo do projeto é WCAG 2.1 AA). |
+| `--text-muted` | `#4B5563` | Texto secundário legível com taxa >= 4.5:1 (WCAG AA). |
 
 ---
 

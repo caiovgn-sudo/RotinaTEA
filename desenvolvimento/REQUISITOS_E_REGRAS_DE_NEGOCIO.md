@@ -37,10 +37,10 @@ O RotinaTEA é um Progressive Web App com prancha de rotina visual para o aluno 
 |---|---|---|---|---|
 | RNF01 | Acessibilidade cognitiva | WCAG 2.1 nível AA, paleta atenuada e áreas de toque de pelo menos 48 px | Contraste do texto medido por teste; sem teste com leitor de tela | Essencial |
 | RNF02 | Disponibilidade offline | Registro de crise e prancha sem conexão, com gravação prévia em IndexedDB | Verificado por `integracao.test.ts` (IndexedDB simulado) | Essencial |
-| RNF03 | Privacidade | Anonimização na origem e consentimento revogável (LGPD, arts. 11 e 14) | Implementado; sem regra de revogação no servidor | Essencial |
+| RNF03 | Privacidade | Anonimização na origem e consentimento revogável (LGPD, arts. 11 e 14) | Implementado no aparelho; regra no servidor na migração `20261201000001`, aplicada em 01/12/2026 | Essencial |
 | RNF04 | Segurança | Supabase Auth, perfil fixado no servidor e RLS, com gravação de crises restrita a professor e coordenação | Migrações aplicadas em 28/10/2026 (4 políticas confirmadas) | Essencial |
 | RNF05 | Desempenho | Botão de crise com resposta em menos de 1 segundo, mesmo sem rede | Medição preliminar em 17/11/2026: cerca de 10 ms online e no máximo 14 ms offline simulado (ver seção 5.1) | Importante |
-| RNF06 | Manutenibilidade | Separação entre interface, regras e dados; testes automatizados | 126 testes em 10 arquivos, sem falhas | Importante |
+| RNF06 | Manutenibilidade | Separação entre interface, regras e dados; testes automatizados | 138 testes em 11 arquivos, sem falhas | Importante |
 | RNF07 | Usabilidade | Pontuação SUS medida com educadores (meta: 68 pontos) | Medido: 96,0 (5 participantes, 30/11) | Importante |
 
 ## 4. Regras de negócio

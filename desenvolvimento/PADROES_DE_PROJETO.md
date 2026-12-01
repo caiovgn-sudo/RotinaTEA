@@ -16,7 +16,7 @@ O RotinaTEA é um Progressive Web App (PWA) em React 18 e TypeScript, com persis
 | Estado de sessão | `src/context` e `src/hooks` | Sessão e perfil do usuário (`AuthContext`) e estado real da conexão (`useConexaoReal`). |
 | Regras de negócio | `src/utils` | Funções puras e testáveis: `regras.ts` (RN01 a RN03), `acesso.ts`, `pei.ts`, `sus.ts`, `sync.ts`. |
 | Acesso a dados | `src/services` | `db.ts` (IndexedDB), `filaSync.ts` (fila de envio) e `supabase.ts` (cliente remoto). |
-| Banco remoto | `supabase/migrations` | Esquema, políticas RLS e funções administrativas, versionados em 8 migrações. |
+| Banco remoto | `supabase/migrations` | Esquema, políticas RLS e funções administrativas, versionados em 9 migrações (a 9.ª aplicada em 01/12/2026). |
 
 ---
 
@@ -26,7 +26,7 @@ O RotinaTEA é um Progressive Web App (PWA) em React 18 e TypeScript, com persis
 
 - **Onde:** `src/utils/regras.ts`, `acesso.ts`, `pei.ts`, `sus.ts`.
 - **O que faz:** as regras (duração da crise, quem pode registrar, quando a coleta é permitida, pontuação do SUS) são funções sem efeito colateral, que recebem dados e devolvem um resultado.
-- **Por quê:** permite testar a regra sem abrir tela nem banco. Os 126 testes automatizados (Vitest, 10 arquivos) importam esse código real. A interface apenas chama a regra e mostra o resultado.
+- **Por quê:** permite testar a regra sem abrir tela nem banco. Os 138 testes automatizados (Vitest, 11 arquivos) importam esse código real. A interface apenas chama a regra e mostra o resultado.
 - **Exemplo:** `podeExcluirCrise(crise)` aplica a RN01 (não excluir registro sem fim); a mesma função é usada na tela e nos testes.
 
 ### 2.2 Offline-first com fila de saída (Outbox)

@@ -31,6 +31,14 @@ describe('Registro de atividades — privacidade (RN02)', () => {
     expect(t).toContain('[código do aluno]');
   });
 
+  it('remove telefones com e sem DDD, sem apagar horários, datas e durações', () => {
+    const t = descricaoSegura('Ligar (92) 99123-4567 ou 92 3234-5678. Crise às 10:30 de 01/12/2026, durou 380 s.');
+    expect(t).not.toMatch(/99123|3234/);
+    expect(t).toContain('10:30');
+    expect(t).toContain('01/12/2026');
+    expect(t).toContain('380 s');
+  });
+
   it('preserva textos comuns sem alteração', () => {
     expect(descricaoSegura('Crise encerrada: 45s. Salva neste aparelho.')).toBe('Crise encerrada: 45s. Salva neste aparelho.');
   });

@@ -7,7 +7,7 @@ Acompanhamento ágil das entregas do projeto alinhadas ao cronograma de 14 seman
 ## 📋 Quadro Kanban Atual
 
 ### 📌 Backlog (A Fazer)
-- [~] **US09**: Relatório PEI para impressão/PDF via `@media print` (parcial: sem gráficos dedicados nem geração de arquivo no servidor).
+- [x] **US09**: Relatório PEI para impressão/PDF via `@media print`, com gráficos por dia, faixa de horário e dia da semana (`RelatorioPEI.tsx`, `PadroesCrises.tsx`). O PDF sai da opção "Salvar como PDF" do navegador; não há geração de arquivo no servidor.
 - [x] **US10**: Formulário SUS implementado (10 itens, cálculo e classificação); a resposta agora é **gravada** (local primeiro; envio ao Supabase pela fila, após aplicar a migração `20261028000003_respostas_sus.sql`); aplicado a 5 participantes em 30/11/2026 por formulário remoto (`RESULTADOS_SUS.md`).
 - [x] **US11**: Modo de alto contraste preto/amarelo suave alternativo para baixa visão associada (seletor no Header).
 - [x] **US12**: Integração remota com a API de busca online do ARASAAC quando houver conectividade (busca em tempo real no ConfiguracaoRotina).
@@ -26,7 +26,7 @@ Acompanhamento ágil das entregas do projeto alinhadas ao cronograma de 14 seman
 
 ### 🔍 Code Review / Qualidade
 - [x] **QC01**: Verificação de contraste e foco visual de teclado (WCAG 2.1 AA).
-- [~] **QC02**: Tolerância a falhas sem internet: implementada; testes automatizados cobrem a fila de sincronização (lógica pura). Testes de integração com IndexedDB e Supabase pendentes.
+- [~] **QC02**: Tolerância a falhas sem internet: implementada; testes cobrem a fila (lógica pura) e a integração com IndexedDB simulado e dublê do Supabase (`integracao.test.ts`). Falta teste em aparelho real em modo avião.
 - [x] **QC03**: Verificação de anonimização estrita nos dados do aluno.
 
 ### ✅ Done (Concluído)
@@ -74,7 +74,7 @@ Acompanhamento ágil das entregas do projeto alinhadas ao cronograma de 14 seman
 
 ### Testes & Build
 - ✅ `npm run build` — TypeScript strict + Vite production build sem erros
-- ✅ `npm test` — Vitest: 126 testes (10 arquivos) importando o código real (`utils/regras`, `services/filaSync`, `utils/tempo`): RN01, RN02, RN03, mascaramento de IP, perfil padrão, perfis que registram crise, visibilidade por perfil, estados de sincronização, registro de atividades, IP mascarado, bloqueio da coleta ao revogar, cálculo do SUS, agregações do PEI, integração do IndexedDB com a fila (fake-indexeddb), configuração de publicação e contraste da paleta (lê o `index.css`)
+- ✅ `npm test` — Vitest: 138 testes (11 arquivos) importando o código real (`utils/regras`, `services/filaSync`, `utils/tempo`): RN01, RN02, RN03, mascaramento de IP, perfil padrão, perfis que registram crise, visibilidade por perfil, estados de sincronização, registro de atividades, IP mascarado, bloqueio da coleta ao revogar, cálculo do SUS, agregações do PEI, integração do IndexedDB com a fila (fake-indexeddb), configuração de publicação e contraste da paleta (lê o `index.css`)
 - ✅ Lint: ESLint configurado em 24/11/2026 (`npm run lint`, no CI): 0 erros e 10 avisos das regras do React Compiler (`set-state-in-effect` e `immutability`), mantidos como aviso até uma refatoração planejada; Prettier não configurado
 
 ---
@@ -146,7 +146,7 @@ Detalhes, antes/depois e roteiro de teste em [MELHORIAS_UX_2026-10.md](MELHORIAS
 - **01/12/2026:** teste com conta real (crise sem conexão simulada, SUS e consentimento). Defeitos abertos:
   - [x] **BUG-01** (Pilares 1 e 2): "Salvar Nota" alterava o fim e a duração da crise. Corrigido e conferido em demonstração local.
   - [x] **BUG-02** (Pilares 1 e 3): exemplos apareciam como enviados em conta real e entravam no PEI. Corrigido e conferido no site publicado em 01/12.
-  - [x] **BUG-03** (Pilar 1): o PEI não lia as crises do servidor. Corrigido (126 testes) e conferido no site, como Professor, em 01/12.
+  - [x] **BUG-03** (Pilar 1): o PEI não lia as crises do servidor. Corrigido e conferido no site, como Professor, em 01/12.
   - [ ] **LIM-01** (Pilares 1 e 3): crise apagada no servidor continua no aparelho como "Enviada ao servidor".
   - [ ] **LIM-02** (Pilar 3, LGPD): crises recebidas permanecem no navegador depois de sair da conta.
 

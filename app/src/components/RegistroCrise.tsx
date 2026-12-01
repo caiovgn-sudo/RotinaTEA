@@ -249,6 +249,7 @@ export const RegistroCriseComponent: React.FC<RegistroCriseProps> = ({
             </h3>
             <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: 16 }}>
               O registro da crise já foi salvo com sucesso com os timestamps. Opcionalmente, adicione gatilhos ou notas para o PEI.
+              Não escreva nomes nem outros dados que identifiquem o aluno ou outras pessoas (LGPD).
             </p>
 
             <label htmlFor="obs-text" style={{ fontSize: '0.85rem', fontWeight: 600, display: 'block', marginBottom: 6 }}>
