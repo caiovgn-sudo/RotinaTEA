@@ -1,4 +1,4 @@
-# Cronograma de Entregas — RotinaTEA (atualizado em 24/11/2026)
+# Cronograma de Entregas — RotinaTEA (atualizado em 01/12/2026)
 
 **Trabalho de Conclusão de Curso** · Sistemas de Informação · CEUNI FAMETRO · turma SIS231N01 · Manaus – AM
 **Autores:** Caio Victor Galvão do Nascimento e Pedro Neves Alberto · **Orientadora:** Profa. Luana Magalhães Leal
