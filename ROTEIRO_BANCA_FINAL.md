@@ -1,6 +1,6 @@
 # Roteiro da banca final — RotinaTEA (7 minutos)
 
-Apresentadores: Caio (C) e Pedro (P). Meta: 6 min 30 s de fala e 30 s de folga. Slides: `Pitch_Final_RotinaTEA_v14.pptx` (7 slides, com o tempo de cada um nas notas; PDF de reserva). Atualizado em 30/11/2026; substitui o roteiro da pré-banca. **A data da banca não está definida neste repositório** (a orientação pede deixá-la em branco no cronograma).
+Apresentadores: Caio (C) e Pedro (P). Meta: 6 min 30 s de fala e 30 s de folga. Slides: `Pitch_Final_RotinaTEA_v15.pptx` (7 slides, com o tempo de cada um nas notas; PDF de reserva). Atualizado em 30/11/2026; substitui o roteiro da pré-banca. **A data da banca não está definida neste repositório** (a orientação pede deixá-la em branco no cronograma).
 
 ## 1. Divisão do tempo
 
@@ -11,7 +11,7 @@ Apresentadores: Caio (C) e Pedro (P). Meta: 6 min 30 s de fala e 30 s de folga. 
 | 1:15–2:00 | 3 A solução | P | Prancha e temporizador visual; crise em 1 clique; painel do PEI anonimizado. Falar pelo benefício. |
 | 2:00–4:30 | 4 Demonstração | C e P | Ao vivo, no modo Demonstração (seção 2). Plano B: `pitch - RotinaTEA Web.mp4` (2:32) aberto em outra aba (cópia on-line: https://youtu.be/7h_UnCPRPrE). |
 | 4:30–5:15 | 5 Tecnologias | P | Uma escolha: dado gravado primeiro no aparelho (IndexedDB) e enviado depois ao Supabase, porque a internet das escolas é instável. |
-| 5:15–6:00 | 6 Resultados | P | 121 testes; 11 de 12 requisitos; cerca de 10 ms no botão de crise (medição preliminar); questionário com 24 participantes. SUS: média 96,0 com **5 participantes**, em aplicação remota. **Dizer que é uma amostra pequena.** |
+| 5:15–6:00 | 6 Resultados | P | 126 testes; 11 de 12 requisitos; cerca de 10 ms no botão de crise (medição preliminar); questionário com 24 participantes. SUS: média 96,0 com **5 participantes**, em aplicação remota. **Dizer que é uma amostra pequena.** |
 | 6:00–6:30 | 7 Encerramento | C | Retomar o problema em uma frase, agradecer e deixar o slide aberto para as perguntas. |
 
 Se estourar o tempo, corte primeiro a lista de tecnologias e depois a segunda metade dos resultados.
@@ -20,7 +20,7 @@ Se estourar o tempo, corte primeiro a lista de tecnologias e depois a segunda me
 
 | Afirmação | Origem |
 |---|---|
-| 121 testes sem falhas | `npm test` (10 arquivos); os slides v14 citam 121, e hoje são 126 |
+| 126 testes sem falhas | `npm test` (10 arquivos), executado em 01/12 |
 | 11 de 12 requisitos | `desenvolvimento/REQUISITOS_E_REGRAS_DE_NEGOCIO.md` (RF09 parcial) |
 | cerca de 10 ms | seção 5.1 do mesmo documento (computador, modo Demonstração) |
 | 24 participantes; 79,2% com nota 4 ou 5 na facilidade; 79,2% sem ajuda; 87,5% recomendariam, os demais "talvez" | `VALIDACAO_PRODUTO.md` |
@@ -63,5 +63,5 @@ Se algo travar, dizer "vou mostrar pelo vídeo" e abrir o vídeo curto do pitch,
 - [ ] Cronometrar duas execuções completas; alvo de 6:30.
 - [ ] Combinar quem troca de slide e quem opera o site.
 - [ ] Servidor no ar, rede testada, PDF do pitch e os dois vídeos no pendrive.
-- [ ] Banner (90 × 120 cm) impresso a partir de `Banner_RotinaTEA_v14.pdf`.
+- [ ] Banner (90 × 120 cm) impresso a partir de `Banner_RotinaTEA_v15.pdf`.
 - [ ] Ensaiar a resposta sobre os limites da validação (perguntas 1 e 2).

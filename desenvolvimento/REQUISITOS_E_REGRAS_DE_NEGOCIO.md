@@ -84,7 +84,7 @@ O RotinaTEA é um Progressive Web App com prancha de rotina visual para o aluno 
 
 ## 7. Matriz de rastreabilidade dos objetivos específicos
 
-Mesma matriz do Quadro 5 do artigo (v14). Liga cada objetivo específico aos requisitos e regras que o concretizam e à verificação disponível.
+Mesma matriz do Quadro 5 do artigo (v15). Liga cada objetivo específico aos requisitos e regras que o concretizam e à verificação disponível.
 
 | Objetivo específico | Requisitos e regras | Prioridade | Verificação |
 |---|---|---|---|
