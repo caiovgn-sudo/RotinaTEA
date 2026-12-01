@@ -70,7 +70,7 @@ Repositório: https://github.com/caiovgn-sudo/RotinaTEA (raiz Git em `docs`; o a
 | `DEPLOY_VERCEL.md` | Publicação e teste com conta real |
 | `BACKLOG.md`, `PLANEJAMENTO.md`, `CRONOGRAMA.md` | O que falta e quando |
 | `ROTEIRO_BANCA_FINAL.md` | Apresentação de 7 minutos, demo e perguntas |
-| `app/supabase/migrations/` | As 9 migrações, em ordem (a 9.ª, de 01/12, ainda a aplicar) |
+| `app/supabase/migrations/` | As 9 migrações, em ordem (a 9.ª aplicada em 01/12/2026) |
 
 Arquivos do TCC (Drive, pasta Entrega Final): `Artigo_RotinaTEA_v15`, `Banner_RotinaTEA_v15` e `Pitch_Final_RotinaTEA_v15` (.pptx e .pdf), além de `pitch - RotinaTEA Web.mp4` (2:32, plano B da apresentação) e `RotinaTEA Web.mp4` (5:07, completo). No repositório há duas peças históricas de setembro, o pré-projeto (`RotinaTEA PréProjeto TCC.docx`) e o primeiro deck (`RotinaTEA-ApresentaçãoSlide TCC.pptx`), que ainda citam a API Node.js e o JWT do desenho inicial; valem como registro, não como versão atual.
 

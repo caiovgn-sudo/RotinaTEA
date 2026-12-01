@@ -42,13 +42,13 @@ O aluno só aparece por código (ALN-XXXX); nome, CPF e foto não são armazenad
 A chave pública (anon) é feita para ficar no navegador; quem protege os dados é a RLS. A chave apareceu no histórico do repositório e deve ser trocada por boa prática. A chave secreta (service role) nunca foi usada no projeto nem encontrada no repositório. *Prova:* `DEPLOY_VERCEL.md`, seção 2.
 
 **12. Quem pode ver e alterar o quê?**
-Leitura só por contas vinculadas ao aluno. Crise: só Professor e Coordenação vinculados, em nome próprio; não se exclui crise em andamento. Consentimento: só o responsável legal vinculado altera. Rotina: só educadores vinculados. Perfil: definido no servidor; o usuário não pode mudar o próprio. *Prova:* migração `20261201000001` e `VERIFICAR_RLS.sql`. (Dizer se a migração já foi aplicada.)
+Leitura só por contas vinculadas ao aluno. Crise: só Professor e Coordenação vinculados, em nome próprio; não se exclui crise em andamento. Consentimento: só o responsável legal vinculado altera. Rotina: só educadores vinculados. Perfil: definido no servidor; o usuário não pode mudar o próprio. *Prova:* migração `20261201000001` e `VERIFICAR_RLS.sql`. A migração foi aplicada e conferida em 01/12/2026.
 
 **13. Houve aprovação de comitê de ética?**
 Não. O questionário e o SUS foram anônimos, sem nome nem e-mail, com termo de consentimento no início do formulário, e o sistema só usa dados fictícios. Isso está declarado no artigo como limite. *Prova:* artigo, seção 3.4; `PROTOCOLO_AVALIACAO_SUS.md`.
 
 **14. A revogação do consentimento vale no servidor?**
-No aparelho, sim, desde outubro. No servidor, a migração de 01/12 passa a recusar crise iniciada depois da revogação. *Prova:* `crise_apos_revogacao` na migração; `rls.test.ts`. (Só afirmar "vale no servidor" se a migração já estiver aplicada e conferida.)
+No aparelho, sim, desde outubro. No servidor, a migração de 01/12 passa a recusar crise iniciada depois da revogação. *Prova:* `crise_apos_revogacao` na migração; `rls.test.ts`. Aplicada e conferida em 01/12/2026.
 
 **15. O sistema toma alguma decisão clínica?**
 Não. Ele registra horários e observações e mostra contagens (por dia, faixa de horário e dia da semana). Com menos de 5 crises, avisa que são poucos dados; em empate, diz que há empate. Não diagnostica, não prevê crises e não recomenda conduta. *Prova:* `utils/pei.ts`; `pei.test.ts`.

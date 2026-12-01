@@ -35,8 +35,8 @@ Arquivo entregue: `Artigo_RotinaTEA_v15` (Drive, Entrega Final; cópia em `entre
 | Funciona sem internet | PARCIAL | Conferido em `npm run preview` (01/12): abre pelo Service Worker com o servidor desligado, registra crise com a rede bloqueada e avisa ao reconectar | Teste em modo avião e em aparelho real: roteiro em `ROTEIRO_DEMONSTRACAO_BANCA.md`, seção 5 |
 | PWA instalável | PARCIAL | Manifesto único (nome, `start_url`, `display: standalone`, ícones 192 e 512) e Service Worker | Instalar em um aparelho e registrar |
 | Sistema publicado | FEITO | https://rotinatea.vercel.app | Depois de mesclar, conferir o novo deploy |
-| Segurança do banco (RLS) | PARCIAL | Migração `20261201000001` e `supabase/scripts/VERIFICAR_RLS.sql` | **Aplicar a migração e rodar a verificação** |
-| Dados de teste removidos do banco | PENDENTE | 1 crise de teste continua no banco | Rodar `supabase/scripts/LIMPAR_CRISE_TESTE.sql` |
+| Segurança do banco (RLS) | FEITO | Migração `20261201000001` aplicada e conferida em 01/12 (`supabase/scripts/VERIFICAR_RLS.sql`) | — |
+| Dados de teste removidos do banco | FEITO | Crise de teste apagada em 01/12; nova consulta confirmou 0 crises | — |
 | Chave pública e senha da conta de teste | PENDENTE | `DEPLOY_VERCEL.md`, seção 2; relatório da auditoria | Trocar as duas |
 | Testes, lint, tipos e build verdes | FEITO | 138 testes, 0 erros de lint, build ok | — |
 | Roteiro de demonstração | FEITO | `ROTEIRO_DEMONSTRACAO_BANCA.md` | Ensaiar |

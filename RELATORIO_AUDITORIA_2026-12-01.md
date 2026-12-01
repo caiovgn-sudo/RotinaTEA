@@ -1,6 +1,8 @@
 # Relatório da auditoria geral — RotinaTEA (01/12/2026)
 
-Ramo: `auditoria/2026-12`, criado a partir da `main` (`1b6f3cf`). **Nada foi enviado ao GitHub nem aplicado no banco.** Regra seguida: produto congelado; só correção de defeito, fechamento de risco de segurança ou LGPD, alinhamento entre documentação e código e testes para o que já existe. Base: [LEVANTAMENTO_ESTADO_ATUAL.md](LEVANTAMENTO_ESTADO_ATUAL.md), cujas afirmações foram conferidas no código.
+Ramo: `auditoria/2026-12`, criado a partir da `main` (`1b6f3cf`).
+
+> **Atualização de 01/12/2026, 15h12 (UTC), com autorização da equipe:** a migração `20261201000001` foi aplicada no Supabase e conferida (RLS nas 8 tabelas, 17 políticas, nenhuma das antigas, `confere_revogacao = true`, 6 funções com SECURITY DEFINER, 2 gatilhos de segurança). A crise de teste foi apagada (1 linha) e uma nova execução confirmou 0 crises no banco. O ramo foi enviado e mesclado na `main` por pull request. Os itens 1 a 4 e 9 da seção 2 passam a **resolvidos**; os passos 2, 3 e 5 da seção 5 estão feitos. Regra seguida: produto congelado; só correção de defeito, fechamento de risco de segurança ou LGPD, alinhamento entre documentação e código e testes para o que já existe. Base: [LEVANTAMENTO_ESTADO_ATUAL.md](LEVANTAMENTO_ESTADO_ATUAL.md), cujas afirmações foram conferidas no código.
 
 Pilares: **P1** engenharia e arquitetura · **P2** qualidade e testes · **P3** governança, LGPD e segurança.
 
@@ -131,15 +133,15 @@ Testes novos: 2 de observação (RN02), 1 de rotina por aluno, 1 de telefone, 7 
 
 ## 8. Resumo
 
-1. Ramo `auditoria/2026-12` com 9 commits locais; nada enviado nem aplicado no banco.
+1. Ramo `auditoria/2026-12` mesclado na `main`; migração aplicada e conferida no banco em 01/12.
 2. Código verde: tipos, 138 testes, lint sem erros, build e auditoria.
 3. Corrigidos: rotina de um aluno aparecendo para outro; telefone e e-mail na observação enviada ao servidor.
 4. RLS endurecida em migração nova (consentimento, rotinas, crise após revogação, `usuarios`), testada e reversível.
 5. Scripts SQL prontos para você: verificação (só leitura) e limpeza da crise de teste.
-6. A crise de teste de 01/12 continua no banco; documentação corrigida.
+6. A crise de teste de 01/12 foi apagada e a remoção conferida em nova consulta.
 7. README, roteiro de demonstração, checklist da banca e preparação da arguição prontos.
 8. 14 documentos alinhados ao código; manifesto do PWA com fonte única.
 9. Artigo, banner e pitch em cópias `_v16_proposta`; v15 intactos.
-10. Pendentes seus: migração, limpeza, chave, senha, mescla, modo avião, ensaio, aprovação da v16.
-11. Riscos principais: RLS não executada ainda; sem teste em aparelho real; validação pequena.
+10. Pendentes: chave pública, senha da conta de teste, teste em modo avião e aprovação da v16 pela orientadora.
+11. Riscos principais: RLS conferida pela estrutura, não por testes automatizados contra o banco; validação pequena.
 12. **Faltam 13 dias para o início da banca (14/12/2026).**

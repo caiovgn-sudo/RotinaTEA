@@ -16,7 +16,7 @@ O RotinaTEA é um Progressive Web App (PWA) em React 18 e TypeScript, com persis
 | Estado de sessão | `src/context` e `src/hooks` | Sessão e perfil do usuário (`AuthContext`) e estado real da conexão (`useConexaoReal`). |
 | Regras de negócio | `src/utils` | Funções puras e testáveis: `regras.ts` (RN01 a RN03), `acesso.ts`, `pei.ts`, `sus.ts`, `sync.ts`. |
 | Acesso a dados | `src/services` | `db.ts` (IndexedDB), `filaSync.ts` (fila de envio) e `supabase.ts` (cliente remoto). |
-| Banco remoto | `supabase/migrations` | Esquema, políticas RLS e funções administrativas, versionados em 9 migrações (a 9.ª, de 01/12/2026, ainda a aplicar). |
+| Banco remoto | `supabase/migrations` | Esquema, políticas RLS e funções administrativas, versionados em 9 migrações (a 9.ª aplicada em 01/12/2026). |
 
 ---
 

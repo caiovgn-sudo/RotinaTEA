@@ -20,7 +20,7 @@ Supabase, uma por vez, na ordem:
 | 6 | `20261029000001_resumo_sus.sql` | Função `resumo_sus()` (só agregados, só Coordenação) | Aplicada (função confirmada no servidor em 29/10/2026) |
 | 7 | `20261029000002_dados_exemplo_remotos.sql` | Estudantes, rotina e cartões de exemplo no servidor | Aplicada (função confirmada no servidor em 29/10/2026) |
 | 8 | `20261130000001_repara_auth.sql` | Repõe `senha_hash` opcional, a leitura de `usuarios` e o gatilho de cadastro | Mesmo conteúdo aplicado em 30/11/2026 |
-| 9 | `20261201000001_endurece_rls_consentimento_rotinas.sql` | Consentimento só pelo responsável vinculado; rotinas só por educadores; crise recusada depois da revogação; RLS explícita em `usuarios` | **A aplicar.** Depois, rode `supabase/scripts/VERIFICAR_RLS.sql` |
+| 9 | `20261201000001_endurece_rls_consentimento_rotinas.sql` | Consentimento só pelo responsável vinculado; rotinas só por educadores; crise recusada depois da revogação; RLS explícita em `usuarios` | Aplicada em 01/12/2026 e conferida: RLS nas 8 tabelas, 17 políticas, nenhuma das antigas, inserção de crise conferindo a revogação, 6 funções com SECURITY DEFINER e os 2 gatilhos de segurança (`supabase/scripts/VERIFICAR_RLS.sql`) |
 
 Conferência da 6 e da 7, em consultas separadas:
 
@@ -136,7 +136,7 @@ As trocas de perfil foram feitas no SQL Editor e lidas ao recarregar a página, 
 |---|---|---|
 | 1. Duração | Só na tela em modo demonstração local e por teste automatizado | **Não repetida no site** |
 | 2. Exemplos | Histórico do navegador que já tinha os 2 exemplos guardados | Exemplos fora do histórico e da contagem |
-| 3. Leitura do servidor | Uma crise de teste (42 s) inserida pelo SQL Editor | Apareceu no histórico ao recarregar a página. **A exclusão relatada no mesmo dia não ocorreu:** a conferência leu o resultado antigo da tela. A linha continua no banco; para removê-la, use `supabase/scripts/LIMPAR_CRISE_TESTE.sql` |
+| 3. Leitura do servidor | Uma crise de teste (42 s) inserida pelo SQL Editor | Apareceu no histórico ao recarregar a página. **A exclusão relatada no mesmo dia não ocorreu:** a conferência leu o resultado antigo da tela. A linha foi removida em 01/12/2026 com `supabase/scripts/LIMPAR_CRISE_TESTE.sql`, e uma nova consulta confirmou 0 crises no banco |
 | 3. Texto sobrando | Busca no arquivo publicado | Ausente |
 
 A visão de Coordenação não foi repetida com conta real, e a leitura não foi testada a partir de um segundo aparelho.
