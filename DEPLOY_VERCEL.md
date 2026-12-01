@@ -159,7 +159,9 @@ Celular Android, navegador Opera, site oficial, conta de teste como Professor. A
 2. Com o token de acesso vencido (dura 1 h) e sem rede, o Supabase responde "sem sessão"; uma crise encerrada enquanto o aplicativo se julgava online não entrava na fila.
 3. Ao abrir o aplicativo já com rede e itens pendentes, nada era enviado até a conexão mudar.
 
-**Correção (01/12/2026):** o Supabase deixou de passar pelo cache do service worker, e o cache antigo é apagado ao abrir o aplicativo. Uma falha de rede interrompe a rodada sem gastar tentativa. Com login guardado no aparelho, o registro sempre entra na fila. Ao abrir o aplicativo ou entrar na conta com rede, os pendentes são enviados. Cinco testes automatizados novos. **O teste no aparelho precisa ser repetido depois da publicação.**
+**Correção (01/12/2026):** o Supabase deixou de passar pelo cache do service worker, e o cache antigo é apagado ao abrir o aplicativo. Uma falha de rede interrompe a rodada sem gastar tentativa. Com login guardado no aparelho, o registro sempre entra na fila. Ao abrir o aplicativo ou entrar na conta com rede, os pendentes são enviados. Cinco testes automatizados novos.
+
+**Repetição após a publicação da correção (01/12/2026, mesmo celular e navegador):** com o modo avião ligado, a página abriu sem rede e a crise foi registrada (observação curta, sem dado pessoal). Ao religar a rede, ela chegou ao banco: início 17:09:33, fim 17:09:43 (11 s), recebida às 17:10:21 (hora de Manaus), com `sincronizado_offline` verdadeiro, aluno ALN-8921 e a conta de teste como professor. **Teste aprovado.** Antes dela chegou outra crise da mesma conta, iniciada às 17:00:20 (5 s, recebida 14 s depois do fim). As duas são de teste.
 
 ## 5. O que este roteiro não cobre
 - A **configuração do CSP** (política de conteúdo) não foi incluída: o aplicativo usa fontes do Google e pictogramas da API do ARASAAC, e uma política errada quebraria a tela sem que eu pudesse testá-la na Vercel. Fica como melhoria futura, de preferência primeiro em modo "somente relatório".
