@@ -10,7 +10,7 @@ FROM pg_class
 WHERE relnamespace = 'public'::regnamespace AND relkind = 'r'
 ORDER BY relname;
 
--- 2. Políticas ativas. Esperado (13 linhas):
+-- 2. Políticas ativas. Esperado (17 linhas):
 --   consentimentos_lgpd: consentimentos_insert_responsavel (INSERT), consentimentos_select_vinculado (SELECT),
 --                        consentimentos_update_responsavel (UPDATE). NENHUMA com ALL nem DELETE.
 --   estudantes: estudantes_acesso_vinculado (SELECT)
