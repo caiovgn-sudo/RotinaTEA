@@ -45,9 +45,9 @@ Regra para novos arquivos: um arquivo por versão atual; ao subir uma nova vers�
 ### Entrega Final
 | Arquivo | Conteúdo |
 |---|---|
-| Artigo_RotinaTEA_v14 (.docx e .pdf) | Artigo com os resultados reais da validação (24 respostas) e do SUS (5 participantes), figuras, gráficos, quadros e Anexo A |
-| Banner_RotinaTEA_v14 (.pptx e .pdf) | Banner de 90 × 120 cm no modelo da orientadora |
-| Pitch_Final_RotinaTEA_v14 (.pptx e .pdf) | Pitch de 7 slides e 7 minutos, com o tempo de cada slide nas notas |
+| Artigo_RotinaTEA_v15 (.docx e .pdf) | Artigo com os resultados reais da validação (24 respostas) e do SUS (5 participantes), figuras, gráficos, quadros e Anexo A |
+| Banner_RotinaTEA_v15 (.pptx e .pdf) | Banner de 90 × 120 cm no modelo da orientadora |
+| Pitch_Final_RotinaTEA_v15 (.pptx e .pdf) | Pitch de 7 slides e 7 minutos, com o tempo de cada slide nas notas |
 | pitch - RotinaTEA Web.mp4 | Vídeo curto (2:32) com o fluxo principal: plano B da apresentação |
 | RotinaTEA Web.mp4 | Vídeo completo (5:07) com todas as funções: reserva para perguntas |
 
@@ -77,6 +77,7 @@ Código, testes, migrações e toda a documentação em Markdown estão no GitHu
 - Versões anteriores do artigo (v10), do banner e do pitch, que citavam números sem comprovação, foram removidas da Entrega Final; as versões v11 as substituíram.
 - Em 30/11, a v13 (questionário com 24 respostas) passou a ser a versão atual do artigo, do banner e do pitch. A v12, que trazia uma rodada do SUS depois descartada, foi retirada.
 - Em 30/11, a v14 (com o SUS da rodada válida) substituiu a v13.
+- Em 01/12, a v15 (126 testes e resultado do teste com conta real) substituiu a v14.
 
 ## 5. Pendências (dependem da equipe)
 
