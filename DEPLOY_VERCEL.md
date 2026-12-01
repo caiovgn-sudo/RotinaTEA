@@ -103,7 +103,7 @@ Faça no site publicado (ou em `npm run dev` com o `.env` real e `VITE_MODO_DEMO
 | Login no site publicado | Feito |
 | Crise como Professor (passo 4) | **Registro confirmado no servidor** por consulta SQL: 1 linha, 39 segundos, da conta de teste. O selo na tela não foi conferido |
 | Passos 5 a 7 | Executados em 01/12 (tabela abaixo) |
-| Passo 8 (limpeza) | Pendente |
+| Passo 8 (limpeza) | Feito em 01/12 |
 
 Na mesma data havia 2 outras contas sem perfil, ambas sem e-mail confirmado.
 
@@ -114,8 +114,8 @@ Na mesma data havia 2 outras contas sem perfil, ambas sem e-mail confirmado.
 | 5. Crise sem internet | Queda **simulada** na página (`navigator.onLine` falso e `fetch` bloqueado); não foi o modo avião de um aparelho | Selo "Salva só neste aparelho" e 2 itens na fila; ao restaurar, envio automático, selo "Enviada ao servidor" e linha confirmada no banco, com a observação |
 | 6. SUS (Coordenação) | Resposta de teste, toda neutra | Linha no banco (50 pontos, `COORDENACAO`). O bloco "No servidor" só mostrou a resposta depois de recarregar a página |
 | 7. Consentimento (Responsável) | Revogar e reativar o aluno fictício ALN-8921 | Revogação confirmada no banco (`ativo` falso, `revogado_em` preenchido, `responsavel_id` da conta); reativação confirmada |
-| Retorno | Conta de volta a Professor | Confirmado. Restam 6 vínculos (2 de cada papel usado) até a limpeza |
-| 8. Limpeza | | Pendente |
+| Retorno | Conta de volta a Professor | Confirmado |
+| 8. Limpeza | SQL Editor, com autorização da equipe | Apagados 2 crises, 1 resposta de SUS, 1 consentimento e 4 vínculos extras. Conferido: nenhuma crise, resposta ou consentimento no banco; restam os 2 vínculos de docente e os 2 estudantes de exemplo |
 
 As trocas de perfil foram feitas no SQL Editor e lidas ao recarregar a página, sem novo login.
 

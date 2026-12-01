@@ -50,7 +50,7 @@ Nunca digam à banca que a nuvem foi validada, que o SUS comprova a usabilidade 
 1. **SUS:** estudar os limites em `RESULTADOS_SUS.md` antes da banca, em especial a rodada descartada e os comentários repetidos.
 2. Trocar a chave pública do Supabase (`DEPLOY_VERCEL.md`, seção 2).
 3. (Vercel criada e conectada ao GitHub, e Site URL e Redirect URLs do Supabase Auth já configurados: cada alteração na `main` publica sozinha.)
-4. Corrigir os 3 defeitos achados no teste com conta real, limpar os dados de teste e, se possível, repetir o envio sem rede em um aparelho (`DEPLOY_VERCEL.md`, seção 4).
+4. Corrigir os 3 defeitos achados no teste com conta real (os dados de teste foram apagados em 01/12) e, se possível, repetir o envio sem rede em um aparelho (`DEPLOY_VERCEL.md`, seção 4).
 5. Repetir a medição do botão de crise (RNF05) em um tablet e conferir o relatório do PEI impresso.
 6. (Vídeo do pitch publicado no YouTube em 30/11: https://youtu.be/7h_UnCPRPrE.)
 7. Corrigir o artigo conforme os comentários da orientadora (pasta "ARTIGOS PARA CORRIGIR - BANCA FINAL", que ela cria no Drive) e ensaiar o pitch.
