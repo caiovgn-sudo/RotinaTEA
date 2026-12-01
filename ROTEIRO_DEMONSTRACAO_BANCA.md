@@ -41,12 +41,12 @@ Abra http://localhost:4173 **com internet uma vez** e recarregue a página: o Se
 | **3:30–4:15** | P | Visão **Coordenação / PEI** | Mostrar indicadores, gráficos por dia, faixa de horário e dia da semana; abrir o relatório | "Com menos de 5 crises o sistema avisa que são poucos dados; não há diagnóstico nem previsão" |
 | **4:15–4:30** | C | Cabeçalho | Trocar o contraste para Amarelo/Preto e voltar; mostrar a visão **Responsável** (termo e revogação) | "Três modos de contraste; o responsável pode revogar o consentimento" |
 | 4:30–5:15 | P | Slide de tecnologias | — | IndexedDB primeiro, Supabase depois; RLS por perfil |
-| 5:15–6:00 | P | Slide de resultados | — | **138 testes**; 11 de 12 requisitos; ~10 ms (medição preliminar); 24 respostas no questionário; SUS 96,0 com **5 participantes**, remoto. Dizer que a amostra é pequena |
+| 5:15–6:00 | P | Slide de resultados | — | **146 testes**; 11 de 12 requisitos; ~10 ms (medição preliminar); 24 respostas no questionário; SUS 96,0 com **5 participantes**, remoto. Dizer que a amostra é pequena |
 | 6:00–6:30 | C | Encerramento | — | Retomar o problema; agradecer |
 
 Se algo travar, dizer "vou mostrar pelo vídeo" e abrir o vídeo curto, sem tentar consertar ao vivo.
 
-**Atenção:** os slides v15 citam **126 testes**; o repositório tem 138 depois da auditoria de 01/12. Fale o número do slide que estiver projetado ou atualize o slide (proposta em [CHECKLIST_ENTREGA_BANCA.md](CHECKLIST_ENTREGA_BANCA.md)).
+**Atenção:** os slides v16 citam **146 testes**, o mesmo número do repositório em 01/12/2026.
 
 ## 3. Plano B se a internet cair
 
@@ -64,7 +64,7 @@ Se algo travar, dizer "vou mostrar pelo vídeo" e abrir o vídeo curto, sem tent
 - [ ] Já em Entrar → Demonstração → Professor; visão do Aluno aberta para começar.
 - [ ] Simulador de conexão em "online" (botão no cabeçalho).
 - [ ] Outras abas, notificações e mensagens fechadas.
-- [ ] Slides v15 (.pptx e PDF) abertos; vídeo `pitch - RotinaTEA Web.mp4` pronto em outra janela.
+- [ ] Slides v16 (.pptx e PDF) abertos; vídeo `pitch - RotinaTEA Web.mp4` pronto em outra janela.
 - [ ] Pendrive com: PDFs do artigo, banner e slides, os dois vídeos e uma cópia do repositório.
 - [ ] Mesmos arquivos acessíveis na nuvem (Drive, pasta Entrega Final).
 - [ ] Banner impresso.

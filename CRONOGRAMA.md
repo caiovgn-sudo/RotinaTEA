@@ -18,7 +18,7 @@
 | Modelagem UML, arquitetura e testes (Eixo 2) | 07/09 | Concluída | Casos de uso, classes e sequência (21/09); arquitetura e plano de testes no repositório |
 | Apresentação da ideia — Eixos 2 e 3 | 14/09 | Concluída | Apresentação RotinaTEA no Drive, alinhada aos Eixos 2 e 3 |
 | Resultados da pesquisa, front end e acessibilidade | 21/09 | Concluída | Prancha, temporizador e painel do PEI; contraste medido (WCAG 2.1 AA) |
-| Escrita do artigo | 28/09 | Concluída | Versão inicial de 14/10; versão atual: `Artigo_RotinaTEA_v15` |
+| Escrita do artigo | 28/09 | Concluída | Versão inicial de 14/10; versão atual: `Artigo_RotinaTEA_v16` |
 | Entrega do artigo (Introdução, Referencial, Metodologia e referências ABNT) | 05/10 | Concluída | Normas NBR 6022, 6028, 10520 e 6023 revisadas |
 | Artigo e back end funcional, página principal | 13/10 | Concluída | Supabase com autenticação e RLS (migrações aplicadas em 28/10/2026) |
 | Back end para a pré-banca, conforme os requisitos funcionais | 19/10 | Concluída | 11 dos 12 RF implementados; envio à nuvem parcial |
