@@ -4,7 +4,7 @@ Estado real em 01/12/2026, depois da auditoria (mesclada) e da v16 final do arti
 
 ## 1. Artigo
 
-Arquivo entregue: `Artigo_RotinaTEA_v15` (Drive, Entrega Final; cópia em `entrega_drive/`). Versão atual: `entrega_drive/Artigo_RotinaTEA_v16.docx` e `.pdf` (41 páginas), com as correções da auditoria, os 146 testes, o teste em celular sem rede e o cronograma até a banca enviado pela orientadora (Quadro A1). A v15 não foi alterada.
+No Drive (Entrega Final), desde 01/12/2026: `Artigo_RotinaTEA_v16`; a v15 foi para a lixeira (cópia em `entrega_drive/`). Versão atual: `entrega_drive/Artigo_RotinaTEA_v16.docx` e `.pdf` (41 páginas), com as correções da auditoria, os 146 testes, o teste em celular sem rede e o cronograma até a banca enviado pela orientadora (Quadro A1). A v15 não foi alterada.
 
 | Item | Estado | Onde | O que falta |
 |---|---|---|---|
@@ -45,9 +45,9 @@ Arquivo entregue: `Artigo_RotinaTEA_v15` (Drive, Entrega Final; cópia em `entre
 
 | Item | Estado | O que falta |
 |---|---|---|
-| Slides (.pptx e PDF) | PARCIAL | `Pitch_Final_RotinaTEA_v16` cita 146 testes; subir ao Drive no lugar da v15 |
+| Slides (.pptx e PDF) | FEITO | `Pitch_Final_RotinaTEA_v16` (146 testes) no Drive desde 01/12 |
 | Banner impresso (90 × 120 cm) | PENDENTE | Imprimir a partir de `Banner_RotinaTEA_v16.pdf` |
-| Artigo final (PDF) | PARCIAL | v16 pronta; subir ao Drive e aplicar a revisão da orientadora |
+| Artigo final (PDF) | PARCIAL | v16 no Drive desde 01/12; falta aplicar a revisão da orientadora |
 | Vídeo de reserva | PARCIAL | `pitch - RotinaTEA Web.mp4` (2:32) de 30/11; regravar só se quiser mostrar as correções de 01/12 |
 | Pendrive (PDFs, vídeos, cópia do repositório) | PENDENTE | Montar |
 | Cópia na nuvem | FEITO | Drive, Entrega Final |

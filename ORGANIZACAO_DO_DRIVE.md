@@ -45,9 +45,9 @@ Regra para novos arquivos: um arquivo por versão atual; ao subir uma nova vers�
 ### Entrega Final
 | Arquivo | Conteúdo |
 |---|---|
-| Artigo_RotinaTEA_v15 (.docx e .pdf) | Artigo com os resultados reais da validação (24 respostas) e do SUS (5 participantes), figuras, gráficos, quadros e Anexo A |
-| Banner_RotinaTEA_v15 (.pptx e .pdf) | Banner de 90 × 120 cm no modelo da orientadora |
-| Pitch_Final_RotinaTEA_v15 (.pptx e .pdf) | Pitch de 7 slides e 7 minutos, com o tempo de cada slide nas notas |
+| Artigo_RotinaTEA_v16 (.docx e .pdf) | Artigo com os resultados reais da validação (24 respostas) e do SUS (5 participantes), o teste em celular sem rede, figuras, gráficos, quadros e o Anexo A com o cronograma até a banca |
+| Banner_RotinaTEA_v16 (.pptx e .pdf) | Banner de 90 × 120 cm no modelo da orientadora |
+| Pitch_Final_RotinaTEA_v16 (.pptx e .pdf) | Pitch de 7 slides e 7 minutos, com o tempo de cada slide nas notas |
 | pitch - RotinaTEA Web.mp4 | Vídeo curto (2:32) com o fluxo principal: plano B da apresentação |
 | RotinaTEA Web.mp4 | Vídeo completo (5:07) com todas as funções: reserva para perguntas |
 
@@ -65,7 +65,7 @@ Código, testes, migrações e toda a documentação em Markdown estão no GitHu
 | Documentos de desenvolvimento (1 e 2) | Requisitos e regras, padrões de projeto, heurística, documento de interface, ODS 4 e 3, cronograma | 16 a 17/11 |
 | Artigo, banner e pitch (1) | Artigo v1 a v11, banner e pitch nos modelos da orientadora, relatório ABNT | 29/10 a 24/11 |
 | Validação com usuários (2 e 3) | Formulário anônimo de 7 perguntas; 24 respostas; resultados em `VALIDACAO_PRODUTO.md`; números sem comprovação (46 respostas, 85%, 92%) retirados de todos os documentos | 23 e 24/11 |
-| Qualidade (2) | 138 testes em 11 arquivos (eram 126 na v15), integração contínua no GitHub, ESLint, auditoria de acessibilidade (axe-core e Lighthouse: acessibilidade 100 em produção após corrigir o contraste do cartão concluído) | 24/11 |
+| Qualidade (2) | 146 testes em 12 arquivos (eram 126 na v15), integração contínua no GitHub, ESLint, auditoria de acessibilidade (axe-core e Lighthouse: acessibilidade 100 em produção após corrigir o contraste do cartão concluído) | 24/11 |
 | Publicação (1) | Site na Vercel com deploy automático pela `main` e Supabase Auth configurado | 24/11 |
 | Governança (3) | Protocolo do SUS com termo em rascunho, roteiro da banca final, plano de testes com evidências e lacunas declaradas | 24/11 |
 | Vídeos de demonstração (1) | Regravação em 30/11 do vídeo completo e do vídeo curto do pitch; correção da busca de pictogramas no ARASAAC (RF11), que retornava erro 400 | 30/11 |
@@ -78,6 +78,7 @@ Código, testes, migrações e toda a documentação em Markdown estão no GitHu
 - Em 30/11, a v13 (questionário com 24 respostas) passou a ser a versão atual do artigo, do banner e do pitch. A v12, que trazia uma rodada do SUS depois descartada, foi retirada.
 - Em 30/11, a v14 (com o SUS da rodada válida) substituiu a v13.
 - Em 01/12, a v15 (126 testes e resultado do teste com conta real) substituiu a v14.
+- Em 01/12, a v16 (146 testes, correções da auditoria, teste em celular sem rede e cronograma até a banca da orientação) substituiu a v15, que foi para a lixeira.
 
 ## 5. Pendências (dependem da equipe)
 
