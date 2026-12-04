@@ -4,7 +4,7 @@ Estado real em 01/12/2026, depois da auditoria (mesclada) e da v16 final do arti
 
 ## 1. Artigo
 
-No Drive (Entrega Final), desde 01/12/2026: `Artigo_RotinaTEA_v16`; a v15 foi para a lixeira (cópia em `entrega_drive/`). Versão atual: `entrega_drive/Artigo_RotinaTEA_v16.docx` e `.pdf` (41 páginas), com as correções da auditoria, os 146 testes, o teste em celular sem rede e o cronograma até a banca enviado pela orientadora (Quadro A1). A v15 não foi alterada.
+No Drive (Entrega Final), desde 04/12/2026: `Artigo_RotinaTEA_v17`; a v16 foi para a lixeira. Cópia em `entrega_drive/Artigo_RotinaTEA_v17.docx` e `.pdf` (43 páginas), com as correções da auditoria, os 146 testes, o teste em celular sem rede, o cronograma até a banca enviado pela orientadora (Quadro A1) e os critérios de correção da orientadora aplicados ([CORRECOES_ORIENTACAO_2026-12-04.md](CORRECOES_ORIENTACAO_2026-12-04.md)). A v15 original continua em `entrega_drive/`.
 
 | Item | Estado | Onde | O que falta |
 |---|---|---|---|
@@ -24,7 +24,7 @@ No Drive (Entrega Final), desde 01/12/2026: `Artigo_RotinaTEA_v16`; a v15 foi pa
 | Limitações honestas (SUS com 5, remoto; sem comitê de ética) | FEITO | Seções 3.4 e 4.8; cap. 5 | — |
 | Cruzamento tarefas × gatilhos e cadastro pela Coordenação | PARCIAL | v15 afirma o cruzamento (1.5 e 2.5) e o cadastro (3.2.4) | v16 declara que o cruzamento automático não foi implementado e que o cadastro é feito por administrador |
 | Nome da orientadora | PENDENTE | v15: "Profa. Luana Magalhães Leal" | Confirmar se deve constar a titulação (MBA) |
-| Comentários da orientadora aplicados | PARCIAL | v16: cronograma até a banca (30/11 a 04/12, 07 a 11/12 e banca de 14 a 16/12) no Quadro A1 e na semana 14 do Quadro 6 | Aguardando a revisão do artigo completo |
+| Comentários da orientadora aplicados | PARCIAL | v16: cronograma até a banca no Quadro A1 e na semana 14 do Quadro 6. v17: critérios dos 41 comentários dela no artigo do AgroNexo conferidos e aplicados ao RotinaTEA ([CORRECOES_ORIENTACAO_2026-12-04.md](CORRECOES_ORIENTACAO_2026-12-04.md)) | Aguardando comentários próprios do RotinaTEA; confirmar a questão do comitê de ética |
 
 ## 2. Produto
 
@@ -47,7 +47,7 @@ No Drive (Entrega Final), desde 01/12/2026: `Artigo_RotinaTEA_v16`; a v15 foi pa
 |---|---|---|
 | Slides (.pptx e PDF) | FEITO | `Pitch_Final_RotinaTEA_v16` (146 testes) no Drive desde 01/12 |
 | Banner impresso (90 × 120 cm) | PENDENTE | Imprimir a partir de `Banner_RotinaTEA_v16.pdf` |
-| Artigo final (PDF) | PARCIAL | v16 no Drive desde 01/12; falta aplicar a revisão da orientadora |
+| Artigo final (PDF) | PARCIAL | v17 no Drive desde 04/12; falta a revisão da orientadora |
 | Vídeo de reserva | PARCIAL | `pitch - RotinaTEA Web.mp4` (2:32) de 30/11; regravar só se quiser mostrar as correções de 01/12 |
 | Pendrive (PDFs, vídeos, cópia do repositório) | PENDENTE | Montar |
 | Cópia na nuvem | FEITO | Drive, Entrega Final |

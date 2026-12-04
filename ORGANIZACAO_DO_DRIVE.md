@@ -1,6 +1,6 @@
 # Organização do Drive e histórico do projeto — RotinaTEA
 
-Atualizado em 01/12/2026. Este documento tem uma cópia no Drive, na pasta raiz do RotinaTEA (`00_Indice_e_Historico_RotinaTEA.docx`). Serve para qualquer pessoa da equipe ou da orientação achar cada documento e entender o que já foi feito.
+Atualizado em 04/12/2026. Este documento tem uma cópia no Drive, na pasta raiz do RotinaTEA (`00_Indice_e_Historico_RotinaTEA.docx`). Serve para qualquer pessoa da equipe ou da orientação achar cada documento e entender o que já foi feito.
 
 ## 1. Mapa das pastas
 
@@ -15,13 +15,13 @@ A pasta do projeto segue o padrão das outras equipes (KIRA, PEI Vivo e demais):
 
 Regra para novos arquivos: um arquivo por versão atual; ao subir uma nova versão, a anterior vai para a lixeira, para ninguém abrir o arquivo errado.
 
-## 2. Inventário por pasta (01/12/2026)
+## 2. Inventário por pasta (04/12/2026)
 
 ### Documentação
 | Arquivo | Conteúdo |
 |---|---|
 | Pré Projeto RotinaTEA.docx | Pré-projeto de agosto (registro histórico: ainda cita a API Node.js e o JWT do desenho inicial) |
-| Cronograma_RotinaTEA (.docx e .pdf) | Cronograma de entregas e situação; a data da banca fica em branco |
+| Cronograma_RotinaTEA (.docx e .pdf) | Cronograma de entregas e situação; o cronograma até a banca enviado pela orientadora (banca de 14 a 16/12) está no artigo v17, Anexo A |
 | RotinaTEA - Requisitos e Regras de Negocio.docx | 12 RF, 7 RNF e 5 RN, com situação, prioridade (proposta) e matriz de rastreabilidade |
 | RotinaTEA - Protocolo de Avaliacao SUS.docx | Protocolo de aplicação do SUS com educadores (aplicado remotamente em 30/11) |
 | Validação do RotinaTEA (formulário) | Formulário de validação com usuários (24 respostas) |
@@ -45,7 +45,7 @@ Regra para novos arquivos: um arquivo por versão atual; ao subir uma nova vers�
 ### Entrega Final
 | Arquivo | Conteúdo |
 |---|---|
-| Artigo_RotinaTEA_v16 (.docx e .pdf) | Artigo com os resultados reais da validação (24 respostas) e do SUS (5 participantes), o teste em celular sem rede, figuras, gráficos, quadros e o Anexo A com o cronograma até a banca |
+| Artigo_RotinaTEA_v17 (.docx e .pdf) | Artigo com os resultados da validação (24 respostas) e do SUS (5 participantes), o teste em celular sem rede, o cronograma até a banca (Anexo A) e os critérios de correção da orientadora aplicados ([CORRECOES_ORIENTACAO_2026-12-04.md](CORRECOES_ORIENTACAO_2026-12-04.md)) |
 | Banner_RotinaTEA_v16 (.pptx e .pdf) | Banner de 90 × 120 cm no modelo da orientadora |
 | Pitch_Final_RotinaTEA_v16 (.pptx e .pdf) | Pitch de 7 slides e 7 minutos, com o tempo de cada slide nas notas |
 | pitch - RotinaTEA Web.mp4 | Vídeo curto (2:32) com o fluxo principal: plano B da apresentação |
@@ -65,11 +65,15 @@ Código, testes, migrações e toda a documentação em Markdown estão no GitHu
 | Documentos de desenvolvimento (1 e 2) | Requisitos e regras, padrões de projeto, heurística, documento de interface, ODS 4 e 3, cronograma | 16 a 17/11 |
 | Artigo, banner e pitch (1) | Artigo v1 a v11, banner e pitch nos modelos da orientadora, relatório ABNT | 29/10 a 24/11 |
 | Validação com usuários (2 e 3) | Formulário anônimo de 7 perguntas; 24 respostas; resultados em `VALIDACAO_PRODUTO.md`; números sem comprovação (46 respostas, 85%, 92%) retirados de todos os documentos | 23 e 24/11 |
-| Qualidade (2) | 146 testes em 12 arquivos (eram 126 na v15), integração contínua no GitHub, ESLint, auditoria de acessibilidade (axe-core e Lighthouse: acessibilidade 100 em produção após corrigir o contraste do cartão concluído) | 24/11 |
+| Qualidade (2) | 146 testes em 12 arquivos (eram 126 em 24/11), integração contínua no GitHub, ESLint, auditoria de acessibilidade (axe-core e Lighthouse: acessibilidade 100 em produção após corrigir o contraste do cartão concluído) | 24/11 a 01/12 |
 | Publicação (1) | Site na Vercel com deploy automático pela `main` e Supabase Auth configurado | 24/11 |
 | Governança (3) | Protocolo do SUS com termo em rascunho, roteiro da banca final, plano de testes com evidências e lacunas declaradas | 24/11 |
 | Vídeos de demonstração (1) | Regravação em 30/11 do vídeo completo e do vídeo curto do pitch; correção da busca de pictogramas no ARASAAC (RF11), que retornava erro 400 | 30/11 |
 | Comparação com os modelos da orientadora | Diagrama de atividades, prioridades, rastreabilidade, gráficos, wireframes, referência da adaptação do SUS e Anexo A no artigo | 24/11 |
+| Auditoria (1, 2 e 3) | Revisão de código, banco e documentos: dois defeitos corrigidos, políticas de acesso (RLS) endurecidas em migração aplicada e conferida no banco, crise de teste apagada | 01/12 |
+| Envio sem rede (1 e 2) | Teste em modo avião em um celular: a crise não chegou ao banco; três causas corrigidas (cache do Supabase no service worker, token vencido sem rede, pendentes parados ao reabrir) e teste repetido com sucesso; mensagem de login sem conexão corrigida | 01/12 |
+| Segurança (3) | Chave pública do Supabase trocada pela publishable; chaves legadas desativadas e a antiga conferida como recusada | 01/12 |
+| Artigo, banner e pitch (1 e 2) | v16: cronograma até a banca enviado pela orientadora (Anexo A), 146 testes e teste em celular sem rede. v17 do artigo: critérios dos comentários da orientadora no artigo do AgroNexo aplicados ([CORRECOES_ORIENTACAO_2026-12-04.md](CORRECOES_ORIENTACAO_2026-12-04.md)) | 01 e 04/12 |
 
 ## 4. Substituições e remoções
 
@@ -79,12 +83,13 @@ Código, testes, migrações e toda a documentação em Markdown estão no GitHu
 - Em 30/11, a v14 (com o SUS da rodada válida) substituiu a v13.
 - Em 01/12, a v15 (126 testes e resultado do teste com conta real) substituiu a v14.
 - Em 01/12, a v16 (146 testes, correções da auditoria, teste em celular sem rede e cronograma até a banca da orientação) substituiu a v15, que foi para a lixeira.
+- Em 04/12, o artigo v17 (critérios de correção da orientadora aplicados) substituiu o artigo v16; banner e pitch continuam na v16.
 
 ## 5. Pendências (dependem da equipe)
 
 1. Repetir o SUS com mais educadores e observação das tarefas, se houver prazo.
-2. Testar a sincronização em um aparelho físico sem rede.
+2. ~~Testar a sincronização em um aparelho físico sem rede~~ feito e aprovado em 01/12/2026, depois da correção do envio.
 3. ~~Trocar a chave pública do Supabase~~ feito em 01/12/2026.
 4. Ensaiar o pitch com o vídeo de apoio.
-5. Confirmar com a orientadora a prioridade dos requisitos e a necessidade de aprovação do termo de consentimento.
-6. Corrigir o artigo conforme os comentários da pasta "ARTIGOS PARA CORRIGIR - BANCA FINAL", quando a orientadora enviar.
+5. Confirmar com a orientadora se o TCC precisa submeter o protocolo ao sistema CEP/Conep (Resolução CNS nº 510/2016, art. 1º, § 1º; o artigo v17 registra a ausência de apreciação ética como limitação) e a prioridade dos requisitos.
+6. Aplicar os comentários da orientadora ao artigo do RotinaTEA quando ela os enviar. Em 04/12, a pasta "ARTIGOS PARA CORRIGIR - BANCA FINAL" tinha só o artigo do AgroNexo; os critérios que valem para o RotinaTEA já foram aplicados na v17.
