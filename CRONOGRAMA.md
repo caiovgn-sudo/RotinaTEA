@@ -1,9 +1,9 @@
-# Cronograma de Entregas — RotinaTEA (atualizado em 01/12/2026)
+# Cronograma de Entregas — RotinaTEA (atualizado em 04/12/2026)
 
 **Trabalho de Conclusão de Curso** · Sistemas de Informação · CEUNI FAMETRO · turma SIS231N01 · Manaus – AM
 **Autores:** Caio Victor Galvão do Nascimento e Pedro Neves Alberto · **Orientadora:** Profa. Luana Magalhães Leal
 
-> **Como ler.** A coluna "Data" repete as datas do cronograma da disciplina (turma noturna). A coluna "Situação" registra o que a equipe de fato entregou, com a data do arquivo no Drive quando há. As datas das etapas ainda abertas são **previsões da equipe**, baseadas no cronograma de 14 semanas do pré-projeto e do artigo (Quadro 5), e podem ser ajustadas pela orientadora. **A data da banca fica em branco**, conforme a orientação.
+> **Como ler.** A coluna "Data" repete as datas do cronograma da disciplina (turma noturna). A coluna "Situação" registra o que a equipe de fato entregou, com a data do arquivo no Drive quando há. As etapas finais seguem o **cronograma até a banca enviado pela orientadora** em 01/12/2026: semana 1 (30/11 a 04/12), semana 2 (07 a 11/12) e **banca (14 a 16/12)**.
 
 ---
 
@@ -27,19 +27,18 @@
 | Artigo, banner e slides na pasta Entrega Final | 23/11 | Concluída | Entregues em 23/11/2026 |
 | Teste de validação do produto (questionário de 7 perguntas, mínimo de 20 respostas) | Nov. | Concluída | 24 respostas no formulário de validação; resultados em `VALIDACAO_PRODUTO.md` e no artigo (seção 4.1) |
 | Avaliação de usabilidade com educadores (SUS) | 24/11 a 30/11 | Concluída | Aplicação remota em 30/11 a 5 participantes: média 96,0 (90 a 100), acima da meta de 68; limites em `RESULTADOS_SUS.md` |
-| Resultados e discussões com os dados da validação, considerações finais e resumo | 01/12 a 07/12 | Em andamento | Resultados do questionário já no artigo (v11); SUS incluído no artigo (v14) |
+| Semana 1: fechar o artigo (resultados, considerações finais e resumo) e congelar o produto | 30/11 a 04/12 | Concluída | Artigo completo para revisão: v17 no Drive em 04/12, com os critérios de correção da orientadora aplicados; produto congelado (só correção de erros) |
 | Publicação (Vercel) | 24/11 | Concluída | https://rotinatea.vercel.app, publicada pela CLI em 24/11/2026, com o modo de demonstração desligado |
-| Teste de envio à nuvem com conta real | 08/12 a 14/12 | Concluída com ressalvas | Em 30/11 e 01/12: crise com e sem conexão simulada, SUS e consentimento confirmados no servidor; 3 defeitos corrigidos em 01/12; exemplos ocultos e leitura do servidor conferidos no site (`DEPLOY_VERCEL.md`) |
-| Correção do artigo conforme os comentários da orientadora (pasta "ARTIGOS PARA CORRIGIR - BANCA FINAL") | até 14/12 | Pendente | Aguardando os comentários |
+| Teste de envio à nuvem com conta real | 08/12 a 14/12 | Concluída | Em 30/11 e 01/12: crise com e sem conexão simulada, SUS e consentimento confirmados no servidor; 3 defeitos corrigidos em 01/12; em 01/12, teste em modo avião em um celular aprovado depois da correção do envio (`DEPLOY_VERCEL.md`) |
+| Semana 2: ajustar a revisão, montar banner e slides e ensaiar com cronômetro | 07/12 a 11/12 | Pendente | Versão final do artigo, banner e slides; os comentários da orientadora ao RotinaTEA ainda não chegaram (os critérios dela no artigo do AgroNexo já foram aplicados na v17) |
 | Revisão geral, protocolo do SUS e roteiro da banca (24/11) | 24/11 | Concluída | `PROTOCOLO_AVALIACAO_SUS.md`, `ROTEIRO_BANCA_FINAL.md`, integração contínua e correção de documentos desatualizados |
-| Entrega final: produto e projeto final | 15/12 a 22/12 | Pendente | Reserva do calendário da disciplina, depois das 14 semanas planejadas |
-| Banca final | | | |
+| Banca: pitch de 7 minutos e arguição | 14/12 a 16/12 | Pendente | Apresentação e produto rodando |
 
 ## 2. Alinhamento aos 5 eixos (situação atual)
 
 | Eixo | Aplicação no RotinaTEA | Evidência |
 |---|---|---|
-| 1. Tecnologia e desenvolvimento de software | Engenharia de requisitos, UML, PWA em React e TypeScript, persistência local em IndexedDB e banco remoto no Supabase (PostgreSQL) | `REQUISITOS_E_REGRAS_DE_NEGOCIO.md`, diagramas, 126 testes automatizados |
+| 1. Tecnologia e desenvolvimento de software | Engenharia de requisitos, UML, PWA em React e TypeScript, persistência local em IndexedDB e banco remoto no Supabase (PostgreSQL) | `REQUISITOS_E_REGRAS_DE_NEGOCIO.md`, diagramas, 146 testes automatizados |
 | 2. IHC e UX/UI | Interface de baixa carga sensorial, WCAG 2.1 AA, três modos de contraste, avaliação heurística e SUS | `DOCUMENTO_DE_INTERFACE.md`, `AVALIACAO_HEURISTICA.md`; `RESULTADOS_SUS.md` |
 | 3. Dados, inteligência e infraestrutura | Painel do PEI com gráficos, autenticação e controle de acesso por perfil (RLS), LGPD, nuvem | Painel do PEI; migrações do Supabase |
 | 4. Gestão, negócios e governança de TI | Registro de crise em 1 clique, relatório do PEI, governança enxuta inspirada no ITIL | `GOVERNANCA_SERVICOS_METAS.md`, `PROCESSOS_FLUXOS.md` |
@@ -50,6 +49,6 @@
 ## 3. Riscos e pendências
 
 - **Validação com usuários:** a meta de 20 respostas foi atingida (24), mas a amostra é de conveniência, com 6 educadores, 3 adultos no espectro, 8 responsáveis e 7 de outras áreas, e sem observação das tarefas. Os resultados indicam aceitação preliminar e não permitem generalizar. O SUS foi aplicado depois, em 30/11, a 5 participantes (`RESULTADOS_SUS.md`).
-- **Nuvem:** envio testado com dublê e com conta real (30/11 e 01/12, queda de conexão simulada); falta aparelho sem rede; a leitura das crises do servidor foi conferida no site em 01/12. A publicação na Vercel foi feita em 24/11/2026.
+- **Nuvem:** envio testado com dublê e com conta real (30/11 e 01/12); teste em modo avião em um celular aprovado em 01/12, depois da correção do envio; falta testar em outros aparelhos e navegadores. A publicação na Vercel foi feita em 24/11/2026.
 - **Desempenho (RNF05):** há uma medição preliminar (cerca de 10 ms), a ser repetida em tablet com o sistema publicado.
-- **Parecer pedagógico e comentários do artigo:** dependem da orientadora.
+- **Comentários do artigo:** até 04/12, a orientadora não lançou comentários ao RotinaTEA; os critérios dos comentários dela no artigo do AgroNexo foram aplicados na v17 ([CORRECOES_ORIENTACAO_2026-12-04.md](CORRECOES_ORIENTACAO_2026-12-04.md)). Falta confirmar se o TCC precisa submeter o protocolo ao comitê de ética (Resolução CNS nº 510/2016, art. 1º, § 1º).
