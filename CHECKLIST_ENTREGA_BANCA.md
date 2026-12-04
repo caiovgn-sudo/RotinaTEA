@@ -24,7 +24,7 @@ No Drive (Entrega Final), desde 04/12/2026: `Artigo_RotinaTEA_v17`; a v16 foi pa
 | Limitações honestas (SUS com 5, remoto; sem comitê de ética) | FEITO | Seções 3.4 e 4.8; cap. 5 | — |
 | Cruzamento tarefas × gatilhos e cadastro pela Coordenação | PARCIAL | v15 afirma o cruzamento (1.5 e 2.5) e o cadastro (3.2.4) | v16 declara que o cruzamento automático não foi implementado e que o cadastro é feito por administrador |
 | Nome da orientadora | PENDENTE | v15: "Profa. Luana Magalhães Leal" | Confirmar se deve constar a titulação (MBA) |
-| Comentários da orientadora aplicados | PARCIAL | v16: cronograma até a banca no Quadro A1 e na semana 14 do Quadro 6. v17: critérios dos 41 comentários dela no artigo do AgroNexo conferidos e aplicados ao RotinaTEA ([CORRECOES_ORIENTACAO_2026-12-04.md](CORRECOES_ORIENTACAO_2026-12-04.md)) | Aguardando comentários próprios do RotinaTEA; confirmar a questão do comitê de ética |
+| Comentários da orientadora aplicados | PARCIAL | v16: cronograma até a banca no Quadro A1 e na semana 14 do Quadro 6. v17: critérios de correção da orientadora conferidos e aplicados ao RotinaTEA ([CORRECOES_ORIENTACAO_2026-12-04.md](CORRECOES_ORIENTACAO_2026-12-04.md)) | Aguardando comentários próprios do RotinaTEA; confirmar a questão do comitê de ética |
 
 ## 2. Produto
 
