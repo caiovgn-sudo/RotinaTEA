@@ -45,7 +45,7 @@ A chave pública (anon) é feita para ficar no navegador; quem protege os dados 
 Leitura só por contas vinculadas ao aluno. Crise: só Professor e Coordenação vinculados, em nome próprio; não se exclui crise em andamento. Consentimento: só o responsável legal vinculado altera. Rotina: só educadores vinculados. Perfil: definido no servidor; o usuário não pode mudar o próprio. *Prova:* migração `20261201000001` e `VERIFICAR_RLS.sql`. A migração foi aplicada e conferida em 01/12/2026.
 
 **13. Houve aprovação de comitê de ética?**
-Não. O questionário e o SUS foram anônimos, sem nome nem e-mail, com termo de consentimento no início do formulário, e o sistema só usa dados fictícios. Isso está declarado no artigo como limite. *Prova:* artigo, seção 3.4; `PROTOCOLO_AVALIACAO_SUS.md`.
+Não. O questionário e o SUS foram anônimos, sem nome nem e-mail (o formulário do SUS trazia o termo de consentimento no início), e o sistema só usa dados fictícios. A Resolução CNS nº 510/2016 dispensa do sistema CEP/Conep a pesquisa de opinião com participantes não identificados (art. 1º, parágrafo único, I), mas diz que TCCs devem apresentar o protocolo (§ 1º); como ele não foi submetido, o artigo declara a falta de apreciação ética como limitação. *Prova:* artigo v17, seção 3.4 e capítulo 5; `PROTOCOLO_AVALIACAO_SUS.md`.
 
 **14. A revogação do consentimento vale no servidor?**
 No aparelho, sim, desde outubro. No servidor, a migração de 01/12 passa a recusar crise iniciada depois da revogação. *Prova:* `crise_apos_revogacao` na migração; `rls.test.ts`. Aplicada e conferida em 01/12/2026.
