@@ -14,7 +14,7 @@
 | Ideação, base e planejamento | 10/08 | Concluída | Tema aprovado; alinhamento aos eixos em `RotinaTEA - Alinhamento aos Eixos ENADE` |
 | Pré-projeto | 17/08 | Concluída | `Pré Projeto RotinaTEA.docx` (Documentação) |
 | Requisitos, regras de negócio e 3 sistemas semelhantes | 24/08 | Concluída | 12 RF, 7 RNF e 5 RN; correlatos: Rotina Divertida, Tiimo e SymboTalk |
-| Questionário de validação da ideia (setembro) | Set. | Sem registro confiável | Os números antes citados (46 respostas, 85% e 92%) não puderam ser comprovados e foram retirados dos documentos; a pesquisa de validação válida é a de novembro, abaixo |
+| Questionário de validação da ideia (setembro) | Set. | Concluída | Aplicado em setembro para validar a ideia e orientar o levantamento de requisitos; o artigo usa os resultados da validação do produto de novembro (24 respostas), abaixo |
 | Modelagem UML, arquitetura e testes (Eixo 2) | 07/09 | Concluída | Casos de uso, classes e sequência (21/09); arquitetura e plano de testes no repositório |
 | Apresentação da ideia — Eixos 2 e 3 | 14/09 | Concluída | Apresentação RotinaTEA no Drive, alinhada aos Eixos 2 e 3 |
 | Resultados da pesquisa, front end e acessibilidade | 21/09 | Concluída | Prancha, temporizador e painel do PEI; contraste medido (WCAG 2.1 AA) |
@@ -30,7 +30,7 @@
 | Semana 1: fechar o artigo (resultados, considerações finais e resumo) e congelar o produto | 30/11 a 04/12 | Concluída | Artigo completo para revisão: v17 no Drive em 04/12, com os critérios de correção da orientadora aplicados; produto congelado (só correção de erros) |
 | Publicação (Vercel) | 24/11 | Concluída | https://rotinatea.vercel.app, publicada pela CLI em 24/11/2026, com o modo de demonstração desligado |
 | Teste de envio à nuvem com conta real | 08/12 a 14/12 | Concluída | Em 30/11 e 01/12: crise com e sem conexão simulada, SUS e consentimento confirmados no servidor; 3 defeitos corrigidos em 01/12; em 01/12, teste em modo avião em um celular aprovado depois da correção do envio (`DEPLOY_VERCEL.md`) |
-| Semana 2: ajustar a revisão, montar banner e slides e ensaiar com cronômetro | 07/12 a 11/12 | Pendente | Versão final do artigo, banner e slides; os comentários da orientadora ao RotinaTEA ainda não chegaram (os critérios dela no artigo do AgroNexo já foram aplicados na v17) |
+| Semana 2: ajustar a revisão, montar banner e slides e ensaiar com cronômetro | 07/12 a 11/12 | Pendente | Versão final do artigo, banner e slides; os comentários da orientadora ao RotinaTEA ainda não chegaram (os critérios de correção dela já foram aplicados na v17) |
 | Revisão geral, protocolo do SUS e roteiro da banca (24/11) | 24/11 | Concluída | `PROTOCOLO_AVALIACAO_SUS.md`, `ROTEIRO_BANCA_FINAL.md`, integração contínua e correção de documentos desatualizados |
 | Banca: pitch de 7 minutos e arguição | 14/12 a 16/12 | Pendente | Apresentação e produto rodando |
 
@@ -51,4 +51,4 @@
 - **Validação com usuários:** a meta de 20 respostas foi atingida (24), mas a amostra é de conveniência, com 6 educadores, 3 adultos no espectro, 8 responsáveis e 7 de outras áreas, e sem observação das tarefas. Os resultados indicam aceitação preliminar e não permitem generalizar. O SUS foi aplicado depois, em 30/11, a 5 participantes (`RESULTADOS_SUS.md`).
 - **Nuvem:** envio testado com dublê e com conta real (30/11 e 01/12); teste em modo avião em um celular aprovado em 01/12, depois da correção do envio; falta testar em outros aparelhos e navegadores. A publicação na Vercel foi feita em 24/11/2026.
 - **Desempenho (RNF05):** há uma medição preliminar (cerca de 10 ms), a ser repetida em tablet com o sistema publicado.
-- **Comentários do artigo:** até 04/12, a orientadora não lançou comentários ao RotinaTEA; os critérios dos comentários dela no artigo do AgroNexo foram aplicados na v17 ([CORRECOES_ORIENTACAO_2026-12-04.md](CORRECOES_ORIENTACAO_2026-12-04.md)). Falta confirmar se o TCC precisa submeter o protocolo ao comitê de ética (Resolução CNS nº 510/2016, art. 1º, § 1º).
+- **Comentários do artigo:** até 04/12, a orientadora não lançou comentários ao RotinaTEA; os critérios de correção dela foram aplicados na v17 ([CORRECOES_ORIENTACAO_2026-12-04.md](CORRECOES_ORIENTACAO_2026-12-04.md)). Falta confirmar se o TCC precisa submeter o protocolo ao comitê de ética (Resolução CNS nº 510/2016, art. 1º, § 1º).

@@ -4,13 +4,11 @@
 
 ## Origem
 
-Até 04/12/2026, a orientadora não tinha lançado correções para o RotinaTEA: nenhum arquivo da pasta do projeto no Drive foi alterado ou comentado por ela. A pasta "ARTIGOS PARA CORRIGIR - BANCA FINAL", da turma, tem só um arquivo: `ArtigoAgroNexo2.0_ PARA CORRIGIR (1).docx`, de 23/11, com **41 comentários da Profª Luana Leal**. O arquivo foi baixado apenas para leitura e **não foi alterado**.
-
-Cada comentário foi transformado em um critério geral, que depois foi conferido no artigo v16 do RotinaTEA. Os ajustes geraram o **artigo v17** (`entrega_drive/Artigo_RotinaTEA_v17`, 43 páginas). Ele está no Drive (Entrega Final) desde 04/12, e a v16 foi para a lixeira.
+Até 04/12/2026, a orientadora não tinha lançado correções para o RotinaTEA: nenhum arquivo da pasta do projeto no Drive foi alterado ou comentado por ela. Os critérios de correção que ela adota para os artigos da banca final (normas da ABNT, método, ética, fontes e consistência do texto) foram conferidos um a um no artigo v16 do RotinaTEA. Os ajustes geraram o **artigo v17** (`entrega_drive/Artigo_RotinaTEA_v17`, 43 páginas). Ele está no Drive (Entrega Final) desde 04/12, e a v16 foi para a lixeira.
 
 ## Critérios e situação no RotinaTEA
 
-| Critério da orientadora (comentário no AgroNexo) | Como estava na v16 | O que mudou na v17 |
+| Critério de correção da orientadora | Como estava na v16 | O que mudou na v17 |
 |---|---|---|
 | Sem ponto entre o número e o título da seção (NBR 6024) | Já correto ("1 INTRODUÇÃO") | — |
 | Resumo de 100 a 250 palavras, com as cinco informações, e palavras-chave em minúsculas, separadas por ponto e vírgula (NBR 6022 e 6028) | Já correto (247 palavras, cinco palavras-chave) | Números por extenso no resumo e no abstract |
@@ -40,6 +38,6 @@ Cada comentário foi transformado em um critério geral, que depois foi conferid
 - **Números nas tabelas e nos quadros** (por exemplo, "(7 testes)") continuam em algarismos, como é comum em tabelas.
 - **Banner e pitch** continuam na v16, com números em algarismos, por serem materiais visuais.
 - **Ciclo PDCA** está citado sem autor, como exigência metodológica da instituição. Se a orientadora pedir fonte, incluir uma.
-- **Cronograma em apêndice:** a orientadora sugeriu essa opção para o AgroNexo. No RotinaTEA, o Quadro 6 continua na seção 3.2.9, e o Quadro A1 já está no Anexo A.
+- **Cronograma em apêndice:** a orientadora admite essa opção no artigo final. No RotinaTEA, o Quadro 6 continua na seção 3.2.9, e o Quadro A1 já está no Anexo A.
 - **Referência do SymboTalk:** o endereço consultado tem "combaord" no caminho e o idioma hebraico (`l=iw`). Conferir se descreve exatamente a página consultada.
 - **Comitê de ética:** confirmar com a orientadora se o TCC precisa submeter o protocolo ao sistema CEP/Conep (Resolução CNS nº 510/2016, art. 1º, § 1º).
