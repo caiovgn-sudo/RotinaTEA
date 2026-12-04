@@ -21,7 +21,7 @@ Regra para novos arquivos: um arquivo por versão atual; ao subir uma nova vers�
 | Arquivo | Conteúdo |
 |---|---|
 | Pré Projeto RotinaTEA.docx | Pré-projeto de agosto (registro histórico: ainda cita a API Node.js e o JWT do desenho inicial) |
-| Cronograma_RotinaTEA (.docx e .pdf) | Cronograma de entregas e situação; o cronograma até a banca enviado pela orientadora (banca de 14 a 16/12) está no artigo v17, Anexo A |
+| Cronograma_RotinaTEA (.docx e .pdf) | Cronograma de entregas e situação, com o cronograma até a banca enviado pela orientadora (semana 1, semana 2 e banca de 14 a 16/12); atualizado em 04/12 |
 | RotinaTEA - Requisitos e Regras de Negocio.docx | 12 RF, 7 RNF e 5 RN, com situação, prioridade (proposta) e matriz de rastreabilidade |
 | RotinaTEA - Protocolo de Avaliacao SUS.docx | Protocolo de aplicação do SUS com educadores (aplicado remotamente em 30/11) |
 | Validação do RotinaTEA (formulário) | Formulário de validação com usuários (24 respostas) |
