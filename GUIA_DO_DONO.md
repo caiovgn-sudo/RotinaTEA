@@ -2,6 +2,8 @@
 
 Para quem responde pelo projeto (Caio e Pedro). Atualizado em 30/11/2026, para a banca final. Escrito para ser lido em 10 minutos.
 
+> **Situação em 10/12/2026:** a orientadora informou que a pré-banca de 22/10 vale como banca final e que o RotinaTEA não está na lista da prova oral. A equipe entrega apenas o artigo final em PDF (`Artigo_RotinaTEA_v18`) e assina a ata da N1 e da N2 em 14/12.
+
 ## 1. O que é, em uma frase
 
 PWA de rotina visual para estudantes com TEA, com **registro de crise em 1 clique** que alimenta o relatório do **PEI**. O diferencial frente a Rotina Divertida, Tiimo e SymboTalk: eles organizam a rotina ou a comunicação; o RotinaTEA liga a rotina ao registro da crise e ao PEI.
@@ -53,7 +55,7 @@ Nunca digam à banca que a nuvem foi validada, que o SUS comprova a usabilidade 
 4. Se possível, repetir o envio sem rede em um aparelho físico e conferir a leitura a partir de um segundo aparelho (`DEPLOY_VERCEL.md`, seção 4).
 5. Repetir a medição do botão de crise (RNF05) em um tablet e conferir o relatório do PEI impresso.
 6. (Vídeo do pitch publicado no YouTube em 30/11: https://youtu.be/7h_UnCPRPrE.)
-7. Corrigir o artigo conforme os comentários da orientadora (pasta "ARTIGOS PARA CORRIGIR - BANCA FINAL", que ela cria no Drive) e ensaiar o pitch.
+7. ~~Corrigir o artigo e ensaiar o pitch~~: o artigo final (v18) foi entregue em PDF em 10/12, e a banca foi dispensada. Falta assinar a ata da N1 e da N2 em 14/12.
 
 ## 6. Onde está cada coisa
 
@@ -72,13 +74,13 @@ Repositório: https://github.com/caiovgn-sudo/RotinaTEA (raiz Git em `docs`; o a
 | `ROTEIRO_BANCA_FINAL.md` | Apresentação de 7 minutos, demo e perguntas |
 | `app/supabase/migrations/` | As 9 migrações, em ordem (a 9.ª aplicada em 01/12/2026) |
 
-Arquivos do TCC (Drive, pasta Entrega Final): `Artigo_RotinaTEA_v17`, `Banner_RotinaTEA_v16` e `Pitch_Final_RotinaTEA_v16` (.pptx e .pdf), além de `pitch - RotinaTEA Web.mp4` (2:32, plano B da apresentação) e `RotinaTEA Web.mp4` (5:07, completo). No repositório há duas peças históricas de setembro, o pré-projeto (`RotinaTEA PréProjeto TCC.docx`) e o primeiro deck (`RotinaTEA-ApresentaçãoSlide TCC.pptx`), que ainda citam a API Node.js e o JWT do desenho inicial; valem como registro, não como versão atual.
+Arquivos do TCC (Drive, pasta Entrega Final): `Artigo_RotinaTEA_v18` (versão final entregue em PDF), `Banner_RotinaTEA_v16` e `Pitch_Final_RotinaTEA_v16` (.pptx e .pdf), além de `pitch - RotinaTEA Web.mp4` (2:32, plano B da apresentação) e `RotinaTEA Web.mp4` (5:07, completo). No repositório há duas peças históricas de setembro, o pré-projeto (`RotinaTEA PréProjeto TCC.docx`) e o primeiro deck (`RotinaTEA-ApresentaçãoSlide TCC.pptx`), que ainda citam a API Node.js e o JWT do desenho inicial; valem como registro, não como versão atual.
 
 ## 7. Pontos que só vocês podem resolver
 
 - **TCLE:** o texto do `PROTOCOLO_AVALIACAO_SUS.md` é um rascunho, não aprovado. O artigo não afirma aprovação por comitê; mantenham assim até confirmar.
 - **Declaração de uso de IA:** confirmem a distribuição das finalidades entre as ferramentas.
-- **Data da banca:** fica em branco no cronograma, por orientação.
+- **Banca:** dispensada em 10/12 (a pré-banca de 22/10 vale como banca final); ata da N1 e da N2 em 14/12.
 - **Comentários da orientadora:** dependem dela.
 
 ## 8. Rotina de trabalho com o código

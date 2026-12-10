@@ -4,7 +4,7 @@
 
 ## Origem
 
-Até 04/12/2026, a orientadora não tinha lançado correções para o RotinaTEA: nenhum arquivo da pasta do projeto no Drive foi alterado ou comentado por ela. Os critérios de correção que ela adota para os artigos da banca final (normas da ABNT, método, ética, fontes e consistência do texto) foram conferidos um a um no artigo v16 do RotinaTEA. Os ajustes geraram o **artigo v17** (`entrega_drive/Artigo_RotinaTEA_v17`, 43 páginas). Ele está no Drive (Entrega Final) desde 04/12, e a v16 foi para a lixeira.
+Até 04/12/2026, a orientadora não tinha lançado correções para o RotinaTEA: nenhum arquivo da pasta do projeto no Drive foi alterado ou comentado por ela. Os critérios de correção que ela adota para os artigos da banca final (normas da ABNT, método, ética, fontes e consistência do texto) foram conferidos um a um no artigo v16 do RotinaTEA. Os ajustes geraram o **artigo v17** (43 páginas). Ele foi para o Drive (Entrega Final) em 04/12, e a v16 foi para a lixeira. Em 10/12, a v18, que só ajusta o Anexo A e o Quadro 6 à dispensa da banca, substituiu a v17 como versão final em PDF.
 
 ## Critérios e situação no RotinaTEA
 
