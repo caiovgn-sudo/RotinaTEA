@@ -1,8 +1,8 @@
 # Roteiro da banca final — RotinaTEA (7 minutos)
 
-> **Situação em 10/12/2026:** a orientadora informou que a pré-banca de 22/10 vale como banca final e que o RotinaTEA não está na lista da prova oral. A equipe entrega apenas o artigo final em PDF (`Artigo_RotinaTEA_v18`) e assina a ata da N1 e da N2 em 14/12. Este roteiro fica como registro.
+> **Situação em 10/12/2026:** a orientadora informou que a pré-banca de 22/10 vale como banca final e que o RotinaTEA não está na lista da prova oral. A equipe entrega apenas o artigo final em PDF (`Artigo_RotinaTEA`) e assina a ata da N1 e da N2 em 14/12. Este roteiro fica como registro.
 
-Apresentadores: Caio (C) e Pedro (P). Meta: 6 min 30 s de fala e 30 s de folga. Slides: `Pitch_Final_RotinaTEA_v16.pptx` (7 slides, com o tempo de cada um nas notas; PDF de reserva). Atualizado em 30/11/2026; substitui o roteiro da pré-banca. **A data da banca não está definida neste repositório** (a orientação pede deixá-la em branco no cronograma).
+Apresentadores: Caio (C) e Pedro (P). Meta: 6 min 30 s de fala e 30 s de folga. Slides: `Pitch_Final_RotinaTEA.pptx` (7 slides, com o tempo de cada um nas notas; PDF de reserva). Atualizado em 30/11/2026; substitui o roteiro da pré-banca. **A data da banca não está definida neste repositório** (a orientação pede deixá-la em branco no cronograma).
 
 ## 1. Divisão do tempo
 
@@ -65,5 +65,5 @@ Se algo travar, dizer "vou mostrar pelo vídeo" e abrir o vídeo curto do pitch,
 - [ ] Cronometrar duas execuções completas; alvo de 6:30.
 - [ ] Combinar quem troca de slide e quem opera o site.
 - [ ] Servidor no ar, rede testada, PDF do pitch e os dois vídeos no pendrive.
-- [ ] Banner (90 × 120 cm) impresso a partir de `Banner_RotinaTEA_v16.pdf`.
+- [ ] Banner (90 × 120 cm) impresso a partir de `Banner_RotinaTEA.pdf`.
 - [ ] Ensaiar a resposta sobre os limites da validação (perguntas 1 e 2).
