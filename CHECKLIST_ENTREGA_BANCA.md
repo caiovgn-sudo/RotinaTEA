@@ -1,10 +1,10 @@
 # Checklist de entrega para a banca final — RotinaTEA
 
-Estado real em 01/12/2026, depois da auditoria (mesclada) e da v16 final do artigo. Banca: 14 a 16/12/2026. Itens espelham o checklist da orientadora (artigo, produto e materiais); o texto original do checklist dela não está no repositório, então a lista segue as exigências repassadas pela equipe. Estados: **FEITO**, **PARCIAL**, **PENDENTE**.
+Estado real em 10/12/2026. Em 10/12, a orientadora informou que a pré-banca de 22/10 vale como banca final; o RotinaTEA não está na lista da prova oral e entrega apenas o artigo final em PDF. A ata da N1 e da N2 é assinada em 14/12, com toda a equipe em sala. Itens espelham o checklist da orientadora (artigo, produto e materiais); o texto original do checklist dela não está no repositório, então a lista segue as exigências repassadas pela equipe. Estados: **FEITO**, **PARCIAL**, **PENDENTE** e **NÃO SE APLICA**.
 
 ## 1. Artigo
 
-No Drive (Entrega Final), desde 04/12/2026: `Artigo_RotinaTEA_v17`; a v16 foi para a lixeira. Cópia em `entrega_drive/Artigo_RotinaTEA_v17.docx` e `.pdf` (43 páginas), com as correções da auditoria, os 146 testes, o teste em celular sem rede, o cronograma até a banca enviado pela orientadora (Quadro A1) e os critérios de correção da orientadora aplicados ([CORRECOES_ORIENTACAO_2026-12-04.md](CORRECOES_ORIENTACAO_2026-12-04.md)). A v15 original continua em `entrega_drive/`.
+No Drive (Entrega Final), desde 10/12/2026: `Artigo_RotinaTEA_v18`, a versão final entregue em PDF; a v17 foi para a lixeira. Cópia em `entrega_drive/Artigo_RotinaTEA_v18.docx` e `.pdf` (43 páginas), com as correções da auditoria, os 146 testes, o teste em celular sem rede, os critérios de correção da orientadora aplicados e o Anexo A com a situação final (banca dispensada) ([CORRECOES_ORIENTACAO_2026-12-04.md](CORRECOES_ORIENTACAO_2026-12-04.md)). A v15 original continua em `entrega_drive/`.
 
 | Item | Estado | Onde | O que falta |
 |---|---|---|---|
@@ -24,7 +24,7 @@ No Drive (Entrega Final), desde 04/12/2026: `Artigo_RotinaTEA_v17`; a v16 foi pa
 | Limitações honestas (SUS com 5, remoto; sem comitê de ética) | FEITO | Seções 3.4 e 4.8; cap. 5 | — |
 | Cruzamento tarefas × gatilhos e cadastro pela Coordenação | PARCIAL | v15 afirma o cruzamento (1.5 e 2.5) e o cadastro (3.2.4) | v16 declara que o cruzamento automático não foi implementado e que o cadastro é feito por administrador |
 | Nome da orientadora | PENDENTE | v15: "Profa. Luana Magalhães Leal" | Confirmar se deve constar a titulação (MBA) |
-| Comentários da orientadora aplicados | PARCIAL | v16: cronograma até a banca no Quadro A1 e na semana 14 do Quadro 6. v17: critérios de correção da orientadora conferidos e aplicados ao RotinaTEA ([CORRECOES_ORIENTACAO_2026-12-04.md](CORRECOES_ORIENTACAO_2026-12-04.md)) | Aguardando comentários próprios do RotinaTEA; confirmar a questão do comitê de ética |
+| Comentários da orientadora aplicados | PARCIAL | v16: cronograma até a banca no Quadro A1 e na semana 14 do Quadro 6. v17: critérios de correção da orientadora conferidos e aplicados ao RotinaTEA ([CORRECOES_ORIENTACAO_2026-12-04.md](CORRECOES_ORIENTACAO_2026-12-04.md)). v18: Anexo A e Quadro 6 com a dispensa da banca | Nenhum comentário próprio do RotinaTEA chegou até 10/12; confirmar a questão do comitê de ética |
 
 ## 2. Produto
 
@@ -39,17 +39,18 @@ No Drive (Entrega Final), desde 04/12/2026: `Artigo_RotinaTEA_v17`; a v16 foi pa
 | Dados de teste removidos do banco | FEITO | Crise de teste apagada em 01/12; nova consulta confirmou 0 crises | — |
 | Chave pública e senha da conta de teste | FEITO | Chave publishable em uso desde 01/12; chaves legadas desativadas e a antiga recusada (`DEPLOY_VERCEL.md`, seção 2) | Senha mantida por decisão da equipe |
 | Testes, lint, tipos e build verdes | FEITO | 146 testes, 0 erros de lint, build ok | — |
-| Roteiro de demonstração | FEITO | `ROTEIRO_DEMONSTRACAO_BANCA.md` | Ensaiar |
+| Roteiro de demonstração | FEITO | `ROTEIRO_DEMONSTRACAO_BANCA.md` | Não se aplica: banca dispensada em 10/12 |
 
-## 3. Materiais para levar à banca
+## 3. Entrega final e materiais da banca (banca dispensada em 10/12)
 
 | Item | Estado | O que falta |
 |---|---|---|
-| Slides (.pptx e PDF) | FEITO | `Pitch_Final_RotinaTEA_v16` (146 testes) no Drive desde 01/12 |
-| Banner impresso (90 × 120 cm) | PENDENTE | Imprimir a partir de `Banner_RotinaTEA_v16.pdf` |
-| Artigo final (PDF) | PARCIAL | v17 no Drive desde 04/12; falta a revisão da orientadora |
-| Vídeo de reserva | PARCIAL | `pitch - RotinaTEA Web.mp4` (2:32) de 30/11; regravar só se quiser mostrar as correções de 01/12 |
-| Pendrive (PDFs, vídeos, cópia do repositório) | PENDENTE | Montar |
+| Slides (.pptx e PDF) | NÃO SE APLICA | `Pitch_Final_RotinaTEA_v16` fica no Drive como registro; não há apresentação |
+| Banner impresso (90 × 120 cm) | NÃO SE APLICA | Não precisa imprimir; `Banner_RotinaTEA_v16` fica no Drive como registro |
+| Artigo final (PDF) | FEITO | `Artigo_RotinaTEA_v18.pdf` no Drive (Entrega Final) desde 10/12: é a entrega da N2 do RotinaTEA |
+| Vídeo de reserva | NÃO SE APLICA | Os vídeos de 30/11 ficam no Drive como registro |
+| Pendrive (PDFs, vídeos, cópia do repositório) | NÃO SE APLICA | — |
 | Cópia na nuvem | FEITO | Drive, Entrega Final |
-| Ensaio cronometrado de 7 minutos | PENDENTE | Duas execuções completas; alvo 6:30 |
-| Respostas da arguição | FEITO | `PREPARACAO_ARGUICAO.md` |
+| Ensaio cronometrado de 7 minutos | NÃO SE APLICA | Não há apresentação |
+| Respostas da arguição | FEITO | `PREPARACAO_ARGUICAO.md` (sem arguição para o RotinaTEA; fica como apoio) |
+| Assinatura da ata da N1 e da N2 | PENDENTE | 14/12, com toda a equipe em sala |

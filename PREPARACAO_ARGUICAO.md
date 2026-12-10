@@ -1,5 +1,7 @@
 # Preparação para a arguição — RotinaTEA
 
+> **Situação em 10/12/2026:** a orientadora informou que a pré-banca de 22/10 vale como banca final e que o RotinaTEA não está na lista da prova oral. A equipe entrega apenas o artigo final em PDF (`Artigo_RotinaTEA_v18`) e assina a ata da N1 e da N2 em 14/12. Não haverá arguição para o RotinaTEA; as respostas ficam como apoio, caso a orientadora pergunte algo sobre o projeto.
+
 25 perguntas prováveis da banca, com respostas curtas e honestas e a prova de cada uma. Regra: não afirmar nada que o código, os testes ou os documentos não mostrem. Números de 01/12/2026, depois da auditoria. Complementa as 10 perguntas de [ROTEIRO_BANCA_FINAL.md](ROTEIRO_BANCA_FINAL.md).
 
 ## Técnicas (Pilar 1)
@@ -45,7 +47,7 @@ A chave pública (anon) é feita para ficar no navegador; quem protege os dados 
 Leitura só por contas vinculadas ao aluno. Crise: só Professor e Coordenação vinculados, em nome próprio; não se exclui crise em andamento. Consentimento: só o responsável legal vinculado altera. Rotina: só educadores vinculados. Perfil: definido no servidor; o usuário não pode mudar o próprio. *Prova:* migração `20261201000001` e `VERIFICAR_RLS.sql`. A migração foi aplicada e conferida em 01/12/2026.
 
 **13. Houve aprovação de comitê de ética?**
-Não. O questionário e o SUS foram anônimos, sem nome nem e-mail (o formulário do SUS trazia o termo de consentimento no início), e o sistema só usa dados fictícios. A Resolução CNS nº 510/2016 dispensa do sistema CEP/Conep a pesquisa de opinião com participantes não identificados (art. 1º, parágrafo único, I), mas diz que TCCs devem apresentar o protocolo (§ 1º); como ele não foi submetido, o artigo declara a falta de apreciação ética como limitação. *Prova:* artigo v17, seção 3.4 e capítulo 5; `PROTOCOLO_AVALIACAO_SUS.md`.
+Não. O questionário e o SUS foram anônimos, sem nome nem e-mail (o formulário do SUS trazia o termo de consentimento no início), e o sistema só usa dados fictícios. A Resolução CNS nº 510/2016 dispensa do sistema CEP/Conep a pesquisa de opinião com participantes não identificados (art. 1º, parágrafo único, I), mas diz que TCCs devem apresentar o protocolo (§ 1º); como ele não foi submetido, o artigo declara a falta de apreciação ética como limitação. *Prova:* artigo final (v18), seção 3.4 e capítulo 5; `PROTOCOLO_AVALIACAO_SUS.md`.
 
 **14. A revogação do consentimento vale no servidor?**
 No aparelho, sim, desde outubro. No servidor, a migração de 01/12 passa a recusar crise iniciada depois da revogação. *Prova:* `crise_apos_revogacao` na migração; `rls.test.ts`. Aplicada e conferida em 01/12/2026.

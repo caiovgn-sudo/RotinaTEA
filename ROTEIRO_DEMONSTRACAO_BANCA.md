@@ -1,5 +1,7 @@
 # Roteiro de demonstração na banca — RotinaTEA
 
+> **Situação em 10/12/2026:** a orientadora informou que a pré-banca de 22/10 vale como banca final e que o RotinaTEA não está na lista da prova oral. A equipe entrega apenas o artigo final em PDF (`Artigo_RotinaTEA_v18`) e assina a ata da N1 e da N2 em 14/12. Este roteiro fica como registro.
+
 Banca final: **14 a 16/12/2026**, pitch de 7 minutos seguido de arguição. Este roteiro cobre a parte do sistema rodando. A fala completa, slide a slide, está em [ROTEIRO_BANCA_FINAL.md](ROTEIRO_BANCA_FINAL.md); as perguntas prováveis, em [PREPARACAO_ARGUICAO.md](PREPARACAO_ARGUICAO.md). Pilares: 1 (o sistema funciona), 2 (é verificável) e 3 (dados fictícios e anonimizados).
 
 ## 1. Qual versão usar

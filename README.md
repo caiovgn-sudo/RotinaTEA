@@ -83,7 +83,7 @@ Enquanto ferramentas existentes focam exclusivamente em comunicação alternativ
 - [ORGANIZACAO_DO_DRIVE.md](ORGANIZACAO_DO_DRIVE.md): Mapa das pastas do Drive, inventário por pasta, histórico do que foi feito e pendências.
 - [RotinaTEA_DiagramaAtividades.pdf](RotinaTEA_DiagramaAtividades.pdf): Diagrama de atividades do registro de crise e do envio ao servidor (com o texto em [PROCESSOS_FLUXOS.md](PROCESSOS_FLUXOS.md), seção 2.1).
 - [PROTOCOLO_AVALIACAO_SUS.md](PROTOCOLO_AVALIACAO_SUS.md) e [RESULTADOS_SUS.md](RESULTADOS_SUS.md): Protocolo, termo e tarefas da avaliação SUS, e os resultados da aplicação remota com 5 participantes.
-- [CRONOGRAMA.md](CRONOGRAMA.md): Cronograma de entregas e situação atual (a data da banca fica em branco).
+- [CRONOGRAMA.md](CRONOGRAMA.md): Cronograma de entregas e situação atual (banca dispensada em 10/12: a pré-banca de 22/10 vale como banca final).
 - [ROTEIRO_BANCA_FINAL.md](ROTEIRO_BANCA_FINAL.md) e [GUIA_DO_DONO.md](GUIA_DO_DONO.md): Roteiro de 7 minutos com perguntas e respostas honestas, e guia de estado real do projeto.
 - [CHECKLIST.md](CHECKLIST.md): Auditoria técnica de 26/10/2026 (histórica; a situação atual está no início do arquivo).
 - [PLANEJAMENTO.md](PLANEJAMENTO.md): Tema, problema de pesquisa, personas, jornada do usuário, escopo e backlog priorizado (Kanban).
