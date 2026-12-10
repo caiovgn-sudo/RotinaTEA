@@ -1,6 +1,6 @@
 # Preparação para a arguição — RotinaTEA
 
-> **Situação em 10/12/2026:** a orientadora informou que a pré-banca de 22/10 vale como banca final e que o RotinaTEA não está na lista da prova oral. A equipe entrega apenas o artigo final em PDF (`Artigo_RotinaTEA_v18`) e assina a ata da N1 e da N2 em 14/12. Não haverá arguição para o RotinaTEA; as respostas ficam como apoio, caso a orientadora pergunte algo sobre o projeto.
+> **Situação em 10/12/2026:** a orientadora informou que a pré-banca de 22/10 vale como banca final e que o RotinaTEA não está na lista da prova oral. A equipe entrega apenas o artigo final em PDF (`Artigo_RotinaTEA`) e assina a ata da N1 e da N2 em 14/12. Não haverá arguição para o RotinaTEA; as respostas ficam como apoio, caso a orientadora pergunte algo sobre o projeto.
 
 25 perguntas prováveis da banca, com respostas curtas e honestas e a prova de cada uma. Regra: não afirmar nada que o código, os testes ou os documentos não mostrem. Números de 01/12/2026, depois da auditoria. Complementa as 10 perguntas de [ROTEIRO_BANCA_FINAL.md](ROTEIRO_BANCA_FINAL.md).
 

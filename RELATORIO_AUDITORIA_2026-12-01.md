@@ -112,8 +112,8 @@ Testes novos: 2 de observação (RN02), 1 de rotina por aluno, 1 de telefone, 7 
 | Documento (Drive) | Divergência | Correção |
 |---|---|---|
 | `Artigo_RotinaTEA_v15` (Entrega Final) | Itens 29 a 35 | Usar `entrega_drive/Artigo_RotinaTEA_v16_proposta.docx` |
-| `Banner_RotinaTEA_v15` | 126 testes | `Banner_RotinaTEA_v16_proposta` |
-| `Pitch_Final_RotinaTEA_v15` | 126 testes (slide 6 e notas) | `Pitch_Final_RotinaTEA_v16_proposta` |
+| `Banner_RotinaTEA_v15` | 126 testes | `Banner_RotinaTEA_proposta` |
+| `Pitch_Final_RotinaTEA_v15` | 126 testes (slide 6 e notas) | `Pitch_Final_RotinaTEA_proposta` |
 | `RotinaTEA - Requisitos e Regras de Negocio.docx` | 126 testes; revogação "sem regra no servidor" | Regenerar do `.md` depois da mescla |
 | `00_Indice_e_Historico_RotinaTEA.docx` e `Cronograma_RotinaTEA` | Números de 01/12 antes da auditoria | Regenerar depois da mescla |
 | `RotinaTEA - Heuristica.docx`, `Padroes de Projeto.docx`, `Documento de Interface.docx` (17/11) | Mais antigos que os `.md` do repositório | Regenerar a partir dos `.md` |

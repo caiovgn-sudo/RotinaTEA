@@ -45,9 +45,9 @@ Regra para novos arquivos: um arquivo por versão atual; ao subir uma nova vers�
 ### Entrega Final
 | Arquivo | Conteúdo |
 |---|---|
-| Artigo_RotinaTEA_v18 (.docx e .pdf) | Versão final do artigo, entregue em PDF em 10/12: resultados da validação (24 respostas) e do SUS (5 participantes), teste em celular sem rede, critérios de correção da orientadora aplicados ([CORRECOES_ORIENTACAO_2026-12-04.md](CORRECOES_ORIENTACAO_2026-12-04.md)) e Anexo A com a situação final |
-| Banner_RotinaTEA_v16 (.pptx e .pdf) | Banner de 90 × 120 cm no modelo da orientadora (não exigido depois da dispensa da banca) |
-| Pitch_Final_RotinaTEA_v16 (.pptx e .pdf) | Pitch de 7 slides e 7 minutos, com o tempo de cada slide nas notas (não exigido depois da dispensa da banca) |
+| Artigo_RotinaTEA (.docx e .pdf) | Versão final do artigo, entregue em PDF em 10/12: resultados da validação (24 respostas) e do SUS (5 participantes), teste em celular sem rede, critérios de correção da orientadora aplicados ([CORRECOES_ORIENTACAO_2026-12-04.md](CORRECOES_ORIENTACAO_2026-12-04.md)) e Anexo A com a situação final |
+| Banner_RotinaTEA (.pptx e .pdf) | Banner de 90 × 120 cm no modelo da orientadora (não exigido depois da dispensa da banca) |
+| Pitch_Final_RotinaTEA (.pptx e .pdf) | Pitch de 7 slides e 7 minutos, com o tempo de cada slide nas notas (não exigido depois da dispensa da banca) |
 | pitch - RotinaTEA Web.mp4 | Vídeo curto (2:32) com o fluxo principal: plano B da apresentação |
 | RotinaTEA Web.mp4 | Vídeo completo (5:07) com todas as funções: reserva para perguntas |
 
@@ -63,7 +63,7 @@ Código, testes, migrações e toda a documentação em Markdown estão no GitHu
 | Banco e segurança (3) | Perfil fixado no servidor, RLS de crises e do SUS, função `resumo_sus`, dados de exemplo (7 migrações; reparo do Auth em 30/11) | 28 e 29/10 |
 | Pré-banca (1) | Slides, roteiro de 7 minutos e vídeo de demonstração | 29/10 |
 | Documentos de desenvolvimento (1 e 2) | Requisitos e regras, padrões de projeto, heurística, documento de interface, ODS 4 e 3, cronograma | 16 a 17/11 |
-| Artigo, banner e pitch (1) | Artigo v1 a v11, banner e pitch nos modelos da orientadora, relatório ABNT | 29/10 a 24/11 |
+| Artigo, banner e pitch (1) | Artigo, banner e pitch nos modelos da orientadora, relatório ABNT | 29/10 a 24/11 |
 | Validação com usuários (2 e 3) | Formulário anônimo de 7 perguntas; 24 respostas; resultados em `VALIDACAO_PRODUTO.md`; números sem comprovação (46 respostas, 85%, 92%) retirados de todos os documentos | 23 e 24/11 |
 | Qualidade (2) | 146 testes em 12 arquivos (eram 126 em 24/11), integração contínua no GitHub, ESLint, auditoria de acessibilidade (axe-core e Lighthouse: acessibilidade 100 em produção após corrigir o contraste do cartão concluído) | 24/11 a 01/12 |
 | Publicação (1) | Site na Vercel com deploy automático pela `main` e Supabase Auth configurado | 24/11 |
@@ -73,18 +73,12 @@ Código, testes, migrações e toda a documentação em Markdown estão no GitHu
 | Auditoria (1, 2 e 3) | Revisão de código, banco e documentos: dois defeitos corrigidos, políticas de acesso (RLS) endurecidas em migração aplicada e conferida no banco, crise de teste apagada | 01/12 |
 | Envio sem rede (1 e 2) | Teste em modo avião em um celular: a crise não chegou ao banco; três causas corrigidas (cache do Supabase no service worker, token vencido sem rede, pendentes parados ao reabrir) e teste repetido com sucesso; mensagem de login sem conexão corrigida | 01/12 |
 | Segurança (3) | Chave pública do Supabase trocada pela publishable; chaves legadas desativadas e a antiga conferida como recusada | 01/12 |
-| Artigo, banner e pitch (1 e 2) | v16: cronograma até a banca enviado pela orientadora (Anexo A), 146 testes e teste em celular sem rede. v17 do artigo: critérios de correção da orientadora aplicados ([CORRECOES_ORIENTACAO_2026-12-04.md](CORRECOES_ORIENTACAO_2026-12-04.md)). v18: Anexo A e Quadro 6 com a dispensa da banca; versão final entregue em PDF | 01, 04 e 10/12 |
+| Artigo, banner e pitch (1 e 2) | Cronograma até a banca enviado pela orientadora (Anexo A), 146 testes e teste em celular sem rede; critérios de correção da orientadora aplicados ([CORRECOES_ORIENTACAO_2026-12-04.md](CORRECOES_ORIENTACAO_2026-12-04.md)); Anexo A e Quadro 6 com a dispensa da banca; versão final entregue em PDF | 01, 04 e 10/12 |
 
 ## 4. Substituições e remoções
 
 - Removida a pesquisa antiga "Pesquisa: RotinaTEA" (4 respostas) da Entrega Parcial; não é usada no projeto.
-- Versões anteriores do artigo (v10), do banner e do pitch, que citavam números sem comprovação, foram removidas da Entrega Final; as versões v11 as substituíram.
-- Em 30/11, a v13 (questionário com 24 respostas) passou a ser a versão atual do artigo, do banner e do pitch. A v12, que trazia uma rodada do SUS depois descartada, foi retirada.
-- Em 30/11, a v14 (com o SUS da rodada válida) substituiu a v13.
-- Em 01/12, a v15 (126 testes e resultado do teste com conta real) substituiu a v14.
-- Em 01/12, a v16 (146 testes, correções da auditoria, teste em celular sem rede e cronograma até a banca da orientação) substituiu a v15, que foi para a lixeira.
-- Em 04/12, o artigo v17 (critérios de correção da orientadora aplicados) substituiu o artigo v16; banner e pitch continuam na v16.
-- Em 10/12, o artigo v18 (Anexo A e Quadro 6 com a dispensa da banca; versão final em PDF) substituiu o artigo v17. A orientação informou que a pré-banca de 22/10 vale como banca final e que o RotinaTEA, fora da lista da prova oral, entrega só o artigo em PDF.
+- Versões anteriores do artigo, do banner e do pitch foram substituídas pela versão final e enviadas à lixeira; na Entrega Final fica só a versão final de cada arquivo.
 
 ## 5. Pendências (dependem da equipe)
 
@@ -92,6 +86,6 @@ Código, testes, migrações e toda a documentação em Markdown estão no GitHu
 2. ~~Testar a sincronização em um aparelho físico sem rede~~ feito e aprovado em 01/12/2026, depois da correção do envio.
 3. ~~Trocar a chave pública do Supabase~~ feito em 01/12/2026.
 4. ~~Ensaiar o pitch com o vídeo de apoio~~ não se aplica: banca dispensada em 10/12.
-5. Confirmar com a orientadora se o TCC precisa submeter o protocolo ao sistema CEP/Conep (Resolução CNS nº 510/2016, art. 1º, § 1º; o artigo final (v18) registra a ausência de apreciação ética como limitação) e a prioridade dos requisitos.
-6. Aplicar os comentários da orientadora ao artigo do RotinaTEA, se ela os enviar. Em 10/12, ainda não havia comentários dela para o RotinaTEA; a v18 é a versão final entregue em PDF.
+5. Confirmar com a orientadora se o TCC precisa submeter o protocolo ao sistema CEP/Conep (Resolução CNS nº 510/2016, art. 1º, § 1º; o artigo final registra a ausência de apreciação ética como limitação) e a prioridade dos requisitos.
+6. Aplicar os comentários da orientadora ao artigo do RotinaTEA, se ela os enviar. Em 10/12, ainda não havia comentários dela para o RotinaTEA; a versão final foi entregue em PDF.
 7. Assinar a ata das notas N1 e N2 em 14/12, com toda a equipe em sala.
